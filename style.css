@@ -87,6 +87,8 @@ a:focus-visible, .chip:focus-visible, .how summary:focus-visible { outline: 2px 
 @media (max-width: 520px) {
   .br-sm { display: inline; }
   .grid { gap: 20px; }
+  .how dl { grid-template-columns: 1fr; gap: 2px; }
+  .how dd + dt { margin-top: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
