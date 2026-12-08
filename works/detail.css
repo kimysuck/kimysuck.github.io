@@ -1,0 +1,35 @@
+/* 작품 상세 페이지 — ../style.css 위에 덧씀 */
+.doc { width: min(760px, calc(100% - 40px)); margin: 0 auto; padding: clamp(28px, 6vw, 56px) 0 calc(56px + env(safe-area-inset-bottom)); }
+.doc .back { margin: 0 0 28px; font-size: 14px; }
+.doc .back:last-child { margin: 48px 0 0; }
+.doc .back a { color: var(--muted); text-decoration: none; }
+.doc .back a:hover { color: var(--ink); }
+.doc h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.2; }
+.doc .lead { margin: 16px 0 0; font-size: clamp(16px, 2.4vw, 18px); color: #d6dcf2; }
+.doc .hero { width: 100%; height: auto; margin: 28px 0 0; border-radius: 16px; border: 1px solid var(--line); }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin: 24px 0 0; font-size: 15px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.facts a, .doc section a { color: var(--accent2); }
+.doc section { margin-top: 52px; }
+.doc h2 { font-size: 22px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.doc h3 { font-size: 16px; margin: 0 0 4px; }
+.doc p, .doc li { color: #c9cfe6; font-size: 16px; }
+.doc p { margin: 10px 0 0; }
+.doc ol, .doc ul { margin: 0; padding-left: 1.3em; }
+.doc li + li { margin-top: 8px; }
+.doc li b, .doc p b { color: var(--ink); }
+.pairs { display: grid; gap: 14px; }
+.pairs > div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+.pairs p { margin: 0; font-size: 15px; }
+.stack { font-size: 14px !important; color: var(--muted) !important; }
+.tbl { overflow-x: auto; margin-top: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; }
+td.n { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); }
+.note { font-size: 14px !important; color: var(--muted) !important; background: rgba(255, 179, 107, 0.06); border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 0 10px 10px 0; }
+@media (max-width: 520px) {
+  .facts { grid-template-columns: 1fr; gap: 2px; }
+  .facts dd + dt { margin-top: 8px; }
+}
