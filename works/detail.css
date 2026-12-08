@@ -33,3 +33,8 @@ td.n { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent
   .facts { grid-template-columns: 1fr; gap: 2px; }
   .facts dd + dt { margin-top: 8px; }
 }
+.kpi { display: flex; gap: 20px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; }
+.kpi .big { margin: 0; font-size: clamp(44px, 9vw, 64px); font-weight: 800; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.kpi p:not(.big) { margin: 0; font-size: 15px; }
+td.m { color: var(--muted); }
+@media (max-width: 520px) { .kpi { flex-direction: column; align-items: flex-start; gap: 10px; } }

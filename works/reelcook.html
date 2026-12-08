@@ -8,13 +8,13 @@
   <meta name="theme-color" content="#05060d">
   <meta property="og:type" content="article">
   <meta property="og:title" content="릴쿡 — 요리 릴스를 정밀 레시피로">
-  <meta property="og:description" content="AI가 캡션·자막·음성·영상을 읽어 근거와 함께 레시피로 정리. 직접 채점한 정확도 29% → 67%.">
+  <meta property="og:description" content="AI가 캡션·자막·음성·영상을 읽어 근거와 함께 레시피로 정리. 정확도 92%까지 향상(기준별, AI 채점을 직접 재확인).">
   <meta property="og:url" content="https://kimysuck.github.io/works/reelcook.html">
   <meta property="og:image" content="https://kimysuck.github.io/assets/reelcook.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%2305060d' stroke='%23ffb36b' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../style.css?v=5">
-  <link rel="stylesheet" href="detail.css?v=1">
+  <link rel="stylesheet" href="detail.css?v=2">
 </head>
 <body>
   <article class="doc">
@@ -70,20 +70,24 @@
 
     <section>
       <h2>결과 — 정확도</h2>
-      <p>같은 방식으로 릴스 12개를 분석해 “레시피가 완전히 맞은 비율”을 쟀다.</p>
+      <div class="kpi">
+        <p class="big">92%</p>
+        <p>6회차 정확도 — 릴스 12개 × 기준 4개(재료·분량·순서·조리 방법) = 48개 중 44개 통과.<br>AI 두 개가 따로 채점하고, 의견이 갈린 기준은 세 번째 AI가 검토한 결과를 <b>마지막에 직접 다시 확인</b>했다.</p>
+      </div>
+      <p>회차마다 같은 방식으로 릴스 12개를 분석해 쟀다. “레시피 단위”는 4개 기준이 모두 맞은 레시피의 비율, “기준별”은 48개 기준 중 통과한 비율이다.</p>
       <div class="tbl">
         <table>
-          <thead><tr><th>회차</th><th>버전</th><th>채점</th><th>완전히 맞은 비율</th></tr></thead>
+          <thead><tr><th>회차</th><th>버전</th><th>채점</th><th>레시피 단위</th><th>기준별</th></tr></thead>
           <tbody>
-            <tr><td>1회차</td><td>v1.7</td><td>사람</td><td class="n">29%</td></tr>
-            <tr><td>2회차</td><td>v1.8.1</td><td>사람</td><td class="n">67%</td></tr>
-            <tr><td>5회차</td><td>v1.13.2</td><td>AI 교차 채점</td><td class="n">67% (8/12)</td></tr>
-            <tr><td>6회차</td><td>v1.15</td><td>AI 교차 채점</td><td class="n">75% (9/12)</td></tr>
+            <tr><td>1회차</td><td>v1.7</td><td>사람</td><td class="n">29%</td><td class="m">—</td></tr>
+            <tr><td>2회차</td><td>v1.8.1</td><td>사람</td><td class="n">67%</td><td class="m">—</td></tr>
+            <tr><td>5회차</td><td>v1.13.2</td><td>AI 교차 채점</td><td class="n">67% (8/12)</td><td class="m">—</td></tr>
+            <tr><td>6회차</td><td>v1.15</td><td>AI 교차 채점 → 직접 확인</td><td class="n">75% (9/12)</td><td class="n">92% (44/48)</td></tr>
           </tbody>
         </table>
       </div>
-      <p>6회차 기준별 통과율: 순서 100% · 조리 방법 100% · 분량 92% · 재료 75% (전체 기준 44/48 = 92%)</p>
-      <p class="note"><b>측정 조건</b> 표본 12개. 6회차는 무료 사용량 한도 때문에 분석·채점 모두 경량(lite) 모델로 진행했다. 사람이 직접 확인한 최신 수치는 2회차 67%다.<br>
+      <p>6회차 기준별: 순서 100% · 조리 방법 100% · 분량 92% · 재료 75%</p>
+      <p class="note"><b>측정 조건</b> 표본 12개. 1~5회차는 레시피 단위로만 기록했다. 6회차는 무료 사용량 한도 때문에 분석·채점 모두 경량(lite) 모델로 진행했다.<br>
       <b>남은 오류</b> 재료 누락·임의 추가, “취향껏” 같은 말로 된 분량을 숫자로 바꾸는 문제.</p>
     </section>
 
@@ -92,6 +96,7 @@
       <ul>
         <li>실제 사용 → 평가 모드로 측정 → 원인 분류(자료를 못 읽음 / 잘못 믿음 / 잘못 옮김) → 수정 → 같은 링크로 재측정하는 반복 개선</li>
         <li>평가 회차마다 직접 ✓/✗ 채점하고 틀린 이유를 남김. 분량 허용 범위(±30% 또는 1숟갈)도 직접 정함</li>
+        <li>AI 채점도 그대로 믿지 않음: AI가 채점하고 AI가 검토한 결과를 마지막에 사람이 다시 확인</li>
         <li>기능을 바꿀 때마다 약관·개인정보 처리방침을 같은 커밋에서 함께 고치는 규칙</li>
         <li>원작자 보호: 원작자 @아이디와 원본 링크를 표시하고, 공개 게시물에는 원작자의 캡션·댓글·장면을 싣지 않음</li>
       </ul>
