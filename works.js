@@ -13,6 +13,15 @@
 */
 window.WORKS = [
   {
+    id: 'my-trip-sydney',
+    title: '나 홀로 시드니 — 7박 8일 여행 기록',
+    summary: '전역 기념으로 떠난 인생 첫 홀로 배낭여행. 8일 일정과 날짜별 동선 지도, 이동 시간, 직접 찍은 사진·영상과 하루하루의 이야기를 블로그처럼 정리했다.',
+    date: '2026-10',
+    tags: ['웹', '여행 기록'],
+    thumb: 'assets/my-trip-sydney.jpg',
+    link: 'https://claude.ai/artifact/XrB7ocyiYdYPAKwwp2knUZ',
+  },
+  {
     id: 'reelcook',
     title: '릴쿡 — 요리 릴스를 정밀 레시피로',
     summary: '인스타그램에서 요리 릴스를 공유하면 AI가 영상과 캡션을 읽어 재료를 g·ml 단위로, 단계별 타이머까지 정리해 주는 안드로이드용 앱(PWA). 구글 로그인, 내 레시피 저장, 자랑 피드.',
