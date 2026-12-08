@@ -13,6 +13,16 @@
 */
 window.WORKS = [
   {
+    id: 'reelcook',
+    title: '릴쿡 — 요리 릴스를 정밀 레시피로',
+    summary: '인스타그램에서 요리 릴스를 공유하면 AI가 영상과 캡션을 읽어 재료를 g·ml 단위로, 단계별 타이머까지 정리해 주는 안드로이드용 앱(PWA). 구글 로그인, 내 레시피 저장, 자랑 피드.',
+    date: '2026-11',
+    tags: ['앱 · PWA', 'AI'],
+    thumb: 'assets/reelcook.jpg',
+    link: 'https://reelcook.vercel.app',
+    links: [{ label: '소스 코드', href: 'https://github.com/kimysuck/reelcook' }],
+  },
+  {
     id: 'einstein-field-equations',
     title: '시공간 속으로 — 아인슈타인 장 방정식',
     summary: '장 방정식의 기호 하나하나를 3D 우주 장면으로 따라가며 배우는 인터랙티브 학습 사이트. 블랙홀 광선 추적, 영어 음성 해설과 한국어 자막, 휴대폰·태블릿·PC 지원.',
