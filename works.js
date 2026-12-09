@@ -9,6 +9,7 @@
     thumb: 'assets/파일이름.jpg', // 1200×630 권장
     link: 'https://…',          // 작품 바로가기
     links: [{ label: '소스 코드', href: 'https://…' }], // (선택) 추가 링크
+    video: 'assets/video/아이디.mp4', // (선택) 시연 영상 → 카드에 '▶ 시연 영상' (같은 이름의 .jpg를 첫 화면으로)
     detail: 'works/아이디.html',  // (선택) 상세 페이지 → 카드에 '자세히 보기'
     why: '왜 만들었나',            // (선택) 아래 네 칸은 카드의 '더보기'에 보임
     did: ['내가 한 일'],           // 기획·결정·검증처럼 '내 몫'
@@ -24,6 +25,7 @@ window.WORKS = [
     date: '2026-10',
     tags: ['기록 · 디자인', '지도'],
     thumb: 'assets/my-trip-sydney.jpg?v=2',
+    video: 'assets/video/my-trip-sydney.mp4',
     link: 'https://claude.ai/artifact/XrB7ocyiYdYPAKwwp2knUZ',
     why: '혼자 다녀온 첫 배낭여행을 사진첩이 아니라 다시 읽히는 이야기로 남기고 싶었다.',
     did: ['날짜별 이야기 글 전부 직접 작성, 사진·영상·일정 제공', '날짜별 장(章) 구성과 동선 지도 기획', '디자인 후보를 여러 개 요청해 비교하고 고치기를 반복', 'ChatGPT에 검토를 맡기고 그 피드백을 Claude 작업에 반영(AI 교차 검토)'],
@@ -37,6 +39,7 @@ window.WORKS = [
     date: '2026-11',
     tags: ['서비스 · 앱', 'AI'],
     thumb: 'assets/reelcook.jpg?v=3',
+    video: 'assets/video/reelcook.mp4',
     link: 'https://reelcook.vercel.app',
     links: [{ label: '소스 코드', href: 'https://github.com/kimysuck/reelcook' }],
     detail: 'works/reelcook.html',
@@ -52,6 +55,7 @@ window.WORKS = [
     date: '2026-12',
     tags: ['교양 · 시각화', '3D · WebGL'],
     thumb: 'assets/einstein-field-equations.jpg',
+    video: 'assets/video/einstein-field-equations.mp4',
     link: 'https://claude.ai/artifact/LfSaDiLqqCKZjri3gJticW',
     why: '고등학교 때부터 가장 애정을 갖고 공부한 장 방정식 유도(일반 상대성 이론)를 시각화하며 다시 공부하고, 물리학의 아름다움과 재미를 다른 사람에게도 알리고 싶었다.',
     did: ['기획: 기호 하나 → 3D 장면 하나로 이어지는 흐름', '음성을 영어로 결정: 한국어 합성 음성이 어색하고, 전공 용어는 원어로 익히는 편이 번역 오류 없이 정확하다고 판단', '기호는 가장 널리 쓰이는 표준 표기로 선정', '접근성 기획: 섬광 줄이기·키보드 조작·세로/가로 화면', 'ChatGPT에 검토를 맡기고 그 피드백을 Claude 작업에 반영(AI 교차 검토)'],

@@ -47,8 +47,14 @@
     }
     const extra = (w.links || []).slice();
     if (w.detail) extra.unshift({ label: '자세히 보기', href: w.detail, same: true });
-    if (extra.length) {
+    if (extra.length || w.video) {
       const more = el('p', 'more');
+      if (w.video) {
+        const v = el('button', 'play', '▶ 시연 영상');
+        v.type = 'button';
+        v.addEventListener('click', () => openVideo(w));
+        more.append(v);
+      }
       extra.forEach((l) => {
         const x = el('a', '', l.label); x.href = safe(l.href);
         if (!l.same) { x.target = '_blank'; x.rel = 'noopener'; }
@@ -60,6 +66,20 @@
     li.append(a, body);
     return li;
   }
+
+  // 시연 영상: 카드에서 누르면 그 자리(대화상자)에서 재생
+  const dlg = document.getElementById('player');
+  const vid = dlg.querySelector('video');
+  function openVideo(w) {
+    vid.poster = safe(w.video.replace(/\.mp4$/, '.jpg'));
+    vid.src = safe(w.video);
+    dlg.querySelector('.ptitle').textContent = w.title;
+    dlg.showModal();
+    vid.play().catch(() => {});
+  }
+  dlg.addEventListener('close', () => { vid.pause(); vid.removeAttribute('src'); vid.load(); });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.querySelector('.pclose').addEventListener('click', () => dlg.close());
 
   let current = '전체';
   function render() {

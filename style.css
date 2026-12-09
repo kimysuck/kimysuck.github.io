@@ -60,6 +60,19 @@ h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .sum { margin: 8px 0 0; color: #c3c9e2; font-size: 15px; }
 .more { display: flex; flex-wrap: wrap; gap: 14px; margin: 12px 0 0; font-size: 14px; }
 .more a { color: var(--accent2); }
+.play { font: inherit; font-size: 14px; color: var(--bg); background: var(--accent); border: 0; border-radius: 999px;
+  padding: 3px 12px; cursor: pointer; font-weight: 600; }
+.play:hover { filter: brightness(1.08); }
+.play:focus-visible, .pclose:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
+.player { padding: 0; border: 1px solid var(--line); border-radius: 16px; background: #0b0d1a; color: var(--ink);
+  max-width: min(94vw, 1100px); overflow: hidden; }
+.player::backdrop { background: rgba(3, 4, 10, 0.82); }
+.phead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; font-size: 14px; }
+.ptitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pclose { font: inherit; font-size: 24px; line-height: 1; color: var(--muted); background: none; border: 0; cursor: pointer;
+  width: 40px; height: 40px; border-radius: 10px; }
+.pclose:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+.player video { display: block; width: auto; height: auto; max-width: min(94vw, 1100px); max-height: calc(88vh - 56px); background: #000; }
 .how { margin: 14px 0 0; border-top: 1px solid var(--line); padding-top: 10px; font-size: 14px; }
 .how summary { cursor: pointer; color: var(--accent); font-weight: 600; list-style: none; padding: 4px 0; }
 .how summary::-webkit-details-marker { display: none; }
