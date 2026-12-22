@@ -20,7 +20,7 @@
 <body>
   <article class="doc">
     <p class="back"><a href="day1.html">← 1일차 기록</a></p>
-    <header><p class="eyebrow">1일차 · 코드</p><h1>Code by Prompt. 4</h1><p class="lead">UI 리빌딩 · 1일차 최종 결과 · 507줄</p></header>
+    <header><p class="eyebrow">1일차 · 코드</p><h1>Code by Prompt. 4</h1><p class="lead">UI 리빌딩 · 1일차 최종 결과 · 717줄</p></header>
     
     <pre class="full" tabindex="0"><code>import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -86,7 +86,7 @@ const NEWS = [
     time: "2시간 전",
     tag: "삼성전자",
     tagColor: C.red,
-    sentiment: "pos"
+    sentiment: "pos",
   },
   {
     id: 2,
@@ -95,7 +95,7 @@ const NEWS = [
     time: "4시간 전",
     tag: "미국증시",
     tagColor: C.green,
-    sentiment: "pos"
+    sentiment: "pos",
   },
   {
     id: 3,
@@ -104,7 +104,7 @@ const NEWS = [
     time: "1일 전",
     tag: "현대차",
     tagColor: C.blue,
-    sentiment: "neu"
+    sentiment: "neu",
   },
   {
     id: 4,
@@ -113,51 +113,102 @@ const NEWS = [
     time: "2일 전",
     tag: "카카오뱅크",
     tagColor: "#fbce07",
-    sentiment: "pos"
-  }
+    sentiment: "pos",
+  },
 ];
 
 const STOCKS = [
-  { 
-    id: 1, name: "삼성전자", ticker: "005930", targetShares: 100, currentShares: 73, 
-    avgPrice: 68400, currentPrice: 72100, color: C.red, category: "반도체",
+  {
+    id: 1,
+    name: "삼성전자",
+    ticker: "005930",
+    targetShares: 100,
+    currentShares: 73,
+    avgPrice: 68400,
+    currentPrice: 72100,
+    color: C.red,
+    category: "반도체",
     description: "세계 최대의 메모리 반도체 제조사로, 최근 HBM 시장 점유율 확대를 꾀하고 있습니다.",
-    dividend: "2.1%", per: "12.4", marketCap: "430조",
-    history: Array.from({ length: 10 }, (_, i) =&gt; ({ val: 68000 + Math.random() * 5000 }))
+    dividend: "2.1%",
+    per: "12.4",
+    marketCap: "430조",
+    history: Array.from({ length: 10 }, (_, i) =&gt; ({ val: 68000 + Math.random() * 5000 })),
   },
-  { 
-    id: 2, name: "TIGER 미국S&amp;P500", ticker: "360750", targetShares: 200, currentShares: 142, 
-    avgPrice: 15230, currentPrice: 16840, color: C.green, category: "ETF",
+  {
+    id: 2,
+    name: "TIGER 미국S&amp;P500",
+    ticker: "360750",
+    targetShares: 200,
+    currentShares: 142,
+    avgPrice: 15230,
+    currentPrice: 16840,
+    color: C.green,
+    category: "ETF",
     description: "미국 상장 대형주 500개 종목에 투자하는 ETF로, 장기적인 우상향을 목표로 합니다.",
-    dividend: "1.4%", per: "21.5", marketCap: "2.8조",
-    history: Array.from({ length: 10 }, (_, i) =&gt; ({ val: 15000 + Math.random() * 2000 }))
+    dividend: "1.4%",
+    per: "21.5",
+    marketCap: "2.8조",
+    history: Array.from({ length: 10 }, (_, i) =&gt; ({ val: 15000 + Math.random() * 2000 })),
   },
-  { 
-    id: 3, name: "현대차", ticker: "005380", targetShares: 50, currentShares: 27, 
-    avgPrice: 194500, currentPrice: 187000, color: C.blue, category: "자동차",
-    description: "글로벌 완성차 제조사로, 전기차 및 수소차 등 미래 모빌리티 시장을 선도하고 있습니다.",
-    dividend: "4.8%", per: "5.2", marketCap: "40조",
-    history: Array.from({ length: 10 }, (_, i) =&gt; ({ val: 180000 + Math.random() * 20000 }))
+  {
+    id: 3,
+    name: "현대차",
+    ticker: "005380",
+    targetShares: 50,
+    currentShares: 27,
+    avgPrice: 194500,
+    currentPrice: 187000,
+    color: C.blue,
+    category: "자동차",
+    description:
+      "글로벌 완성차 제조사로, 전기차 및 수소차 등 미래 모빌리티 시장을 선도하고 있습니다.",
+    dividend: "4.8%",
+    per: "5.2",
+    marketCap: "40조",
+    history: Array.from({ length: 10 }, (_, i) =&gt; ({ val: 180000 + Math.random() * 20000 })),
   },
-  { 
-    id: 4, name: "카카오뱅크", ticker: "323410", targetShares: 300, currentShares: 110, 
-    avgPrice: 24500, currentPrice: 26800, color: "#fbce07", category: "금융",
-    description: "국내 최대의 인터넷 전문 은행으로, 강력한 플랫폼 파워를 바탕으로 금융 혁신을 주도합니다.",
-    dividend: "0.8%", per: "32.1", marketCap: "12조",
-    history: Array.from({ length: 10 }, (_, i) =&gt; ({ val: 23000 + Math.random() * 5000 }))
+  {
+    id: 4,
+    name: "카카오뱅크",
+    ticker: "323410",
+    targetShares: 300,
+    currentShares: 110,
+    avgPrice: 24500,
+    currentPrice: 26800,
+    color: "#fbce07",
+    category: "금융",
+    description:
+      "국내 최대의 인터넷 전문 은행으로, 강력한 플랫폼 파워를 바탕으로 금융 혁신을 주도합니다.",
+    dividend: "0.8%",
+    per: "32.1",
+    marketCap: "12조",
+    history: Array.from({ length: 10 }, (_, i) =&gt; ({ val: 23000 + Math.random() * 5000 })),
   },
-  { 
-    id: 5, name: "KODEX 2차전지산업", ticker: "239660", targetShares: 150, currentShares: 88, 
-    avgPrice: 32000, currentPrice: 29500, color: "#a78bfa", category: "ETF",
+  {
+    id: 5,
+    name: "KODEX 2차전지산업",
+    ticker: "239660",
+    targetShares: 150,
+    currentShares: 88,
+    avgPrice: 32000,
+    currentPrice: 29500,
+    color: "#a78bfa",
+    category: "ETF",
     description: "국내 2차전지 밸류체인 핵심 기업들에 투자하여 에너지 전환 수혜를 목표로 합니다.",
-    dividend: "0.5%", per: "45.2", marketCap: "1.5조",
-    history: Array.from({ length: 10 }, (_, i) =&gt; ({ val: 28000 + Math.random() * 6000 }))
+    dividend: "0.5%",
+    per: "45.2",
+    marketCap: "1.5조",
+    history: Array.from({ length: 10 }, (_, i) =&gt; ({ val: 28000 + Math.random() * 6000 })),
   },
 ];
 
 const CMA_HISTORY = [
-  { day: "4/1", interest: 3200 }, { day: "4/2", interest: 3250 }, { day: "4/3", interest: 3300 },
-  { day: "4/4", interest: 3280 }, { day: "4/5", interest: 3400 }, { day: "4/6", interest: 3550 },
+  { day: "4/1", interest: 3200 },
+  { day: "4/2", interest: 3250 },
+  { day: "4/3", interest: 3300 },
+  { day: "4/4", interest: 3280 },
+  { day: "4/5", interest: 3400 },
+  { day: "4/6", interest: 3550 },
   { day: "4/7", interest: 3600 },
 ];
 
@@ -172,17 +223,21 @@ const ASSET_ALLOCATION = [
 const GlassCard = ({ children, className = "", noHover = false }: any) =&gt; (
   &lt;motion.div
     className={`rounded-3xl border p-6 relative overflow-hidden ${className}`}
-    style={{ 
-      background: C.glass, 
+    style={{
+      background: C.glass,
       borderColor: C.glassBorder,
       backdropFilter: "blur(20px)",
       WebkitBackdropFilter: "blur(20px)",
     }}
-    whileHover={noHover ? {} : { 
-      y: -5, 
-      borderColor: "rgba(225, 29, 72, 0.3)", 
-      boxShadow: "0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(225,29,72,0.1)" 
-    }}
+    whileHover={
+      noHover
+        ? {}
+        : {
+            y: -5,
+            borderColor: "rgba(225, 29, 72, 0.3)",
+            boxShadow: "0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(225,29,72,0.1)",
+          }
+    }
     transition={{ type: "spring", stiffness: 400, damping: 25 }}
   &gt;
     {children}
@@ -207,37 +262,60 @@ const StockModal = ({ stock, onClose }: { stock: any; onClose: () =&gt; void }) 
   if (!stock) return null;
 
   return (
-    &lt;motion.div 
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+    &lt;motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
       onClick={onClose}
     &gt;
-      &lt;motion.div 
-        initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }}
+      &lt;motion.div
+        initial={{ scale: 0.9, y: 20 }}
+        animate={{ scale: 1, y: 0 }}
+        exit={{ scale: 0.9, y: 20 }}
         className="w-full max-w-2xl rounded-3xl border overflow-hidden relative"
         style={{ background: "#0f172a", borderColor: C.glassBorder }}
         onClick={(e) =&gt; e.stopPropagation()}
       &gt;
-        &lt;button onClick={onClose} className="absolute top-6 right-6 p-2 rounded-full hover:bg-white/10 transition-colors z-10"&gt;
+        &lt;button
+          onClick={onClose}
+          className="absolute top-6 right-6 p-2 rounded-full hover:bg-white/10 transition-colors z-10"
+        &gt;
           &lt;X className="w-6 h-6" /&gt;
         &lt;/button&gt;
 
         &lt;div className="p-8 space-y-8"&gt;
           &lt;div className="flex items-center gap-4"&gt;
-            &lt;div className="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-black"
-                 style={{ backgroundColor: `${stock.color}20`, color: stock.color, border: `1px solid ${stock.color}40` }}&gt;
+            &lt;div
+              className="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-black"
+              style={{
+                backgroundColor: `${stock.color}20`,
+                color: stock.color,
+                border: `1px solid ${stock.color}40`,
+              }}
+            &gt;
               {stock.name[0]}
             &lt;/div&gt;
             &lt;div&gt;
               &lt;h2 className="text-3xl font-black tracking-tight"&gt;{stock.name}&lt;/h2&gt;
-              &lt;p className="text-sm font-bold text-slate-500 tracking-widest"&gt;{stock.ticker} · {stock.category}&lt;/p&gt;
+              &lt;p className="text-sm font-bold text-slate-500 tracking-widest"&gt;
+                {stock.ticker} · {stock.category}
+              &lt;/p&gt;
             &lt;/div&gt;
           &lt;/div&gt;
 
           &lt;div className="grid grid-cols-2 sm:grid-cols-4 gap-4"&gt;
             {[
-              { label: "현재가", val: `₩${stock.currentPrice.toLocaleString()}`, color: "text-white" },
-              { label: "수익률", val: `${(((stock.currentPrice - stock.avgPrice) / stock.avgPrice) * 100).toFixed(2)}%`, color: stock.currentPrice &gt;= stock.avgPrice ? "text-emerald-400" : "text-rose-400" },
+              {
+                label: "현재가",
+                val: `₩${stock.currentPrice.toLocaleString()}`,
+                color: "text-white",
+              },
+              {
+                label: "수익률",
+                val: `${(((stock.currentPrice - stock.avgPrice) / stock.avgPrice) * 100).toFixed(2)}%`,
+                color: stock.currentPrice &gt;= stock.avgPrice ? "text-emerald-400" : "text-rose-400",
+              },
               { label: "배당률", val: stock.dividend, color: "text-sky-400" },
               { label: "PER", val: stock.per, color: "text-purple-400" },
             ].map((item, i) =&gt; (
@@ -249,28 +327,42 @@ const StockModal = ({ stock, onClose }: { stock: any; onClose: () =&gt; void }) 
           &lt;/div&gt;
 
           &lt;div className="h-48 w-full"&gt;
-            &lt;p className="text-xs font-bold text-slate-500 mb-4 flex items-center gap-2"&gt;&lt;Activity className="w-4 h-4" /&gt; 최근 주가 추이&lt;/p&gt;
+            &lt;p className="text-xs font-bold text-slate-500 mb-4 flex items-center gap-2"&gt;
+              &lt;Activity className="w-4 h-4" /&gt; 최근 주가 추이
+            &lt;/p&gt;
             &lt;ResponsiveContainer width="100%" height="100%"&gt;
               &lt;AreaChart data={stock.history}&gt;
                 &lt;defs&gt;
                   &lt;linearGradient id="modalGradient" x1="0" y1="0" x2="0" y2="1"&gt;
-                    &lt;stop offset="5%" stopColor={stock.color} stopOpacity={0.3}/&gt;
-                    &lt;stop offset="95%" stopColor={stock.color} stopOpacity={0}/&gt;
+                    &lt;stop offset="5%" stopColor={stock.color} stopOpacity={0.3} /&gt;
+                    &lt;stop offset="95%" stopColor={stock.color} stopOpacity={0} /&gt;
                   &lt;/linearGradient&gt;
                 &lt;/defs&gt;
-                &lt;Area type="monotone" dataKey="val" stroke={stock.color} strokeWidth={3} fill="url(#modalGradient)" /&gt;
+                &lt;Area
+                  type="monotone"
+                  dataKey="val"
+                  stroke={stock.color}
+                  strokeWidth={3}
+                  fill="url(#modalGradient)"
+                /&gt;
               &lt;/AreaChart&gt;
             &lt;/ResponsiveContainer&gt;
           &lt;/div&gt;
 
           &lt;div className="space-y-3"&gt;
-            &lt;h3 className="text-sm font-bold flex items-center gap-2 text-slate-300"&gt;&lt;Info className="w-4 h-4" /&gt; 기업 개요&lt;/h3&gt;
+            &lt;h3 className="text-sm font-bold flex items-center gap-2 text-slate-300"&gt;
+              &lt;Info className="w-4 h-4" /&gt; 기업 개요
+            &lt;/h3&gt;
             &lt;p className="text-sm leading-relaxed text-slate-400"&gt;{stock.description}&lt;/p&gt;
           &lt;/div&gt;
 
           &lt;div className="flex gap-3"&gt;
-            &lt;button className="flex-1 py-4 rounded-2xl bg-rose-600 hover:bg-rose-700 font-black text-sm transition-all shadow-lg shadow-rose-600/20"&gt;추가 매수&lt;/button&gt;
-            &lt;button className="px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 font-bold text-sm transition-all"&gt;상세 차트 &lt;ExternalLink className="w-4 h-4 inline ml-1" /&gt;&lt;/button&gt;
+            &lt;button className="flex-1 py-4 rounded-2xl bg-rose-600 hover:bg-rose-700 font-black text-sm transition-all shadow-lg shadow-rose-600/20"&gt;
+              추가 매수
+            &lt;/button&gt;
+            &lt;button className="px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 font-bold text-sm transition-all"&gt;
+              상세 차트 &lt;ExternalLink className="w-4 h-4 inline ml-1" /&gt;
+            &lt;/button&gt;
           &lt;/div&gt;
         &lt;/div&gt;
       &lt;/motion.div&gt;
@@ -286,47 +378,77 @@ export default function App() {
   const totalAsset = 148327500;
 
   return (
-    &lt;div className="min-h-screen font-sans selection:bg-rose-500/30" 
-         style={{ background: C.bg, color: C.textPrimary }}&gt;
-      
+    &lt;div
+      className="min-h-screen font-sans selection:bg-rose-500/30"
+      style={{ background: C.bg, color: C.textPrimary }}
+    &gt;
       {/* 배경 장식 */}
       &lt;div className="fixed inset-0 pointer-events-none overflow-hidden z-0"&gt;
-        &lt;div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full blur-[120px]" style={{ background: "rgba(225,29,72,0.08)" }} /&gt;
-        &lt;div className="absolute bottom-[10%] left-[-5%] w-[500px] h-[500px] rounded-full blur-[100px]" style={{ background: "rgba(59,130,246,0.06)" }} /&gt;
+        &lt;div
+          className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full blur-[120px]"
+          style={{ background: "rgba(225,29,72,0.08)" }}
+        /&gt;
+        &lt;div
+          className="absolute bottom-[10%] left-[-5%] w-[500px] h-[500px] rounded-full blur-[100px]"
+          style={{ background: "rgba(59,130,246,0.06)" }}
+        /&gt;
       &lt;/div&gt;
 
       {/* 내비게이션 */}
-      &lt;nav className="sticky top-0 z-40 px-6 py-4 border-b" style={{ background: "rgba(2,6,23,0.8)", backdropFilter: "blur(20px)", borderColor: C.glassBorder }}&gt;
+      &lt;nav
+        className="sticky top-0 z-40 px-6 py-4 border-b"
+        style={{
+          background: "rgba(2,6,23,0.8)",
+          backdropFilter: "blur(20px)",
+          borderColor: C.glassBorder,
+        }}
+      &gt;
         &lt;div className="max-w-7xl mx-auto flex items-center justify-between"&gt;
           &lt;div className="flex items-center gap-3"&gt;
-            &lt;div className="w-10 h-10 rounded-2xl flex items-center justify-center shadow-2xl shadow-rose-500/20" style={{ background: `linear-gradient(135deg, ${C.red}, #9f1239)` }}&gt;
+            &lt;div
+              className="w-10 h-10 rounded-2xl flex items-center justify-center shadow-2xl shadow-rose-500/20"
+              style={{ background: `linear-gradient(135deg, ${C.red}, #9f1239)` }}
+            &gt;
               &lt;Layers className="w-5 h-5 text-white" /&gt;
             &lt;/div&gt;
             &lt;div&gt;
               &lt;h1 className="text-lg font-black tracking-tighter"&gt;PREMIUM ASSET v2.0&lt;/h1&gt;
-              &lt;p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest"&gt;Professional Investment Dashboard&lt;/p&gt;
+              &lt;p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest"&gt;
+                Professional Investment Dashboard
+              &lt;/p&gt;
             &lt;/div&gt;
           &lt;/div&gt;
           &lt;div className="flex items-center gap-4"&gt;
             &lt;div className="hidden md:flex items-center gap-6 mr-6 text-xs font-bold text-slate-400"&gt;
-              &lt;a href="#" className="hover:text-rose-500 transition-colors"&gt;포트폴리오&lt;/a&gt;
-              &lt;a href="#" className="hover:text-rose-500 transition-colors"&gt;시장분석&lt;/a&gt;
-              &lt;a href="#" className="hover:text-rose-500 transition-colors"&gt;AI리포트&lt;/a&gt;
+              &lt;a href="#" className="hover:text-rose-500 transition-colors"&gt;
+                포트폴리오
+              &lt;/a&gt;
+              &lt;a href="#" className="hover:text-rose-500 transition-colors"&gt;
+                시장분석
+              &lt;/a&gt;
+              &lt;a href="#" className="hover:text-rose-500 transition-colors"&gt;
+                AI리포트
+              &lt;/a&gt;
             &lt;/div&gt;
             &lt;div className="flex items-center gap-2"&gt;
-              &lt;button className="w-10 h-10 rounded-2xl flex items-center justify-center bg-white/5 border border-white/10 hover:bg-white/10 transition-all"&gt;&lt;Bell className="w-5 h-5" /&gt;&lt;/button&gt;
-              &lt;button className="w-10 h-10 rounded-2xl flex items-center justify-center bg-white/5 border border-white/10 hover:bg-white/10 transition-all"&gt;&lt;Settings className="w-5 h-5" /&gt;&lt;/button&gt;
+              &lt;button className="w-10 h-10 rounded-2xl flex items-center justify-center bg-white/5 border border-white/10 hover:bg-white/10 transition-all"&gt;
+                &lt;Bell className="w-5 h-5" /&gt;
+              &lt;/button&gt;
+              &lt;button className="w-10 h-10 rounded-2xl flex items-center justify-center bg-white/5 border border-white/10 hover:bg-white/10 transition-all"&gt;
+                &lt;Settings className="w-5 h-5" /&gt;
+              &lt;/button&gt;
             &lt;/div&gt;
           &lt;/div&gt;
         &lt;/div&gt;
       &lt;/nav&gt;
 
       &lt;main className="relative z-10 max-w-7xl mx-auto px-6 py-10 space-y-8"&gt;
-        
         {/* 1. 총 자산 강조 섹션 */}
         &lt;section className="text-center space-y-4 py-10"&gt;
           &lt;motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}&gt;
-            &lt;p className="text-sm font-bold text-slate-500 tracking-[0.3em] uppercase mb-2"&gt;Total Estimated Assets&lt;/p&gt;
+            &lt;p className="text-sm font-bold text-slate-500 tracking-[0.3em] uppercase mb-2"&gt;
+              Total Estimated Assets
+            &lt;/p&gt;
             &lt;h2 className="text-7xl md:text-8xl font-black tracking-tighter text-white drop-shadow-2xl"&gt;
               ₩{totalAsset.toLocaleString()}
             &lt;/h2&gt;
@@ -342,43 +464,73 @@ export default function App() {
         &lt;/section&gt;
 
         &lt;div className="grid grid-cols-1 lg:grid-cols-12 gap-8"&gt;
-          
           {/* 2. 주식 리스트 (Left) */}
           &lt;div className="lg:col-span-8 space-y-8"&gt;
             &lt;GlassCard noHover className="p-0"&gt;
-              &lt;div className="px-8 py-6 border-b flex items-center justify-between" style={{ borderColor: C.glassBorder }}&gt;
-                &lt;h3 className="text-lg font-black flex items-center gap-3"&gt;&lt;Activity className="w-5 h-5 text-rose-500" /&gt; 적립식 포트폴리오&lt;/h3&gt;
-                &lt;span className="text-xs font-bold px-3 py-1 rounded-full bg-white/5 text-slate-400"&gt;실시간 업데이트 중&lt;/span&gt;
+              &lt;div
+                className="px-8 py-6 border-b flex items-center justify-between"
+                style={{ borderColor: C.glassBorder }}
+              &gt;
+                &lt;h3 className="text-lg font-black flex items-center gap-3"&gt;
+                  &lt;Activity className="w-5 h-5 text-rose-500" /&gt; 적립식 포트폴리오
+                &lt;/h3&gt;
+                &lt;span className="text-xs font-bold px-3 py-1 rounded-full bg-white/5 text-slate-400"&gt;
+                  실시간 업데이트 중
+                &lt;/span&gt;
               &lt;/div&gt;
               &lt;div className="divide-y" style={{ borderColor: C.glassBorder }}&gt;
                 {STOCKS.map((stock) =&gt; (
-                  &lt;motion.div 
-                    key={stock.id} 
+                  &lt;motion.div
+                    key={stock.id}
                     className="px-8 py-6 flex items-center gap-6 cursor-pointer hover:bg-white/[0.02] transition-colors group"
                     onClick={() =&gt; setSelectedStock(stock)}
                     whileHover={{ x: 10 }}
                   &gt;
-                    &lt;div className="w-14 h-14 rounded-2xl flex items-center justify-center text-lg font-black shrink-0 transition-transform group-hover:scale-110"
-                         style={{ backgroundColor: `${stock.color}15`, color: stock.color, border: `1px solid ${stock.color}30` }}&gt;
+                    &lt;div
+                      className="w-14 h-14 rounded-2xl flex items-center justify-center text-lg font-black shrink-0 transition-transform group-hover:scale-110"
+                      style={{
+                        backgroundColor: `${stock.color}15`,
+                        color: stock.color,
+                        border: `1px solid ${stock.color}30`,
+                      }}
+                    &gt;
                       {stock.name[0]}
                     &lt;/div&gt;
                     &lt;div className="flex-1 min-w-0"&gt;
                       &lt;div className="flex items-center gap-3 mb-2"&gt;
                         &lt;h4 className="text-lg font-black truncate"&gt;{stock.name}&lt;/h4&gt;
-                        &lt;span className="text-[10px] px-2 py-0.5 rounded-lg bg-white/5 text-slate-500 font-bold uppercase tracking-widest"&gt;{stock.category}&lt;/span&gt;
+                        &lt;span className="text-[10px] px-2 py-0.5 rounded-lg bg-white/5 text-slate-500 font-bold uppercase tracking-widest"&gt;
+                          {stock.category}
+                        &lt;/span&gt;
                       &lt;/div&gt;
                       &lt;div className="flex items-center gap-4"&gt;
                         &lt;div className="flex-1"&gt;
-                          &lt;ProgressBar value={(stock.currentShares / stock.targetShares) * 100} color={stock.color} /&gt;
+                          &lt;ProgressBar
+                            value={(stock.currentShares / stock.targetShares) * 100}
+                            color={stock.color}
+                          /&gt;
                         &lt;/div&gt;
-                        &lt;span className="text-xs font-black text-slate-500 w-12 text-right"&gt;{Math.round((stock.currentShares / stock.targetShares) * 100)}%&lt;/span&gt;
+                        &lt;span className="text-xs font-black text-slate-500 w-12 text-right"&gt;
+                          {Math.round((stock.currentShares / stock.targetShares) * 100)}%
+                        &lt;/span&gt;
                       &lt;/div&gt;
                     &lt;/div&gt;
                     &lt;div className="text-right shrink-0"&gt;
-                      &lt;p className="text-lg font-black tracking-tight"&gt;₩{stock.currentPrice.toLocaleString()}&lt;/p&gt;
-                      &lt;p className={`text-xs font-bold flex items-center justify-end ${stock.currentPrice &gt;= stock.avgPrice ? 'text-emerald-400' : 'text-rose-400'}`}&gt;
-                        {stock.currentPrice &gt;= stock.avgPrice ? &lt;ArrowUpRight className="w-4 h-4" /&gt; : &lt;ArrowDownRight className="w-4 h-4" /&gt;}
-                        {(((stock.currentPrice - stock.avgPrice) / stock.avgPrice) * 100).toFixed(2)}%
+                      &lt;p className="text-lg font-black tracking-tight"&gt;
+                        ₩{stock.currentPrice.toLocaleString()}
+                      &lt;/p&gt;
+                      &lt;p
+                        className={`text-xs font-bold flex items-center justify-end ${stock.currentPrice &gt;= stock.avgPrice ? "text-emerald-400" : "text-rose-400"}`}
+                      &gt;
+                        {stock.currentPrice &gt;= stock.avgPrice ? (
+                          &lt;ArrowUpRight className="w-4 h-4" /&gt;
+                        ) : (
+                          &lt;ArrowDownRight className="w-4 h-4" /&gt;
+                        )}
+                        {(((stock.currentPrice - stock.avgPrice) / stock.avgPrice) * 100).toFixed(
+                          2,
+                        )}
+                        %
                       &lt;/p&gt;
                     &lt;/div&gt;
                   &lt;/motion.div&gt;
@@ -391,8 +543,12 @@ export default function App() {
               &lt;GlassCard className="flex flex-col justify-between"&gt;
                 &lt;div&gt;
                   &lt;div className="flex items-center justify-between mb-6"&gt;
-                    &lt;h3 className="text-sm font-black flex items-center gap-2 text-sky-400"&gt;&lt;Landmark className="w-5 h-5" /&gt; CMA 자산 관리&lt;/h3&gt;
-                    &lt;span className="text-[10px] font-black px-2 py-1 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30"&gt;연 3.55%&lt;/span&gt;
+                    &lt;h3 className="text-sm font-black flex items-center gap-2 text-sky-400"&gt;
+                      &lt;Landmark className="w-5 h-5" /&gt; CMA 자산 관리
+                    &lt;/h3&gt;
+                    &lt;span className="text-[10px] font-black px-2 py-1 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30"&gt;
+                      연 3.55%
+                    &lt;/span&gt;
                   &lt;/div&gt;
                   &lt;p className="text-xs font-bold text-slate-500 mb-1"&gt;CMA 평가 금액&lt;/p&gt;
                   &lt;h4 className="text-3xl font-black"&gt;₩38,700,000&lt;/h4&gt;
@@ -402,25 +558,48 @@ export default function App() {
                     &lt;BarChart data={CMA_HISTORY}&gt;
                       &lt;Bar dataKey="interest" fill={C.blue} radius={[4, 4, 0, 0]}&gt;
                         {CMA_HISTORY.map((entry, index) =&gt; (
-                          &lt;Cell key={`cell-${index}`} fill={index === CMA_HISTORY.length - 1 ? C.red : C.blue} opacity={0.6} /&gt;
+                          &lt;Cell
+                            key={`cell-${index}`}
+                            fill={index === CMA_HISTORY.length - 1 ? C.red : C.blue}
+                            opacity={0.6}
+                          /&gt;
                         ))}
                       &lt;/Bar&gt;
                     &lt;/BarChart&gt;
                   &lt;/ResponsiveContainer&gt;
                 &lt;/div&gt;
-                &lt;p className="text-[10px] text-slate-500 mt-4 text-center font-bold"&gt;최근 7일간 누적 이자 발생 추이&lt;/p&gt;
+                &lt;p className="text-[10px] text-slate-500 mt-4 text-center font-bold"&gt;
+                  최근 7일간 누적 이자 발생 추이
+                &lt;/p&gt;
               &lt;/GlassCard&gt;
 
               &lt;GlassCard className="flex flex-col justify-between"&gt;
                 &lt;div&gt;
-                  &lt;h3 className="text-sm font-black flex items-center gap-2 text-emerald-400 mb-6"&gt;&lt;PieIcon className="w-5 h-5" /&gt; 자산 배분 리포트&lt;/h3&gt;
+                  &lt;h3 className="text-sm font-black flex items-center gap-2 text-emerald-400 mb-6"&gt;
+                    &lt;PieIcon className="w-5 h-5" /&gt; 자산 배분 리포트
+                  &lt;/h3&gt;
                   &lt;div className="h-40 w-full"&gt;
                     &lt;ResponsiveContainer width="100%" height="100%"&gt;
                       &lt;PieChart&gt;
-                        &lt;Pie data={ASSET_ALLOCATION} innerRadius={40} outerRadius={60} paddingAngle={8} dataKey="value"&gt;
-                          {ASSET_ALLOCATION.map((entry, index) =&gt; &lt;Cell key={`cell-${index}`} fill={entry.color} stroke="none" /&gt;)}
+                        &lt;Pie
+                          data={ASSET_ALLOCATION}
+                          innerRadius={40}
+                          outerRadius={60}
+                          paddingAngle={8}
+                          dataKey="value"
+                        &gt;
+                          {ASSET_ALLOCATION.map((entry, index) =&gt; (
+                            &lt;Cell key={`cell-${index}`} fill={entry.color} stroke="none" /&gt;
+                          ))}
                         &lt;/Pie&gt;
-                        &lt;ReTooltip contentStyle={{ background: '#0f172a', border: 'none', borderRadius: '12px', fontSize: '10px' }} /&gt;
+                        &lt;ReTooltip
+                          contentStyle={{
+                            background: "#0f172a",
+                            border: "none",
+                            borderRadius: "12px",
+                            fontSize: "10px",
+                          }}
+                        /&gt;
                       &lt;/PieChart&gt;
                     &lt;/ResponsiveContainer&gt;
                   &lt;/div&gt;
@@ -429,7 +608,9 @@ export default function App() {
                   {ASSET_ALLOCATION.map((item, i) =&gt; (
                     &lt;div key={i} className="text-center"&gt;
                       &lt;p className="text-[9px] font-bold text-slate-500 mb-1"&gt;{item.name}&lt;/p&gt;
-                      &lt;p className="text-xs font-black" style={{ color: item.color }}&gt;{item.value}%&lt;/p&gt;
+                      &lt;p className="text-xs font-black" style={{ color: item.color }}&gt;
+                        {item.value}%
+                      &lt;/p&gt;
                     &lt;/div&gt;
                   ))}
                 &lt;/div&gt;
@@ -439,19 +620,24 @@ export default function App() {
 
           {/* 4. 뉴스 &amp; AI 진단 (Right) */}
           &lt;div className="lg:col-span-4 space-y-8"&gt;
-            
             {/* AI 진단 섹션 */}
             &lt;GlassCard className="border-rose-500/20" noHover&gt;
               &lt;div className="flex items-center justify-between mb-6"&gt;
-                &lt;h3 className="text-lg font-black flex items-center gap-2 text-rose-500"&gt;&lt;Brain className="w-6 h-6" /&gt; AI 포트폴리오 진단&lt;/h3&gt;
-                &lt;div className="w-12 h-12 rounded-2xl bg-rose-500 flex items-center justify-center text-2xl font-black text-white shadow-lg shadow-rose-500/40"&gt;A-&lt;/div&gt;
+                &lt;h3 className="text-lg font-black flex items-center gap-2 text-rose-500"&gt;
+                  &lt;Brain className="w-6 h-6" /&gt; AI 포트폴리오 진단
+                &lt;/h3&gt;
+                &lt;div className="w-12 h-12 rounded-2xl bg-rose-500 flex items-center justify-center text-2xl font-black text-white shadow-lg shadow-rose-500/40"&gt;
+                  A-
+                &lt;/div&gt;
               &lt;/div&gt;
               &lt;div className="space-y-4"&gt;
                 &lt;div className="p-4 rounded-2xl bg-rose-500/5 border border-rose-500/10"&gt;
                   &lt;p className="text-xs font-bold text-rose-300 mb-2"&gt;💡 핵심 분석 결과&lt;/p&gt;
                   &lt;p className="text-xs leading-relaxed text-slate-400"&gt;
-                    현재 포트폴리오는 &lt;span className="text-white font-bold"&gt;삼성전자&lt;/span&gt; 비중이 42%로 다소 편중되어 있습니다. 
-                    반도체 업황의 변동성에 대비하여 &lt;span className="text-white font-bold"&gt;S&amp;P500 ETF&lt;/span&gt; 비중을 현재 15%에서 25%까지 확대하는 전략적 자산 재배분을 권고합니다.
+                    현재 포트폴리오는 &lt;span className="text-white font-bold"&gt;삼성전자&lt;/span&gt; 비중이
+                    42%로 다소 편중되어 있습니다. 반도체 업황의 변동성에 대비하여{" "}
+                    &lt;span className="text-white font-bold"&gt;S&amp;P500 ETF&lt;/span&gt; 비중을 현재 15%에서
+                    25%까지 확대하는 전략적 자산 재배분을 권고합니다.
                   &lt;/p&gt;
                 &lt;/div&gt;
                 &lt;div className="grid grid-cols-2 gap-3"&gt;
@@ -469,25 +655,42 @@ export default function App() {
 
             {/* 뉴스 섹션 */}
             &lt;GlassCard noHover className="p-0"&gt;
-              &lt;div className="px-6 py-5 border-b flex items-center justify-between" style={{ borderColor: C.glassBorder }}&gt;
-                &lt;h3 className="text-sm font-black flex items-center gap-2"&gt;&lt;Newspaper className="w-5 h-5 text-rose-500" /&gt; 실시간 종목 뉴스&lt;/h3&gt;
+              &lt;div
+                className="px-6 py-5 border-b flex items-center justify-between"
+                style={{ borderColor: C.glassBorder }}
+              &gt;
+                &lt;h3 className="text-sm font-black flex items-center gap-2"&gt;
+                  &lt;Newspaper className="w-5 h-5 text-rose-500" /&gt; 실시간 종목 뉴스
+                &lt;/h3&gt;
                 &lt;span className="flex h-2 w-2 rounded-full bg-rose-500 animate-pulse" /&gt;
               &lt;/div&gt;
               &lt;div className="p-2 space-y-2"&gt;
                 {NEWS.map((news) =&gt; (
-                  &lt;div key={news.id} className="p-4 rounded-2xl hover:bg-white/5 transition-all cursor-pointer group"&gt;
+                  &lt;div
+                    key={news.id}
+                    className="p-4 rounded-2xl hover:bg-white/5 transition-all cursor-pointer group"
+                  &gt;
                     &lt;div className="flex items-center gap-2 mb-2"&gt;
-                      &lt;span className="text-[9px] font-black px-2 py-0.5 rounded bg-white/10 text-slate-400 uppercase tracking-tighter"&gt;{news.source}&lt;/span&gt;
+                      &lt;span className="text-[9px] font-black px-2 py-0.5 rounded bg-white/10 text-slate-400 uppercase tracking-tighter"&gt;
+                        {news.source}
+                      &lt;/span&gt;
                       &lt;span className="text-[9px] font-bold text-slate-600"&gt;{news.time}&lt;/span&gt;
-                      &lt;span className={`text-[9px] font-black ml-auto ${news.sentiment === 'pos' ? 'text-emerald-400' : 'text-slate-400'}`}&gt;
-                        {news.sentiment === 'pos' ? 'POSITIVE' : 'NEUTRAL'}
+                      &lt;span
+                        className={`text-[9px] font-black ml-auto ${news.sentiment === "pos" ? "text-emerald-400" : "text-slate-400"}`}
+                      &gt;
+                        {news.sentiment === "pos" ? "POSITIVE" : "NEUTRAL"}
                       &lt;/span&gt;
                     &lt;/div&gt;
-                    &lt;h4 className="text-xs font-bold leading-relaxed group-hover:text-rose-500 transition-colors line-clamp-2"&gt;{news.title}&lt;/h4&gt;
+                    &lt;h4 className="text-xs font-bold leading-relaxed group-hover:text-rose-500 transition-colors line-clamp-2"&gt;
+                      {news.title}
+                    &lt;/h4&gt;
                   &lt;/div&gt;
                 ))}
               &lt;/div&gt;
-              &lt;button className="w-full py-4 text-[10px] font-black text-slate-500 hover:text-white transition-colors border-t" style={{ borderColor: C.glassBorder }}&gt;
+              &lt;button
+                className="w-full py-4 text-[10px] font-black text-slate-500 hover:text-white transition-colors border-t"
+                style={{ borderColor: C.glassBorder }}
+              &gt;
                 VIEW ALL MARKET NEWS
               &lt;/button&gt;
             &lt;/GlassCard&gt;
@@ -495,7 +698,9 @@ export default function App() {
             {/* 목표 자산 섹션 */}
             &lt;GlassCard&gt;
               &lt;div className="flex items-center justify-between mb-6"&gt;
-                &lt;h3 className="text-sm font-black flex items-center gap-2 text-rose-500"&gt;&lt;Target className="w-5 h-5" /&gt; 은퇴 목표 달성률&lt;/h3&gt;
+                &lt;h3 className="text-sm font-black flex items-center gap-2 text-rose-500"&gt;
+                  &lt;Target className="w-5 h-5" /&gt; 은퇴 목표 달성률
+                &lt;/h3&gt;
                 &lt;span className="text-lg font-black text-white"&gt;14.8%&lt;/span&gt;
               &lt;/div&gt;
               &lt;div className="space-y-4"&gt;
@@ -505,8 +710,10 @@ export default function App() {
                   &lt;span&gt;₩1,000,000,000&lt;/span&gt;
                 &lt;/div&gt;
                 &lt;p className="text-[11px] text-center leading-relaxed text-slate-400"&gt;
-                  현재의 투자 속도를 유지할 경우,&lt;br /&gt;
-                  &lt;span className="text-white font-black"&gt;2034년 10월&lt;/span&gt;에 목표 자산에 도달합니다.
+                  현재의 투자 속도를 유지할 경우,
+                  &lt;br /&gt;
+                  &lt;span className="text-white font-black"&gt;2034년 10월&lt;/span&gt;에 목표 자산에
+                  도달합니다.
                 &lt;/p&gt;
               &lt;/div&gt;
             &lt;/GlassCard&gt;
@@ -514,7 +721,10 @@ export default function App() {
         &lt;/div&gt;
       &lt;/main&gt;
 
-      &lt;footer className="max-w-7xl mx-auto px-6 py-12 border-t text-center" style={{ borderColor: C.glassBorder }}&gt;
+      &lt;footer
+        className="max-w-7xl mx-auto px-6 py-12 border-t text-center"
+        style={{ borderColor: C.glassBorder }}
+      &gt;
         &lt;p className="text-[10px] font-black text-slate-600 tracking-[0.5em] uppercase"&gt;
           Designed for Professional Investors · Data is fictional for demo purposes
         &lt;/p&gt;
