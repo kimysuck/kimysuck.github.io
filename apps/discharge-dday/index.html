@@ -340,6 +340,8 @@
         animation: pulseAnimation 1.8s infinite;
       }
 
+      .active-status-pill.done .pulse-dot { animation: none; }
+
       @keyframes pulseAnimation {
         0%, 100% { opacity: 1; transform: scale(1); }
         50% { opacity: 0.4; transform: scale(0.85); }
@@ -1258,9 +1260,9 @@
           <div>
             <div class="dday-header-row">
               <span class="dday-title-sub">만기전역 카운트다운</span>
-              <span class="active-status-pill">
+              <span class="active-status-pill" id="service-status">
                 <span class="pulse-dot"></span>
-                실시간 복무 진행 중
+                <span id="service-status-text">실시간 복무 진행 중</span>
               </span>
             </div>
             <div class="dday-display-wrapper">
@@ -1509,7 +1511,7 @@
       // 2025-04-01 ~ 2026-09-30 KST
       const ENLISTMENT_DATE = new Date('2025-04-01T00:00:00+09:00');
       const DISCHARGE_DATE = new Date('2026-09-30T00:00:00+09:00');
-      const TOTAL_SERVICE_DAYS = 548; // 육군 18개월 만기 복무일 기준
+      const TOTAL_SERVICE_DAYS = 548; // 입대일과 전역일을 모두 포함한 복무일
 
       /* ==========================================================================
          2. 30+ POST-DISCHARGE TIPS DATABASE
@@ -1822,7 +1824,11 @@
         document.getElementById('progress-bar-fill').style.width = `${percent}%`;
 
         // 4. Progress Footer Stats
-        const servedDays = Math.max(0, Math.floor(servedDurationMs / (1000 * 60 * 60 * 24)));
+        // 입대일을 1일째로 세고, 전역한 뒤에는 총 복무일에서 멈춘다
+        const servedDays = Math.min(TOTAL_SERVICE_DAYS, Math.max(0, Math.floor(servedDurationMs / (1000 * 60 * 60 * 24)) + 1));
+        const discharged = remainingMs <= 0;
+        document.getElementById('service-status').classList.toggle('done', discharged);
+        document.getElementById('service-status-text').textContent = discharged ? '만기전역 완료' : '실시간 복무 진행 중';
         document.getElementById('stat-served-days').textContent = `복무: ${servedDays}일`;
         document.getElementById('stat-remaining-days').textContent = `잔여: ${remainingDaysCeil}일`;
         document.getElementById('stat-total-days').textContent = `총 ${TOTAL_SERVICE_DAYS}일`;

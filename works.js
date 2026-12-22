@@ -11,14 +11,17 @@
     links: [{ label: '소스 코드', href: 'https://…' }], // (선택) 추가 링크
     video: 'assets/video/아이디.mp4', // (선택) 시연 영상 → 카드에 '▶ 시연 영상' (같은 이름의 .jpg를 첫 화면으로)
     detail: 'works/아이디.html',  // (선택) 상세 페이지 → 카드에 '자세히 보기'
-    why: '왜 만들었나',            // (선택) 아래 네 칸은 카드의 '더보기'에 보임
+    why: '왜 만들었나',            // (선택) 아래 칸들은 카드의 '더보기'에 보임
     did: ['내가 한 일'],           // 기획·결정·검증처럼 '내 몫'
+    studied: ['공부한 점'],        // 만들면서 공부한 개념
+    learned: ['알게 된 점'],       // 해 보고 깨달은 것
     result: ['결과'],             // 숫자는 측정 조건과 함께
     ai: 'AI를 어디에 썼는지',
-    featured: 1,                // (선택) 대표작 순서. 적으면 위쪽 '대표작'에, 없으면 '학습·실험 기록'에 보임
-    // ↓ 학습·실험 기록은 tags 대신 아래 세 칸을 적으면 분류 버튼이 저절로 생김
+    featured: 1,                // (선택) 대표작 순서. 적으면 위쪽 '대표작'에, 없으면 '실험·공부 프로젝트'에 보임
+    note: true,                 // (선택) 글로 정리한 공부 기록이면 적기 → 맨 아래 '공부 기록'에 보임
+    // ↓ 실험·공부 프로젝트는 tags 대신 아래 세 칸을 적으면 분류 버튼이 저절로 생김
     fields: ['배운 분야'],         // 생성형 AI 연결 / 화면 · 그래프 / 게임 · 3D / 소리 · 동작 인식 / 규칙 · 계산 (여러 개 가능)
-    status: '완성도',             // 완성 / 체험판 / 디자인 시안 / 공부 기록 (뜻은 main.js의 STATUS)
+    status: '완성도',             // 완성 / 체험판 / 디자인 시안 (뜻은 main.js의 STATUS)
     tools: ['만든 도구'],          // Google AI Studio / Replit (여러 개 가능)
   },
 */
@@ -28,9 +31,8 @@ window.WORKS = [
     title: '바이브 코딩 학습 기록',
     summary: 'AI로 서비스 하나를 완성하는 것을 목표로 군 복무 중에 공부한 기록. 투자 대시보드와 재테크 가이드를 만들며 쓴 프롬프트, 시행착오, 코드까지 날짜별로 담았다.',
     date: '2026-04',
-    fields: ['생성형 AI 연결', '화면 · 그래프'],
-    status: '공부 기록',
-    tools: ['Google AI Studio', 'Replit'],
+    note: true,
+    tags: ['공부 기록', '생성형 AI'],
     thumb: 'assets/vibe-coding.jpg?v=2',
     link: './works/vibe-coding/',
     links: [{ label: '1일차', href: './works/vibe-coding/day1.html', same: true }, { label: '2일차', href: './works/vibe-coding/day2.html', same: true }],
@@ -49,6 +51,8 @@ window.WORKS = [
     thumb: 'assets/ai-finance-guide.jpg?v=2',
     link: 'https://ai-finance-guide-sandy.vercel.app',
     links: [{ label: '제작 과정', href: './works/vibe-coding/day2.html', same: true }],
+    studied: ['Gemini API 키 발급부터 요청과 응답까지의 흐름', 'AI 답변을 정해진 형식(JSON)으로 받아 화면 카드에 맞추는 방법'],
+    learned: ['같은 22세라도 직업만 바꾸면 조언이 달라졌다. 조건문이 아니라 AI가 답한다는 것을 비교로 확인했다', 'AI가 디자인은 그대로라고 했지만 실제로는 사라진 적이 있다. 결과는 직접 실행해 봐야 한다'],
     ai: 'Replit과 Google AI Studio로 제작. 조언과 진단은 Google Gemini가 생성',
   },
   {
@@ -62,6 +66,8 @@ window.WORKS = [
     thumb: 'assets/finguide-ai.jpg?v=2',
     link: 'https://fin-guide-ai-seven.vercel.app',
     links: [{ label: '제작 과정', href: './works/vibe-coding/day2.html', same: true }],
+    studied: ['같은 프롬프트를 Replit과 AI Studio에 넣어 결과 비교하기', '잘 쓴 프롬프트의 구조 분석: 핵심 먼저 쓰기, 역할 주기, 생략 없는 전체 코드 요구하기'],
+    learned: ['프롬프트가 같아도 도구에 따라 디자인과 동작 방식이 다르다', 'AI 기능은 화면만으로 완성되지 않는다. API가 연결되어야 실제로 답한다', '단어를 많이 알수록 프롬프트를 짧고 정확하게 쓸 수 있다'],
     ai: 'Google AI Studio로 제작. 조언과 분석은 Google Gemini가 생성',
   },
   {
@@ -98,7 +104,7 @@ window.WORKS = [
     fields: ['화면 · 그래프', '소리 · 동작 인식'],
     status: '완성',
     tools: ['Google AI Studio'],
-    thumb: 'assets/discharge-dday.jpg?v=2',
+    thumb: 'assets/discharge-dday.jpg?v=3',
     link: './apps/discharge-dday/',
     ai: 'Google AI Studio로 제작',
   },
@@ -113,6 +119,8 @@ window.WORKS = [
     thumb: 'assets/premium-asset-dashboard.jpg?v=2',
     link: './apps/premium-asset-dashboard/',
     links: [{ label: '제작 과정', href: './works/vibe-coding/day1.html', same: true }],
+    studied: ['프롬프트 4원칙: 역할과 맥락 주기, 입력과 출력 정하기, 단계별로 나누기, 에러 메시지를 그대로 전달하기', 'React로 만드는 화면 구성과 종목별 상세 창'],
+    learned: ['AI에게 코드를 간략하게 줄이게 하면 앞서 부탁한 기능이 말없이 빠질 수 있다. 총자산, 종목 상세, 뉴스가 사라진 것을 찾아 다시 요청했다', '양보할 수 없는 핵심을 네 가지로 못 박아 요청하니 원하는 결과가 나왔다', 'AI를 도구로 쓰는지, 의지하는지 돌아보고 프롬프트 쓰는 법부터 배우기 시작했다'],
     ai: 'Google AI Studio로 제작. 화면의 AI 진단은 예시 문구',
   },
   {
@@ -162,6 +170,8 @@ window.WORKS = [
     thumb: 'assets/wealth-navigator.jpg?v=2',
     link: './apps/wealth-navigator/',
     links: [{ label: '제작 과정', href: './works/vibe-coding/day2.html', same: true }],
+    studied: ['AI가 만든 코드를 처음부터 직접 읽기', '조건문(if-else)과 미리 적어 둔 답변의 구조'],
+    learned: ['입력에 따라 답이 달라져도 AI가 아닐 수 있다. 읽어 보니 20대면 모두 같은 문장이 나오는 조건문이었다', '외부 AI와 통신하는 코드가 있는지 보면 진짜 AI인지 구별할 수 있다', 'AI 도구의 설명도 그대로 믿지 말고 코드로 확인해야 한다'],
     ai: 'Replit의 AI 에이전트로 제작. 원래 버전은 Google Gemini 연동, 공개판은 API 키 보호를 위해 규칙 기반으로 동작',
   },
   {
@@ -175,6 +185,8 @@ window.WORKS = [
     thumb: 'assets/asset-dashboard.jpg?v=2',
     link: './apps/asset-dashboard/',
     links: [{ label: '제작 과정', href: './works/vibe-coding/day1.html', same: true }],
+    studied: ['웹의 세 요소: HTML은 뼈대, CSS는 디자인, JavaScript는 동작', 'fetch로 외부 시세를 불러오는 방법과 API 키의 역할', '화면 → 가짜 데이터 → 진짜 데이터 순서로 만드는 개발 흐름'],
+    learned: ['넣고 싶은 기능을 하나씩 나눠 적어 요청하자 결과물 수준이 크게 올라갔다', '제작 중 삼성전자 실제 주가를 넣어 보니 400원쯤 차이가 났다. 무료 시세는 늦게 들어올 수 있어 출처와 시점을 확인해야 한다'],
     ai: 'Replit의 AI 에이전트로 제작',
   },
   {

@@ -66,8 +66,13 @@ h2 { margin: 0; font-size: 20px; font-weight: 700; }
 @media (min-width: 960px) {
   .featured .card:first-child { display: grid; grid-template-columns: 1.25fr 1fr; align-items: start; }
 }
-/* 학습·실험 기록: 소개는 세 줄까지만, '더보기'를 펼치면 전부 */
-.records { margin-top: clamp(56px, 9vw, 96px); }
+/* 공부 기록: 한 줄에 하나씩, 이미지는 작게 */
+.notes .grid { grid-template-columns: 1fr; }
+@media (min-width: 760px) {
+  .notes .card { display: grid; grid-template-columns: 1fr 1.6fr; align-items: start; }
+}
+/* 실험·공부 프로젝트: 소개는 세 줄까지만, '더보기'를 펼치면 전부 */
+.records, .notes { margin-top: clamp(56px, 9vw, 96px); }
 .note { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
 .records h3 { font-size: 17px; }
 .records .sum { font-size: 14px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }

@@ -1,8 +1,9 @@
 (() => {
   const all = (window.WORKS || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  // featured 숫자가 있으면 '대표작'(숫자 순서), 없으면 '학습·실험 기록'(최신순)
+  // featured 숫자가 있으면 '대표작'(숫자 순서), note면 '공부 기록', 나머지는 '실험·공부 프로젝트'(최신순)
   const featured = all.filter((w) => w.featured).sort((a, b) => a.featured - b.featured);
-  const works = all.filter((w) => !w.featured);
+  const works = all.filter((w) => !w.featured && !w.note);
+  const notes = all.filter((w) => w.note && !w.featured);
   const grid = document.getElementById('grid');
   const filters = document.getElementById('filters');
   const count = document.getElementById('count');
@@ -18,7 +19,6 @@
     '완성': '핵심 기능이 실제로 동작해 바로 써 볼 수 있음',
     '체험판': '써 볼 수 있지만 핵심 일부를 단순하게 바꿔 둠',
     '디자인 시안': '가상 데이터로 화면만 만든 것',
-    '공부 기록': '배운 과정을 정리한 글과 코드',
   };
 
   function card(w) {
@@ -39,9 +39,9 @@
     const ha = el('a', '', w.title); ha.href = safe(w.link); ha.target = '_blank'; ha.rel = 'noopener';
     h.append(ha);
     body.append(meta, h, el('p', 'sum', w.summary || ''));
-    // 더보기: 왜 · 내가 한 일 · 결과 · AI 활용 (있는 칸만, 궁금한 사람만 펼쳐 봄)
+    // 더보기: 왜 · 내가 한 일 · 공부한 점 · 알게 된 점 · 결과 · AI 활용 (있는 칸만, 궁금한 사람만 펼쳐 봄)
     let how = null;
-    const rows = [['왜', w.why], ['내가 한 일', w.did], ['결과', w.result], ['AI 활용', w.ai]]
+    const rows = [['왜', w.why], ['내가 한 일', w.did], ['공부한 점', w.studied], ['알게 된 점', w.learned], ['결과', w.result], ['AI 활용', w.ai]]
       .filter(([, v]) => v && (!Array.isArray(v) || v.length));
     if (rows.length) {
       const d = el('details', 'how');
@@ -95,8 +95,10 @@
 
   featured.forEach((w) => document.getElementById('featured').append(card(w)));
   document.getElementById('count-featured').textContent = featured.length;
+  notes.forEach((w) => document.getElementById('notes').append(card(w)));
+  document.getElementById('count-notes').textContent = notes.length;
 
-  // 학습·실험 기록 분류: 줄마다 하나씩 고르고, 여러 줄을 고르면 모두 맞는 작품만 보인다
+  // 실험·공부 프로젝트 분류: 줄마다 하나씩 고르고, 여러 줄을 고르면 모두 맞는 작품만 보인다
   const FACETS = [['fields', '배운 분야'], ['status', '완성도'], ['tools', '만든 도구']];
   const picked = {};
   const vals = (w, key) => [].concat(w[key] || []);
