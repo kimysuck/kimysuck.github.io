@@ -13,6 +13,14 @@
   // 바깥 주소만 허용 (javascript: 같은 주소가 섞여 들어가지 않게)
   const safe = (u) => /^(https?:\/\/|\.?\/|assets\/|works\/)/.test(u || '') ? u : '#';
 
+  // 완성도의 뜻 (느낌이 아니라 실제로 동작하는지로 나눈다)
+  const STATUS = {
+    '완성': '핵심 기능이 실제로 동작해 바로 써 볼 수 있음',
+    '체험판': '써 볼 수 있지만 핵심 일부를 단순하게 바꿔 둠',
+    '디자인 시안': '가상 데이터로 화면만 만든 것',
+    '공부 기록': '배운 과정을 정리한 글과 코드',
+  };
+
   function card(w) {
     const li = el('li', 'card');
     li.id = w.id;
@@ -25,7 +33,8 @@
     const body = el('div', 'body');
     const meta = el('p', 'meta');
     meta.append(el('time', '', fmt(w.date)));
-    (w.tags || []).forEach((t) => meta.append(el('span', 'tag', t)));
+    if (w.status && !w.featured) { const s = el('span', 'tag status', w.status); s.title = STATUS[w.status] || ''; meta.append(s); }
+    (w.featured ? w.tags || [] : w.fields || w.tags || []).forEach((t) => meta.append(el('span', 'tag', t)));
     const h = el('h3');
     const ha = el('a', '', w.title); ha.href = safe(w.link); ha.target = '_blank'; ha.rel = 'noopener';
     h.append(ha);
@@ -87,29 +96,56 @@
   featured.forEach((w) => document.getElementById('featured').append(card(w)));
   document.getElementById('count-featured').textContent = featured.length;
 
-  let current = '전체';
+  // 학습·실험 기록 분류: 줄마다 하나씩 고르고, 여러 줄을 고르면 모두 맞는 작품만 보인다
+  const FACETS = [['fields', '배운 분야'], ['status', '완성도'], ['tools', '만든 도구']];
+  const picked = {};
+  const vals = (w, key) => [].concat(w[key] || []);
+  const match = (w, skip) => FACETS.every(([k]) => k === skip || !picked[k] || vals(w, k).includes(picked[k]));
+  const chips = [];
+  const hint = el('p', 'hint');
+  const reset = el('button', 'reset', '분류 초기화');
+  reset.type = 'button';
+  reset.addEventListener('click', () => { FACETS.forEach(([k]) => delete picked[k]); render(); filters.querySelector('.chip').focus(); });
+
   function render() {
-    grid.replaceChildren();
-    const list = current === '전체' ? works : works.filter((w) => (w.tags || [])[0] === current);
-    list.forEach((w) => grid.append(card(w)));
+    const list = works.filter((w) => match(w));
+    grid.replaceChildren(...list.map(card));
     count.textContent = list.length;
-    if (!list.length) grid.append(el('li', 'empty', '아직 작업이 없어요.'));
+    // 숫자는 다른 줄에서 고른 조건까지 반영한 개수. 0개가 되는 버튼은 누를 수 없게 한다
+    chips.forEach(({ b, n, key, v }) => {
+      const c = works.filter((w) => match(w, key) && (!v || vals(w, key).includes(v))).length;
+      const on = (picked[key] || '') === v;
+      n.textContent = c;
+      b.setAttribute('aria-pressed', String(on));
+      b.disabled = !c && !on;
+    });
+    hint.textContent = picked.status ? `${picked.status}: ${STATUS[picked.status] || ''}` : '';
+    reset.hidden = !Object.values(picked).some(Boolean);
   }
 
-  // 분류 버튼: 각 작품의 첫 번째 태그(분류)로 만든다. 대표작은 분류와 상관없이 늘 보인다
-  const tags = ['전체', ...new Set(works.map((w) => (w.tags || [])[0]).filter(Boolean))];
-  if (tags.length > 2) {
-    tags.forEach((t) => {
-      const b = el('button', 'chip', t);
+  FACETS.forEach(([key, name]) => {
+    const row = el('div', 'facet');
+    row.setAttribute('role', 'group'); row.setAttribute('aria-label', name);
+    const box = el('div', 'chips');
+    // 완성도는 STATUS에 적은 순서, 나머지는 작품이 많은 순서
+    const n = (v) => works.filter((w) => vals(w, key).includes(v)).length;
+    const list = [...new Set(works.flatMap((w) => vals(w, key)))];
+    if (key === 'status') { const o = Object.keys(STATUS); list.sort((a, b) => o.indexOf(a) - o.indexOf(b)); } else list.sort((a, b) => n(b) - n(a));
+    ['', ...list].forEach((v) => {
+      const b = el('button', 'chip', v || '전체');
       b.type = 'button';
-      b.setAttribute('aria-pressed', String(t === current));
-      b.addEventListener('click', () => {
-        current = t;
-        filters.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
-        render();
-      });
-      filters.append(b);
+      const num = el('span', 'num');
+      b.append(' ', num);
+      b.addEventListener('click', () => { picked[key] = v; render(); });
+      chips.push({ b, n: num, key, v });
+      box.append(b);
     });
-  }
+    row.append(el('span', 'fname', name), box);
+    filters.append(row);
+  });
+  const foot = el('div', 'ffoot');
+  hint.setAttribute('aria-live', 'polite');
+  foot.append(hint, reset);
+  filters.append(foot);
   render();
 })();
