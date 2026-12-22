@@ -19,6 +19,36 @@
 */
 window.WORKS = [
   {
+    id: 'mbti-novel',
+    title: '지우와의 MBTI 이야기 — 대화형 비주얼 노벨',
+    summary: '친구 지우와 옥상 점심, 소나기, 길고양이 세 가지 이야기를 나누면 대화 속 표현으로 MBTI를 추측해 주는 브라우저 게임. 답변의 키워드를 점수로 바꿔 16가지 유형 중 하나를 보여 준다.',
+    date: '2026-04',
+    tags: ['게임', 'React'],
+    thumb: 'assets/mbti-novel.jpg',
+    link: './apps/mbti-novel/',
+    ai: 'Replit의 AI 에이전트로 제작. 게임 속 대화와 결과는 AI 호출 없이 정해진 대본과 규칙으로 동작',
+  },
+  {
+    id: 'wealth-navigator',
+    title: '맞춤 재테크 가이드',
+    summary: '나이·직업·자산·월 수입을 입력하면 수입 배분과 자산 성장 그래프, 재테크 조언을 보여 주는 웹앱. 공개판은 AI 대신 미리 정한 규칙으로 조언하는 데모이며, 투자 권유가 아니다.',
+    date: '2026-04',
+    tags: ['서비스 · 앱', 'React'],
+    thumb: 'assets/wealth-navigator.jpg',
+    link: './apps/wealth-navigator/',
+    ai: 'Replit의 AI 에이전트로 제작. 원래 버전은 Google Gemini 연동, 공개판은 API 키 보호를 위해 규칙 기반으로 동작',
+  },
+  {
+    id: 'asset-dashboard',
+    title: 'VIBE INVEST — 자산 관리 대시보드',
+    summary: '자산 비중, CMA 이자 추이, 적립 종목을 한 화면에 모은 다크 테마 투자 대시보드 시안. 화면의 금액·시세·진단은 모두 가상 데이터다.',
+    date: '2026-04',
+    tags: ['서비스 · 앱', 'React'],
+    thumb: 'assets/asset-dashboard.jpg',
+    link: './apps/asset-dashboard/',
+    ai: 'Replit의 AI 에이전트로 제작',
+  },
+  {
     id: 'my-trip-sydney',
     title: '나 홀로 시드니 — 7박 8일 여행 기록',
     summary: '전역 기념으로 떠난 인생 첫 홀로 배낭여행. 8일 일정과 날짜별 동선 지도, 이동 시간, 직접 찍은 사진·영상과 하루하루의 이야기를 블로그처럼 정리했다.',
