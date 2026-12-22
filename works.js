@@ -43,6 +43,17 @@ window.WORKS = [
     ai: 'Replit과 Google AI Studio로 제작. 조언과 진단은 Google Gemini가 생성',
   },
   {
+    id: 'finguide-ai',
+    title: 'FinGuide AI — 스마트 재테크 가이드',
+    summary: '같은 프롬프트를 Replit과 AI Studio에 넣어 비교할 때 AI Studio가 만든 재테크 가이드. 기본 정보를 넣으면 자산 비율 그래프와 Google Gemini의 조언을 보여 주고, 예적금·주식을 더하면 정밀 분석까지 이어진다. 참고용이며 투자 권유가 아니다.',
+    date: '2026-04',
+    tags: ['서비스 · 앱', 'AI'],
+    thumb: 'assets/finguide-ai.jpg',
+    link: 'https://fin-guide-ai-seven.vercel.app',
+    links: [{ label: '제작 과정', href: './works/vibe-coding/day2.html', same: true }],
+    ai: 'Google AI Studio로 제작. 조언과 분석은 Google Gemini가 생성',
+  },
+  {
     id: 'astra-soul-observatory',
     title: '아스트라 영혼 관측소',
     summary: '영혼 분석가 루미엔이 일상 속 상황을 질문으로 건네고, 대답을 따라 대화를 이어 가며 성향을 읽어 주는 AI 대화 앱. 답변은 Google Gemini가 실시간으로 만들며, 재미로 보는 콘텐츠다. AI 서버가 붐비면 답이 늦을 수 있다.',
