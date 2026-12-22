@@ -19,6 +19,28 @@
 */
 window.WORKS = [
   {
+    id: 'pitching-simulator',
+    title: '3D 야구 투구 시뮬레이터',
+    summary: '웹캠 앞에서 팔을 휘두르면 상체 동작을 읽어 3D 야구장에 공을 던지는 게임. 카메라가 없어도 버튼이나 스페이스바로 던질 수 있고, 구속과 스트라이크·볼을 바로 보여 준다. 자세 인식은 브라우저 안에서 처리한다.',
+    date: '2026-09',
+    tags: ['게임', '3D · WebGL'],
+    thumb: 'assets/pitching-simulator.jpg',
+    link: './apps/pitching-simulator/',
+    links: [{ label: '소스 코드', href: 'https://github.com/kimysuck/3D-Baseball-Pitching-Simulator' }],
+    ai: 'Google AI Studio로 제작. 자세 인식은 Google MediaPipe 모델 사용',
+  },
+  {
+    id: 'baseball-captain',
+    title: '우리동네 야구대장 — 사회인 야구팀 관리',
+    summary: '선수 카드 등록, 수비 위치와 타순 짜기, 경기 기록과 통산 성적까지 한곳에서 관리하는 사회인 야구팀용 웹앱. 기록은 쓰는 사람의 브라우저에만 저장된다. 처음 보이는 선수와 기록은 예시다.',
+    date: '2026-06',
+    tags: ['서비스 · 앱', 'React'],
+    thumb: 'assets/baseball-captain.jpg',
+    link: './apps/baseball-captain/',
+    links: [{ label: '소스 코드', href: 'https://github.com/kimysuck/-' }],
+    ai: 'Google AI Studio로 제작. 선수 능력치는 AI 호출 없이 입력한 기록으로 계산',
+  },
+  {
     id: 'mbti-novel',
     title: '지우와의 MBTI 이야기 — 대화형 비주얼 노벨',
     summary: '친구 지우와 옥상 점심, 소나기, 길고양이 세 가지 이야기를 나누면 대화 속 표현으로 MBTI를 추측해 주는 브라우저 게임. 답변의 키워드를 점수로 바꿔 16가지 유형 중 하나를 보여 준다.',
