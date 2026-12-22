@@ -112,7 +112,7 @@ window.WORKS = [
     summary: '선수 카드 등록, 수비 위치와 타순 짜기, 경기 기록과 통산 성적까지 한곳에서 관리하는 사회인 야구팀용 웹앱. 기록은 쓰는 사람의 브라우저에만 저장된다. 처음 보이는 선수와 기록은 예시다.',
     date: '2026-06',
     tags: ['서비스 · 앱', 'React'],
-    thumb: 'assets/baseball-captain.jpg?v=2',
+    thumb: 'assets/baseball-captain.jpg?v=3',
     link: './apps/baseball-captain/',
     ai: 'Google AI Studio로 제작. 선수 능력치는 AI 호출 없이 입력한 기록으로 계산',
   },
