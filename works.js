@@ -19,6 +19,40 @@
 */
 window.WORKS = [
   {
+    id: 'vibe-coding',
+    title: '바이브 코딩 학습 기록',
+    summary: 'AI로 서비스 하나를 완성하는 것을 목표로 군 복무 중에 공부한 기록. 투자 대시보드와 재테크 가이드를 만들며 쓴 프롬프트, 시행착오, 코드까지 날짜별로 담았다.',
+    date: '2026-04',
+    tags: ['기록 · 디자인', '학습'],
+    thumb: 'assets/vibe-coding.jpg',
+    link: './works/vibe-coding/',
+    links: [{ label: '1일차', href: './works/vibe-coding/day1.html', same: true }, { label: '2일차', href: './works/vibe-coding/day2.html', same: true }],
+    why: 'AI가 만든 코드를 복사해 붙이는 데서 그치지 않고, 직접 설명할 수 있는 역량을 기르고 싶었다.',
+    did: ['같은 프롬프트를 Replit과 AI Studio에 넣어 결과 비교', '코드를 직접 읽어, AI라던 답변이 정해진 조건문이었음을 찾아냄', '진짜 Gemini API를 연결해 직업에 따라 답이 달라지는지 확인'],
+    ai: 'Gemini, Replit, Google AI Studio로 제작 · 기록은 직접 작성',
+  },
+  {
+    id: 'ai-finance-guide',
+    title: 'AI 맞춤 재테크 가이드',
+    summary: '나이·직업·자산·월 수입을 입력하면 수입 배분과 자산 성장 그래프를 보여 주고, Google Gemini가 상황에 맞는 조언을 실시간으로 써 주는 웹앱. 예·적금과 주식을 더 적으면 포트폴리오도 진단한다. 참고용이며 투자 권유가 아니다.',
+    date: '2026-04',
+    tags: ['서비스 · 앱', 'AI'],
+    thumb: 'assets/ai-finance-guide.jpg',
+    link: 'https://ai-finance-guide-sandy.vercel.app',
+    links: [{ label: '제작 과정', href: './works/vibe-coding/day2.html', same: true }],
+    ai: 'Replit과 Google AI Studio로 제작. 조언과 진단은 Google Gemini가 생성',
+  },
+  {
+    id: 'astra-soul-observatory',
+    title: '아스트라 영혼 관측소',
+    summary: '영혼 분석가 루미엔이 일상 속 상황을 질문으로 건네고, 대답을 따라 대화를 이어 가며 성향을 읽어 주는 AI 대화 앱. 답변은 Google Gemini가 실시간으로 만들며, 재미로 보는 콘텐츠다. AI 서버가 붐비면 답이 늦을 수 있다.',
+    date: '2026-04',
+    tags: ['서비스 · 앱', 'AI'],
+    thumb: 'assets/astra-soul-observatory.jpg',
+    link: 'https://astra-soul-observatory.vercel.app',
+    ai: 'Google AI Studio로 제작. 질문과 분석은 Google Gemini가 생성',
+  },
+  {
     id: 'lumien-soul-lab',
     title: '루미엔의 영혼 연구소',
     summary: '영혼 분석가 루미엔과 대화를 나누면 답변에서 성향을 읽어 분석 리포트를 만들어 주는 AI 대화 앱. 답변은 Google Gemini가 실시간으로 만들며, 재미로 보는 콘텐츠다. AI 서버가 붐비면 답이 늦을 수 있다.',
@@ -46,6 +80,7 @@ window.WORKS = [
     tags: ['서비스 · 앱', 'React'],
     thumb: 'assets/premium-asset-dashboard.jpg',
     link: './apps/premium-asset-dashboard/',
+    links: [{ label: '제작 과정', href: './works/vibe-coding/day1.html', same: true }],
     ai: 'Google AI Studio로 제작. 화면의 AI 진단은 예시 문구',
   },
   {
@@ -86,6 +121,7 @@ window.WORKS = [
     tags: ['서비스 · 앱', 'React'],
     thumb: 'assets/wealth-navigator.jpg',
     link: './apps/wealth-navigator/',
+    links: [{ label: '제작 과정', href: './works/vibe-coding/day2.html', same: true }],
     ai: 'Replit의 AI 에이전트로 제작. 원래 버전은 Google Gemini 연동, 공개판은 API 키 보호를 위해 규칙 기반으로 동작',
   },
   {
@@ -96,6 +132,7 @@ window.WORKS = [
     tags: ['서비스 · 앱', 'React'],
     thumb: 'assets/asset-dashboard.jpg',
     link: './apps/asset-dashboard/',
+    links: [{ label: '제작 과정', href: './works/vibe-coding/day1.html', same: true }],
     ai: 'Replit의 AI 에이전트로 제작',
   },
   {

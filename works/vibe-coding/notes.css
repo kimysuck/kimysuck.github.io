@@ -1,0 +1,37 @@
+/* 바이브 코딩 학습 기록 — ../detail.css 위에 덧씀 */
+.toc { margin: 24px 0 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.toc li { font-size: 15px; }
+.doc .toc li + li { margin-top: 4px; }
+.toc a, .note-body a, .live a, .doc .pn a { color: var(--accent2); }
+.note-body h2 { margin: 56px 0 14px; scroll-margin-top: 16px; }
+.note-body h3 { font-size: 19px; margin: 36px 0 8px; }
+.note-body h4 { font-size: 16.5px; margin: 26px 0 6px; }
+.note-body h5, .note-body h6 { font-size: 15.5px; margin: 20px 0 6px; }
+.note-body ol, .note-body ul { margin-top: 10px; }
+mark { background: rgba(255, 179, 107, 0.17); color: #ffd9b3; padding: 0 0.2em; border-radius: 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.say { margin: 18px 0; padding: 14px 18px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.say.prompt { border-left: 3px solid var(--accent); }
+.say.ai { border-left: 3px solid var(--accent2); }
+.say p, .say li { font-size: 15px; }
+.say .who-says { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+.note-body blockquote { margin: 16px 0; padding: 2px 0 2px 16px; border-left: 3px solid var(--line); }
+.note-body blockquote p { margin: 0; color: var(--ink); }
+.note-body figure { margin: 20px 0; }
+.note-body figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.note-body figure.tall img { width: auto; margin: 0 auto; }
+code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 0.88em; background: rgba(160, 175, 230, 0.13); padding: 0.1em 0.35em; border-radius: 5px; overflow-wrap: anywhere; }
+pre { margin: 14px 0; padding: 14px 16px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: rgba(10, 12, 24, 0.9); }
+pre code { padding: 0; background: none; font-size: 13px; line-height: 1.6; white-space: pre; overflow-wrap: normal; color: #d6dcf2; }
+.full { max-height: 80vh; margin-top: 24px; }
+.codelink a { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); text-decoration: none; }
+.codelink span, .days span { color: var(--muted); font-size: 14px; }
+.codelink a:hover, .doc section .days a:hover { border-color: var(--accent2); }
+.live { margin-top: 56px; }
+.doc .days { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.doc .days li { margin: 0; }
+.doc section .days a { display: block; height: 100%; padding: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; text-decoration: none; }
+.days img { width: 100%; height: 180px; object-fit: cover; object-position: top; margin-bottom: 12px; }
+.days b, .days span { display: block; padding: 0 16px; }
+.days b { color: var(--ink); }
+@media (max-width: 560px) { .doc .days { grid-template-columns: 1fr; } }
+.doc .aims { margin-top: 14px; }

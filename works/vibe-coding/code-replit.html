@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Code by Prompt. 1 with Replit · 김영석</title>
+  <meta name="description" content="바이브 코딩 2일차 코드: 재테크 가이드 웹 · Case 1">
+  <meta name="theme-color" content="#05060d">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Code by Prompt. 1 with Replit">
+  <meta property="og:description" content="바이브 코딩 2일차 코드: 재테크 가이드 웹 · Case 1">
+  <meta property="og:url" content="https://kimysuck.github.io/works/vibe-coding/code-replit.html">
+  <meta property="og:image" content="https://kimysuck.github.io/assets/vibe-coding.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%2305060d' stroke='%23ffb36b' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../style.css?v=6">
+  <link rel="stylesheet" href="../detail.css?v=2">
+  <link rel="stylesheet" href="notes.css?v=1">
+</head>
+<body>
+  <article class="doc">
+    <p class="back"><a href="day2.html">← 2일차 기록</a></p>
+    <header><p class="eyebrow">2일차 · 코드</p><h1>Code by Prompt. 1 with Replit</h1><p class="lead">재테크 가이드 웹 · Case 1 · 1485줄</p></header>
+    
+    <pre class="full" tabindex="0"><code>import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+PieChart,
+Pie,
+Cell,
+BarChart,
+Bar,
+XAxis,
+YAxis,
+Tooltip,
+ResponsiveContainer,
+Legend,
+} from "recharts";
+import {
+User,
+Briefcase,
+TrendingUp,
+DollarSign,
+Calendar,
+ChevronRight,
+Plus,
+Trash2,
+Bot,
+Sparkles,
+PiggyBank,
+BarChart2,
+ShieldCheck,
+AlertTriangle,
+CheckCircle2,
+ArrowRight,
+Landmark,
+LineChart,
+Target,
+Coins,
+} from "lucide-react";
+
+// ── Types ───────────────────────────────────────────────────────────────────
+
+interface BasicInfo {
+age: string;
+gender: string;
+job: string;
+totalAssets: string;
+monthlyIncome: string;
+}
+
+interface SavingsItem {
+id: string;
+monthlyPayment: string;
+interestRate: string;
+label: string;
+}
+
+interface StockItem {
+id: string;
+name: string;
+category: string;
+amount: string;
+}
+
+interface DetailInfo {
+savings: SavingsItem[];
+stocks: StockItem[];
+cash: string;
+realEstate: string;
+}
+
+type Stage = "onboarding" | "dashboard" | "detail" | "result";
+
+// ── Helpers ──────────────────────────────────────────────────────────────────
+
+const formatKRW = (value: number) =&gt; {
+if (value &gt;= 100_000_000) return `${(value / 100_000_000).toFixed(1)}억`;
+if (value &gt;= 10_000) return `${Math.round(value / 10_000)}만`;
+return `${value.toLocaleString()}`;
+};
+
+const parseNum = (s: string) =&gt; parseFloat(s.replace(/,/g, "")) || 0;
+
+const uid = () =&gt; Math.random().toString(36).slice(2, 9);
+
+// ── AI Guide Generation ───────────────────────────────────────────────────────
+
+function generateBasicGuide(info: BasicInfo): string[] {
+const age = parseInt(info.age, 10);
+const income = parseNum(info.monthlyIncome);
+const assets = parseNum(info.totalAssets);
+
+const msgs: string[] = [];
+
+if (age &lt; 30) {
+msgs.push(
+"20대는 투자의 황금기입니다. 복리 효과를 극대화하려면 지금부터 소액이라도 꾸준히 투자하는 습관을 들이세요. 시간이 가장 큰 자산입니다."
+);
+msgs.push(
+`월 수입(${formatKRW(income)}원)의 20~30%를 저축 및 투자에 할당하는 것을 목표로 해보세요. 우선 3~6개월치 생활비를 비상금으로 확보하는 것이 첫 번째 단계입니다.`
+);
+msgs.push(
+"ETF·인덱스펀드 장기 적립을 통해 분산투자를 시작하세요. 개별 종목보다 낮은 리스크로 시장 평균 수익을 기대할 수 있습니다."
+);
+} else if (age &lt; 40) {
+msgs.push(
+"30대는 자산 형성의 핵심 시기입니다. 안정적인 수입을 바탕으로 포트폴리오를 구축하고, 부동산·주식·채권의 균형 잡힌 배분이 중요합니다."
+);
+msgs.push(
+`현재 총자산(${formatKRW(assets)}원) 대비 월 수입 비율을 고려했을 때, 월 수입의 30~40%를 저축·투자로 전환하면 10년 내 목표 자산을 달성할 수 있습니다.`
+);
+msgs.push(
+"주택 구매나 전세 자금 마련을 고려 중이라면 청약저축과 주택담보대출 금리를 면밀히 비교하고, 가계 부채 비율이 월 수입의 40%를 넘지 않도록 관리하세요."
+);
+} else if (age &lt; 50) {
+msgs.push(
+"40대는 자산 방어와 성장의 균형이 필요합니다. 공격적인 투자보다는 안정성을 높이면서도 물가 상승률을 이기는 수익을 목표로 하세요."
+);
+msgs.push(
+`총자산 ${formatKRW(assets)}원을 기준으로, 현재 자산의 60~70%를 안전·채권형 자산에 두고, 나머지를 성장 자산에 배분하는 전략을 권장합니다.`
+);
+msgs.push(
+"자녀 교육비, 노후 자금 준비를 동시에 진행해야 하는 시기입니다. 연금저축펀드나 IRP 계좌를 통해 세제 혜택을 최대로 활용하세요."
+);
+} else {
+msgs.push(
+"50대 이후는 노후 준비가 최우선입니다. 국민연금 예상 수령액을 확인하고, 부족분을 개인연금·퇴직연금으로 채울 계획을 수립하세요."
+);
+msgs.push(
+`현재 총자산(${formatKRW(assets)}원)으로 20년 이상의 노후를 준비하려면 연간 생활비의 25배 이상을 목표로 잡는 것이 일반적입니다.`
+);
+msgs.push(
+"안전 자산(예·적금, 채권) 비중을 70% 이상으로 유지하고, 남은 자산 일부는 배당주·리츠(REITs)로 월 현금흐름을 확보하는 전략을 추천합니다."
+);
+}
+
+if (info.job === "직장인") {
+msgs.push(
+"직장인이라면 퇴직연금(DB/DC형) 운용 방식을 반드시 확인하세요. DC형이라면 본인이 직접 운용하므로 펀드·ETF로 전환해 수익률을 높일 수 있습니다."
+);
+} else if (info.job === "자영업자" || info.job === "프리랜서") {
+msgs.push(
+"자영업자·프리랜서는 국민연금 외에 개인연금 납입이 더욱 중요합니다. 노란우산공제도 세액공제 혜택이 크므로 적극 활용하세요."
+);
+} else if (info.job === "학생") {
+msgs.push(
+"학생이라면 소액 투자로 금융 감각을 키우는 것이 목표입니다. 주식 공부와 함께 소액 ETF 투자를 시작해보고, 복리 효과를 직접 체험해보세요."
+);
+}
+
+return msgs;
+}
+
+function generateDetailGuide(
+basic: BasicInfo,
+detail: DetailInfo
+): { title: string; desc: string; type: "positive" | "warning" | "info" }[] {
+const totalSavings = detail.savings.reduce(
+(s, i) =&gt; s + parseNum(i.monthlyPayment) * 12,
+0
+);
+const totalStocks = detail.stocks.reduce(
+(s, i) =&gt; s + parseNum(i.amount),
+0
+);
+const cash = parseNum(detail.cash);
+const realEstate = parseNum(detail.realEstate);
+
+const total =
+totalSavings / 12 + totalStocks + cash + realEstate;
+const safeRatio = total &gt; 0 ? ((cash + totalSavings / 12) / total) * 100 : 0;
+const stockRatio = total &gt; 0 ? (totalStocks / total) * 100 : 0;
+const realEstateRatio = total &gt; 0 ? (realEstate / total) * 100 : 0;
+
+const results: {
+title: string;
+desc: string;
+type: "positive" | "warning" | "info";
+}[] = [];
+
+if (safeRatio &gt; 70) {
+results.push({
+title: "안전 자산 비중이 높습니다",
+desc: `현재 안전 자산(예·적금, 현금)이 전체의 ${safeRatio.toFixed(1)}%로 다소 높은 편입니다. 물가 상승률을 감안하면 실질 수익이 감소할 수 있으므로, 투자 자산 비중을 서서히 늘려 균형을 맞추는 것을 권장합니다.`,
+type: "warning",
+});
+} else if (safeRatio &lt; 20) {
+results.push({
+title: "비상금 및 안전 자산이 부족합니다",
+desc: `안전 자산 비중이 ${safeRatio.toFixed(1)}%로 낮습니다. 최소 3~6개월치 생활비에 해당하는 비상금(${formatKRW(parseNum(basic.monthlyIncome) * 3)}~${formatKRW(parseNum(basic.monthlyIncome) * 6)}원)을 예·적금으로 확보해두세요.`,
+type: "warning",
+});
+} else {
+results.push({
+title: "안전 자산 비중이 적정합니다",
+desc: `안전 자산 비중 ${safeRatio.toFixed(1)}%로 리스크 관리가 잘 되어 있습니다. 이 비중을 유지하면서 투자 자산 수익률 향상에 집중하세요.`,
+type: "positive",
+});
+}
+
+if (stockRatio &gt; 60) {
+results.push({
+title: "주식 투자 비중 점검이 필요합니다",
+desc: `주식 비중이 ${stockRatio.toFixed(1)}%로 상당히 높습니다. 투자 종목을 섹터별로 분산하고, 일부는 채권형 자산이나 배당주로 교체하여 변동성을 낮추는 전략을 권장합니다.`,
+type: "warning",
+});
+} else if (stockRatio &gt; 0) {
+results.push({
+title: "주식 포트폴리오 다각화 권장",
+desc: `주식 비중이 ${stockRatio.toFixed(1)}%입니다. ${detail.stocks.length}개 종목 중 국내·해외 비중과 섹터 분산을 확인하세요. 단일 섹터 집중은 변동성 리스크를 키울 수 있습니다.`,
+type: "info",
+});
+}
+
+if (realEstateRatio &gt; 70) {
+results.push({
+title: "부동산 자산 집중도가 높습니다",
+desc: `부동산 비중이 ${realEstateRatio.toFixed(1)}%로 유동성이 낮은 상태입니다. 예상치 못한 지출에 대비해 금융 자산 비중을 점진적으로 확대하는 전략을 고려하세요.`,
+type: "warning",
+});
+}
+
+const highRateItems = detail.savings.filter(
+(s) =&gt; parseNum(s.interestRate) &gt;= 4
+);
+if (highRateItems.length &gt; 0) {
+results.push({
+title: "고금리 예·적금 상품을 잘 활용하고 계십니다",
+desc: `연 ${highRateItems.map((s) =&gt; `${s.interestRate}%`).join(", ")} 금리 상품을 보유 중이십니다. 만기 시 금리 변동을 주시하고, 만기 도래 시점에 당시 최고금리 상품으로 재예치하는 '금리 사냥' 전략을 활용하세요.`,
+type: "positive",
+});
+}
+
+const lowRateItems = detail.savings.filter(
+(s) =&gt; parseNum(s.interestRate) &gt; 0 &amp;&amp; parseNum(s.interestRate) &lt; 2
+);
+if (lowRateItems.length &gt; 0) {
+results.push({
+title: "저금리 예·적금은 재검토가 필요합니다",
+desc: `연 ${lowRateItems.map((s) =&gt; `${s.interestRate}%`).join(", ")} 저금리 상품이 있습니다. 현재 시중 최고 금리와 비교해보고, 해지 수수료가 없다면 고금리 상품으로 이동을 검토하세요.`,
+type: "warning",
+});
+}
+
+const techStocks = detail.stocks.filter(
+(s) =&gt; s.category === "IT/테크"
+);
+if (techStocks.length &gt;= 3) {
+results.push({
+title: "IT/테크 섹터 집중 투자 중",
+desc: `IT/테크 종목에 집중 투자 중입니다. 기술주는 성장성이 높지만 금리 상승기에 조정폭이 크므로, 헬스케어·소비재·금융 섹터 ETF로 섹터 분산을 권장합니다.`,
+type: "warning",
+});
+}
+
+results.push({
+title: "세제 혜택 금융 상품 최대 활용",
+desc: `연금저축펀드(연 600만원), IRP(추가 300만원)를 합산하면 최대 연 900만원까지 세액공제(13.2~16.5%) 혜택을 받을 수 있습니다. 절세를 통한 실질 수익 극대화를 반드시 챙기세요.`,
+type: "info",
+});
+
+return results;
+}
+
+// ── Sub-Components ────────────────────────────────────────────────────────────
+
+const COLORS = [
+"#3b82f6",
+"#10b981",
+"#8b5cf6",
+"#f59e0b",
+"#ef4444",
+"#06b6d4",
+];
+
+function InfoCard({
+icon,
+label,
+value,
+color = "blue",
+}: {
+icon: React.ReactNode;
+label: string;
+value: string;
+color?: string;
+}) {
+const colorMap: Record&lt;string, string&gt; = {
+blue: "bg-blue-50 text-blue-600",
+emerald: "bg-emerald-50 text-emerald-600",
+purple: "bg-purple-50 text-purple-600",
+amber: "bg-amber-50 text-amber-600",
+rose: "bg-rose-50 text-rose-600",
+};
+return (
+&lt;div className="bg-white rounded-2xl shadow-sm border border-slate-100 px-4 py-3 flex items-center gap-3 min-w-[140px]"&gt;
+&lt;div className={`rounded-xl p-2 ${colorMap[color] || colorMap.blue}`}&gt;
+{icon}
+&lt;/div&gt;
+&lt;div&gt;
+&lt;p className="text-xs text-slate-400 font-medium"&gt;{label}&lt;/p&gt;
+&lt;p className="text-sm font-semibold text-slate-700"&gt;{value}&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+);
+}
+
+function AiMessage({
+text,
+delay = 0,
+}: {
+text: string;
+delay?: number;
+}) {
+return (
+&lt;motion.div
+initial={{ opacity: 0, y: 12 }}
+animate={{ opacity: 1, y: 0 }}
+transition={{ duration: 0.4, delay }}
+className="flex items-start gap-3"
+&gt;
+&lt;div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-emerald-400 flex items-center justify-center shadow"&gt;
+&lt;Bot className="w-4 h-4 text-white" /&gt;
+&lt;/div&gt;
+&lt;div className="bg-white border border-slate-100 rounded-2xl rounded-tl-sm shadow-sm px-4 py-3 max-w-xl"&gt;
+&lt;p className="text-sm text-slate-700 leading-relaxed"&gt;{text}&lt;/p&gt;
+&lt;/div&gt;
+&lt;/motion.div&gt;
+);
+}
+
+function SectionTitle({
+icon,
+title,
+subtitle,
+}: {
+icon: React.ReactNode;
+title: string;
+subtitle?: string;
+}) {
+return (
+&lt;div className="flex items-center gap-3 mb-6"&gt;
+&lt;div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 to-emerald-400 flex items-center justify-center shadow-md flex-shrink-0"&gt;
+{icon}
+&lt;/div&gt;
+&lt;div&gt;
+&lt;h2 className="text-lg font-bold text-slate-800"&gt;{title}&lt;/h2&gt;
+{subtitle &amp;&amp; &lt;p className="text-xs text-slate-400 mt-0.5"&gt;{subtitle}&lt;/p&gt;}
+&lt;/div&gt;
+&lt;/div&gt;
+);
+}
+
+// ── Onboarding ────────────────────────────────────────────────────────────────
+
+function OnboardingPage({
+onSubmit,
+}: {
+onSubmit: (info: BasicInfo) =&gt; void;
+}) {
+const [form, setForm] = useState&lt;BasicInfo&gt;({
+age: "",
+gender: "",
+job: "",
+totalAssets: "",
+monthlyIncome: "",
+});
+const [errors, setErrors] = useState&lt;Partial&lt;BasicInfo&gt;&gt;({});
+
+const validate = () =&gt; {
+const e: Partial&lt;BasicInfo&gt; = {};
+if (!form.age || isNaN(parseInt(form.age, 10))) e.age = "나이를 입력해주세요";
+if (!form.gender) e.gender = "성별을 선택해주세요";
+if (!form.job) e.job = "직업을 선택해주세요";
+if (!form.totalAssets || isNaN(parseFloat(form.totalAssets)))
+e.totalAssets = "총자산을 입력해주세요";
+if (!form.monthlyIncome || isNaN(parseFloat(form.monthlyIncome)))
+e.monthlyIncome = "월 수입을 입력해주세요";
+return e;
+};
+
+const handleSubmit = (e: React.FormEvent) =&gt; {
+e.preventDefault();
+const e2 = validate();
+if (Object.keys(e2).length &gt; 0) {
+setErrors(e2);
+return;
+}
+onSubmit(form);
+};
+
+const inputCls =
+"w-full px-4 py-3 rounded-2xl border border-slate-200 bg-white text-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-400 transition placeholder-slate-300";
+const selectCls =
+"w-full px-4 py-3 rounded-2xl border border-slate-200 bg-white text-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-400 transition appearance-none cursor-pointer";
+const labelCls = "block text-sm font-medium text-slate-600 mb-1.5";
+const errorCls = "text-xs text-red-500 mt-1";
+
+return (
+&lt;div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-emerald-50/20 flex items-center justify-center p-4"&gt;
+&lt;motion.div
+initial={{ opacity: 0, y: 24 }}
+animate={{ opacity: 1, y: 0 }}
+transition={{ duration: 0.5 }}
+className="w-full max-w-md"
+&gt;
+&lt;div className="text-center mb-8"&gt;
+&lt;div className="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-gradient-to-br from-blue-500 to-emerald-400 shadow-lg mb-4"&gt;
+&lt;TrendingUp className="w-8 h-8 text-white" /&gt;
+&lt;/div&gt;
+&lt;h1 className="text-2xl font-bold text-slate-800"&gt;맞춤 재테크 가이드&lt;/h1&gt;
+&lt;p className="text-sm text-slate-400 mt-2"&gt;
+기본 정보를 입력하면 AI가 분석한&lt;br /&gt;맞춤 재테크 전략을 제공해드려요
+&lt;/p&gt;
+&lt;/div&gt;
+    &lt;form
+      onSubmit={handleSubmit}
+      className="bg-white rounded-3xl shadow-md border border-slate-100 p-6 space-y-5"
+      data-testid="form-onboarding"
+    &gt;
+      &lt;div className="grid grid-cols-2 gap-4"&gt;
+        &lt;div&gt;
+          &lt;label className={labelCls}&gt;나이&lt;/label&gt;
+          &lt;input
+            type="number"
+            placeholder="예: 32"
+            className={inputCls}
+            value={form.age}
+            onChange={(e) =&gt; setForm({ ...form, age: e.target.value })}
+            data-testid="input-age"
+          /&gt;
+          {errors.age &amp;&amp; &lt;p className={errorCls}&gt;{errors.age}&lt;/p&gt;}
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;label className={labelCls}&gt;성별&lt;/label&gt;
+          &lt;select
+            className={selectCls}
+            value={form.gender}
+            onChange={(e) =&gt; setForm({ ...form, gender: e.target.value })}
+            data-testid="select-gender"
+          &gt;
+            &lt;option value=""&gt;선택&lt;/option&gt;
+            &lt;option value="남성"&gt;남성&lt;/option&gt;
+            &lt;option value="여성"&gt;여성&lt;/option&gt;
+          &lt;/select&gt;
+          {errors.gender &amp;&amp; &lt;p className={errorCls}&gt;{errors.gender}&lt;/p&gt;}
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div&gt;
+        &lt;label className={labelCls}&gt;직업&lt;/label&gt;
+        &lt;select
+          className={selectCls}
+          value={form.job}
+          onChange={(e) =&gt; setForm({ ...form, job: e.target.value })}
+          data-testid="select-job"
+        &gt;
+          &lt;option value=""&gt;선택해주세요&lt;/option&gt;
+          &lt;option value="직장인"&gt;직장인 (정규직/계약직)&lt;/option&gt;
+          &lt;option value="공무원"&gt;공무원&lt;/option&gt;
+          &lt;option value="자영업자"&gt;자영업자&lt;/option&gt;
+          &lt;option value="프리랜서"&gt;프리랜서&lt;/option&gt;
+          &lt;option value="학생"&gt;학생&lt;/option&gt;
+          &lt;option value="주부"&gt;주부&lt;/option&gt;
+          &lt;option value="무직"&gt;무직&lt;/option&gt;
+          &lt;option value="기타"&gt;기타&lt;/option&gt;
+        &lt;/select&gt;
+        {errors.job &amp;&amp; &lt;p className={errorCls}&gt;{errors.job}&lt;/p&gt;}
+      &lt;/div&gt;
+
+      &lt;div&gt;
+        &lt;label className={labelCls}&gt;현재 총자산 (만원)&lt;/label&gt;
+        &lt;div className="relative"&gt;
+          &lt;input
+            type="number"
+            placeholder="예: 5000 (5,000만원)"
+            className={inputCls}
+            value={form.totalAssets}
+            onChange={(e) =&gt;
+              setForm({ ...form, totalAssets: e.target.value })
+            }
+            data-testid="input-total-assets"
+          /&gt;
+        &lt;/div&gt;
+        {errors.totalAssets &amp;&amp; (
+          &lt;p className={errorCls}&gt;{errors.totalAssets}&lt;/p&gt;
+        )}
+      &lt;/div&gt;
+
+      &lt;div&gt;
+        &lt;label className={labelCls}&gt;월 수입 (만원)&lt;/label&gt;
+        &lt;input
+          type="number"
+          placeholder="예: 350 (350만원)"
+          className={inputCls}
+          value={form.monthlyIncome}
+          onChange={(e) =&gt;
+            setForm({ ...form, monthlyIncome: e.target.value })
+          }
+          data-testid="input-monthly-income"
+        /&gt;
+        {errors.monthlyIncome &amp;&amp; (
+          &lt;p className={errorCls}&gt;{errors.monthlyIncome}&lt;/p&gt;
+        )}
+      &lt;/div&gt;
+
+      &lt;button
+        type="submit"
+        className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-500 to-emerald-400 text-white font-semibold text-sm shadow-md hover:shadow-lg hover:opacity-95 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+        data-testid="button-submit-basic"
+      &gt;
+        &lt;Sparkles className="w-4 h-4" /&gt;
+        AI 재테크 가이드 받기
+        &lt;ChevronRight className="w-4 h-4" /&gt;
+      &lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;p className="text-center text-xs text-slate-300 mt-4"&gt;
+      입력된 정보는 서버에 저장되지 않습니다
+    &lt;/p&gt;
+  &lt;/motion.div&gt;
+&lt;/div&gt;
+);
+}
+
+// ── Dashboard ─────────────────────────────────────────────────────────────────
+
+function DashboardPage({
+basic,
+onNext,
+}: {
+basic: BasicInfo;
+onNext: () =&gt; void;
+}) {
+const income = parseNum(basic.monthlyIncome);
+const assets = parseNum(basic.totalAssets);
+const guide = generateBasicGuide(basic);
+
+const SAVINGS_RATE = 0.28;
+const INVEST_RATE = 0.12;
+const LIVING_RATE = 0.5;
+const EXTRA_RATE = 0.1;
+
+const allocationData = [
+{
+name: "생활비",
+value: Math.round(income * LIVING_RATE),
+fill: "#3b82f6",
+},
+{
+name: "저축",
+value: Math.round(income * SAVINGS_RATE),
+fill: "#10b981",
+},
+{
+name: "투자",
+value: Math.round(income * INVEST_RATE),
+fill: "#8b5cf6",
+},
+{
+name: "여유/비상금",
+value: Math.round(income * EXTRA_RATE),
+fill: "#f59e0b",
+},
+];
+
+const savingGoal = income * 12 * 3;
+const barData = [
+{ label: "현재 자산", value: assets, fill: "#3b82f6" },
+{ label: "1년 후 (예상)", value: assets + income * SAVINGS_RATE * 12, fill: "#10b981" },
+{
+label: "3년 후 (예상)",
+value: assets + income * SAVINGS_RATE * 12 * 3,
+fill: "#8b5cf6",
+},
+{
+label: "5년 후 (예상)",
+value: assets + income * SAVINGS_RATE * 12 * 5,
+fill: "#f59e0b",
+},
+];
+
+const barLabel = (v: number) =&gt; {
+if (v &gt;= 10000) return `${(v / 10000).toFixed(0)}억`;
+return `${v}만`;
+};
+
+return (
+&lt;div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-emerald-50/20 pb-20"&gt;
+&lt;div className="max-w-2xl mx-auto px-4 pt-8"&gt;
+{/* Header */}
+&lt;motion.div
+initial={{ opacity: 0, y: -16 }}
+animate={{ opacity: 1, y: 0 }}
+className="flex items-center gap-3 mb-6"
+&gt;
+&lt;div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 to-emerald-400 flex items-center justify-center shadow"&gt;
+&lt;TrendingUp className="w-5 h-5 text-white" /&gt;
+&lt;/div&gt;
+&lt;div&gt;
+&lt;h1 className="text-lg font-bold text-slate-800"&gt;나의 재테크 대시보드&lt;/h1&gt;
+&lt;p className="text-xs text-slate-400"&gt;AI 분석 결과&lt;/p&gt;
+&lt;/div&gt;
+&lt;/motion.div&gt;
+    {/* Info Cards */}
+    &lt;motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.1 }}
+      className="flex flex-wrap gap-3 mb-8"
+      data-testid="section-info-cards"
+    &gt;
+      &lt;InfoCard
+        icon={&lt;Calendar className="w-4 h-4" /&gt;}
+        label="나이"
+        value={`${basic.age}세`}
+        color="blue"
+      /&gt;
+      &lt;InfoCard
+        icon={&lt;User className="w-4 h-4" /&gt;}
+        label="성별"
+        value={basic.gender}
+        color="purple"
+      /&gt;
+      &lt;InfoCard
+        icon={&lt;Briefcase className="w-4 h-4" /&gt;}
+        label="직업"
+        value={basic.job}
+        color="emerald"
+      /&gt;
+      &lt;InfoCard
+        icon={&lt;Coins className="w-4 h-4" /&gt;}
+        label="총자산"
+        value={`${formatKRW(assets)}원`}
+        color="amber"
+      /&gt;
+      &lt;InfoCard
+        icon={&lt;DollarSign className="w-4 h-4" /&gt;}
+        label="월 수입"
+        value={`${formatKRW(income)}원`}
+        color="rose"
+      /&gt;
+    &lt;/motion.div&gt;
+
+    {/* Charts */}
+    &lt;div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8"&gt;
+      {/* Pie Chart */}
+      &lt;motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.2 }}
+        className="bg-white rounded-3xl shadow-sm border border-slate-100 p-5"
+        data-testid="chart-allocation-pie"
+      &gt;
+        &lt;p className="text-sm font-semibold text-slate-700 mb-1"&gt;
+          권장 월 수입 배분
+        &lt;/p&gt;
+        &lt;p className="text-xs text-slate-400 mb-4"&gt;
+          월 {formatKRW(income)}원 기준
+        &lt;/p&gt;
+        &lt;ResponsiveContainer width="100%" height={200}&gt;
+          &lt;PieChart&gt;
+            &lt;Pie
+              data={allocationData}
+              cx="50%"
+              cy="50%"
+              innerRadius={50}
+              outerRadius={80}
+              paddingAngle={3}
+              dataKey="value"
+            &gt;
+              {allocationData.map((entry, i) =&gt; (
+                &lt;Cell key={i} fill={entry.fill} /&gt;
+              ))}
+            &lt;/Pie&gt;
+            &lt;Tooltip
+              formatter={(v: number) =&gt; [`${formatKRW(v)}원`, ""]}
+            /&gt;
+            &lt;Legend
+              formatter={(value) =&gt; (
+                &lt;span className="text-xs text-slate-600"&gt;{value}&lt;/span&gt;
+              )}
+            /&gt;
+          &lt;/PieChart&gt;
+        &lt;/ResponsiveContainer&gt;
+        &lt;div className="mt-2 space-y-1.5"&gt;
+          {allocationData.map((d, i) =&gt; (
+            &lt;div key={i} className="flex items-center justify-between"&gt;
+              &lt;div className="flex items-center gap-2"&gt;
+                &lt;div
+                  className="w-2.5 h-2.5 rounded-full"
+                  style={{ background: d.fill }}
+                /&gt;
+                &lt;span className="text-xs text-slate-500"&gt;{d.name}&lt;/span&gt;
+              &lt;/div&gt;
+              &lt;span className="text-xs font-medium text-slate-700"&gt;
+                {formatKRW(d.value)}원
+              &lt;/span&gt;
+            &lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/motion.div&gt;
+
+      {/* Bar Chart */}
+      &lt;motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.3 }}
+        className="bg-white rounded-3xl shadow-sm border border-slate-100 p-5"
+        data-testid="chart-asset-projection"
+      &gt;
+        &lt;p className="text-sm font-semibold text-slate-700 mb-1"&gt;
+          자산 성장 시뮬레이션
+        &lt;/p&gt;
+        &lt;p className="text-xs text-slate-400 mb-4"&gt;
+          매월 {formatKRW(Math.round(income * SAVINGS_RATE))}원 저축 가정
+        &lt;/p&gt;
+        &lt;ResponsiveContainer width="100%" height={200}&gt;
+          &lt;BarChart
+            data={barData}
+            margin={{ top: 5, right: 10, bottom: 5, left: 0 }}
+          &gt;
+            &lt;XAxis
+              dataKey="label"
+              tick={{ fontSize: 10, fill: "#94a3b8" }}
+              axisLine={false}
+              tickLine={false}
+            /&gt;
+            &lt;YAxis
+              tickFormatter={barLabel}
+              tick={{ fontSize: 10, fill: "#94a3b8" }}
+              axisLine={false}
+              tickLine={false}
+            /&gt;
+            &lt;Tooltip
+              formatter={(v: number) =&gt; [
+                `${formatKRW(v)}원`,
+                "예상 자산",
+              ]}
+            /&gt;
+            &lt;Bar dataKey="value" radius={[6, 6, 0, 0]}&gt;
+              {barData.map((entry, i) =&gt; (
+                &lt;Cell key={i} fill={entry.fill} /&gt;
+              ))}
+            &lt;/Bar&gt;
+          &lt;/BarChart&gt;
+        &lt;/ResponsiveContainer&gt;
+        &lt;div className="mt-3 bg-blue-50 rounded-2xl px-3 py-2"&gt;
+          &lt;p className="text-xs text-blue-700"&gt;
+            &lt;span className="font-semibold"&gt;비상금 목표:&lt;/span&gt;{" "}
+            {formatKRW(savingGoal)}원 (월 수입 × 3개월)
+          &lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/motion.div&gt;
+    &lt;/div&gt;
+
+    {/* AI Basic Guide */}
+    &lt;motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.4 }}
+      className="mb-8"
+      data-testid="section-ai-basic-guide"
+    &gt;
+      &lt;SectionTitle
+        icon={&lt;Bot className="w-5 h-5 text-white" /&gt;}
+        title="AI 맞춤 재테크 기본 방향"
+        subtitle={`${basic.age}세 ${basic.job} 맞춤 분석`}
+      /&gt;
+      &lt;div className="space-y-3"&gt;
+        {guide.map((text, i) =&gt; (
+          &lt;AiMessage key={i} text={text} delay={0.5 + i * 0.15} /&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/motion.div&gt;
+
+    {/* CTA */}
+    &lt;motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.9 }}
+      className="bg-gradient-to-r from-blue-500 to-emerald-400 rounded-3xl p-6 shadow-md text-center"
+    &gt;
+      &lt;Sparkles className="w-8 h-8 text-white/80 mx-auto mb-3" /&gt;
+      &lt;h3 className="text-white font-bold text-base mb-1"&gt;
+        더 정확한 포트폴리오 분석이 필요하신가요?
+      &lt;/h3&gt;
+      &lt;p className="text-white/80 text-xs mb-4"&gt;
+        보유 중인 예·적금, 주식 정보를 입력하면&lt;br /&gt;
+        AI가 자산 구성을 정밀 분석해드립니다
+      &lt;/p&gt;
+      &lt;button
+        onClick={onNext}
+        className="bg-white text-blue-600 font-semibold text-sm py-3 px-6 rounded-2xl shadow hover:shadow-md hover:opacity-95 active:scale-[0.98] transition-all flex items-center gap-2 mx-auto"
+        data-testid="button-go-detail"
+      &gt;
+        더 자세한 가이드 받기
+        &lt;ArrowRight className="w-4 h-4" /&gt;
+      &lt;/button&gt;
+    &lt;/motion.div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+);
+}
+
+// ── Detail Input ──────────────────────────────────────────────────────────────
+
+function DetailInputPage({
+onSubmit,
+onBack,
+}: {
+onSubmit: (info: DetailInfo) =&gt; void;
+onBack: () =&gt; void;
+}) {
+const [savings, setSavings] = useState&lt;SavingsItem[]&gt;([
+{ id: uid(), label: "주 예·적금", monthlyPayment: "", interestRate: "" },
+]);
+const [stocks, setStocks] = useState&lt;StockItem[]&gt;([
+{ id: uid(), name: "", category: "", amount: "" },
+]);
+const [cash, setCash] = useState("");
+const [realEstate, setRealEstate] = useState("");
+
+const addSaving = () =&gt;
+setSavings([
+...savings,
+{ id: uid(), label: "", monthlyPayment: "", interestRate: "" },
+]);
+const removeSaving = (id: string) =&gt;
+setSavings(savings.filter((s) =&gt; s.id !== id));
+const updateSaving = (id: string, field: keyof SavingsItem, val: string) =&gt;
+setSavings(savings.map((s) =&gt; (s.id === id ? { ...s, [field]: val } : s)));
+
+const addStock = () =&gt;
+setStocks([...stocks, { id: uid(), name: "", category: "", amount: "" }]);
+const removeStock = (id: string) =&gt;
+setStocks(stocks.filter((s) =&gt; s.id !== id));
+const updateStock = (id: string, field: keyof StockItem, val: string) =&gt;
+setStocks(stocks.map((s) =&gt; (s.id === id ? { ...s, [field]: val } : s)));
+
+const handleSubmit = (e: React.FormEvent) =&gt; {
+e.preventDefault();
+onSubmit({ savings, stocks, cash, realEstate });
+};
+
+const inputCls =
+"w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-400 transition placeholder-slate-300";
+const selectCls =
+"w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-400 transition appearance-none";
+
+return (
+&lt;div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-emerald-50/20 pb-20"&gt;
+&lt;div className="max-w-2xl mx-auto px-4 pt-8"&gt;
+&lt;motion.div
+initial={{ opacity: 0, y: -12 }}
+animate={{ opacity: 1, y: 0 }}
+className="flex items-center gap-2 mb-6"
+&gt;
+&lt;button
+onClick={onBack}
+className="text-slate-400 hover:text-slate-600 transition text-sm flex items-center gap-1"
+data-testid="button-back"
+&gt;
+← 돌아가기
+&lt;/button&gt;
+&lt;/motion.div&gt;
+    &lt;motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+    &gt;
+      &lt;SectionTitle
+        icon={&lt;BarChart2 className="w-5 h-5 text-white" /&gt;}
+        title="심화 자산 정보 입력"
+        subtitle="보유 자산을 상세하게 입력할수록 더 정확한 분석이 가능합니다"
+      /&gt;
+    &lt;/motion.div&gt;
+
+    &lt;form onSubmit={handleSubmit} className="space-y-6" data-testid="form-detail"&gt;
+      {/* 예·적금 */}
+      &lt;motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1 }}
+        className="bg-white rounded-3xl shadow-sm border border-slate-100 p-5"
+      &gt;
+        &lt;div className="flex items-center justify-between mb-4"&gt;
+          &lt;div className="flex items-center gap-2"&gt;
+            &lt;PiggyBank className="w-5 h-5 text-emerald-500" /&gt;
+            &lt;h3 className="text-sm font-semibold text-slate-700"&gt;
+              예·적금 현황
+            &lt;/h3&gt;
+          &lt;/div&gt;
+          &lt;button
+            type="button"
+            onClick={addSaving}
+            className="flex items-center gap-1 text-xs text-blue-500 font-medium hover:text-blue-700 transition"
+            data-testid="button-add-saving"
+          &gt;
+            &lt;Plus className="w-3.5 h-3.5" /&gt; 추가
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div className="space-y-4"&gt;
+          {savings.map((s, i) =&gt; (
+            &lt;div
+              key={s.id}
+              className="flex flex-col gap-2 p-3 bg-slate-50 rounded-2xl"
+              data-testid={`saving-item-${i}`}
+            &gt;
+              &lt;div className="flex items-center justify-between"&gt;
+                &lt;span className="text-xs font-medium text-slate-500"&gt;
+                  예·적금 {i + 1}
+                &lt;/span&gt;
+                {savings.length &gt; 1 &amp;&amp; (
+                  &lt;button
+                    type="button"
+                    onClick={() =&gt; removeSaving(s.id)}
+                    className="text-red-400 hover:text-red-600 transition"
+                    data-testid={`button-remove-saving-${i}`}
+                  &gt;
+                    &lt;Trash2 className="w-3.5 h-3.5" /&gt;
+                  &lt;/button&gt;
+                )}
+              &lt;/div&gt;
+              &lt;input
+                type="text"
+                placeholder="상품명 (예: KB 정기적금)"
+                className={inputCls}
+                value={s.label}
+                onChange={(e) =&gt;
+                  updateSaving(s.id, "label", e.target.value)
+                }
+                data-testid={`input-saving-label-${i}`}
+              /&gt;
+              &lt;div className="grid grid-cols-2 gap-2"&gt;
+                &lt;div&gt;
+                  &lt;input
+                    type="number"
+                    placeholder="월 납입액 (만원)"
+                    className={inputCls}
+                    value={s.monthlyPayment}
+                    onChange={(e) =&gt;
+                      updateSaving(s.id, "monthlyPayment", e.target.value)
+                    }
+                    data-testid={`input-saving-payment-${i}`}
+                  /&gt;
+                &lt;/div&gt;
+                &lt;div&gt;
+                  &lt;input
+                    type="number"
+                    step="0.1"
+                    placeholder="연 이율 (%)"
+                    className={inputCls}
+                    value={s.interestRate}
+                    onChange={(e) =&gt;
+                      updateSaving(s.id, "interestRate", e.target.value)
+                    }
+                    data-testid={`input-saving-rate-${i}`}
+                  /&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/motion.div&gt;
+
+      {/* 주식 */}
+      &lt;motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+        className="bg-white rounded-3xl shadow-sm border border-slate-100 p-5"
+      &gt;
+        &lt;div className="flex items-center justify-between mb-4"&gt;
+          &lt;div className="flex items-center gap-2"&gt;
+            &lt;LineChart className="w-5 h-5 text-blue-500" /&gt;
+            &lt;h3 className="text-sm font-semibold text-slate-700"&gt;
+              주식 포트폴리오
+            &lt;/h3&gt;
+          &lt;/div&gt;
+          &lt;button
+            type="button"
+            onClick={addStock}
+            className="flex items-center gap-1 text-xs text-blue-500 font-medium hover:text-blue-700 transition"
+            data-testid="button-add-stock"
+          &gt;
+            &lt;Plus className="w-3.5 h-3.5" /&gt; 추가
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div className="space-y-4"&gt;
+          {stocks.map((s, i) =&gt; (
+            &lt;div
+              key={s.id}
+              className="flex flex-col gap-2 p-3 bg-slate-50 rounded-2xl"
+              data-testid={`stock-item-${i}`}
+            &gt;
+              &lt;div className="flex items-center justify-between"&gt;
+                &lt;span className="text-xs font-medium text-slate-500"&gt;
+                  종목 {i + 1}
+                &lt;/span&gt;
+                {stocks.length &gt; 1 &amp;&amp; (
+                  &lt;button
+                    type="button"
+                    onClick={() =&gt; removeStock(s.id)}
+                    className="text-red-400 hover:text-red-600 transition"
+                    data-testid={`button-remove-stock-${i}`}
+                  &gt;
+                    &lt;Trash2 className="w-3.5 h-3.5" /&gt;
+                  &lt;/button&gt;
+                )}
+              &lt;/div&gt;
+              &lt;input
+                type="text"
+                placeholder="종목명 (예: 삼성전자, Apple, KODEX 200)"
+                className={inputCls}
+                value={s.name}
+                onChange={(e) =&gt; updateStock(s.id, "name", e.target.value)}
+                data-testid={`input-stock-name-${i}`}
+              /&gt;
+              &lt;div className="grid grid-cols-2 gap-2"&gt;
+                &lt;select
+                  className={selectCls}
+                  value={s.category}
+                  onChange={(e) =&gt;
+                    updateStock(s.id, "category", e.target.value)
+                  }
+                  data-testid={`select-stock-category-${i}`}
+                &gt;
+                  &lt;option value=""&gt;섹터 선택&lt;/option&gt;
+                  &lt;option value="IT/테크"&gt;IT/테크&lt;/option&gt;
+                  &lt;option value="금융"&gt;금융&lt;/option&gt;
+                  &lt;option value="헬스케어"&gt;헬스케어&lt;/option&gt;
+                  &lt;option value="소비재"&gt;소비재&lt;/option&gt;
+                  &lt;option value="에너지"&gt;에너지&lt;/option&gt;
+                  &lt;option value="ETF/인덱스"&gt;ETF/인덱스&lt;/option&gt;
+                  &lt;option value="해외주식"&gt;해외주식&lt;/option&gt;
+                  &lt;option value="암호화폐"&gt;암호화폐&lt;/option&gt;
+                  &lt;option value="기타"&gt;기타&lt;/option&gt;
+                &lt;/select&gt;
+                &lt;input
+                  type="number"
+                  placeholder="투자금 (만원)"
+                  className={inputCls}
+                  value={s.amount}
+                  onChange={(e) =&gt;
+                    updateStock(s.id, "amount", e.target.value)
+                  }
+                  data-testid={`input-stock-amount-${i}`}
+                /&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/motion.div&gt;
+
+      {/* 기타 자산 */}
+      &lt;motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+        className="bg-white rounded-3xl shadow-sm border border-slate-100 p-5"
+      &gt;
+        &lt;div className="flex items-center gap-2 mb-4"&gt;
+          &lt;Landmark className="w-5 h-5 text-purple-500" /&gt;
+          &lt;h3 className="text-sm font-semibold text-slate-700"&gt;
+            기타 자산
+          &lt;/h3&gt;
+        &lt;/div&gt;
+        &lt;div className="grid grid-cols-2 gap-4"&gt;
+          &lt;div&gt;
+            &lt;label className="block text-xs font-medium text-slate-500 mb-1.5"&gt;
+              현금·CMA (만원)
+            &lt;/label&gt;
+            &lt;input
+              type="number"
+              placeholder="예: 500"
+              className={inputCls}
+              value={cash}
+              onChange={(e) =&gt; setCash(e.target.value)}
+              data-testid="input-cash"
+            /&gt;
+          &lt;/div&gt;
+          &lt;div&gt;
+            &lt;label className="block text-xs font-medium text-slate-500 mb-1.5"&gt;
+              부동산 (만원)
+            &lt;/label&gt;
+            &lt;input
+              type="number"
+              placeholder="예: 30000"
+              className={inputCls}
+              value={realEstate}
+              onChange={(e) =&gt; setRealEstate(e.target.value)}
+              data-testid="input-real-estate"
+            /&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/motion.div&gt;
+
+      &lt;motion.button
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.4 }}
+        type="submit"
+        className="w-full py-4 rounded-2xl bg-gradient-to-r from-blue-500 to-emerald-400 text-white font-semibold text-sm shadow-md hover:shadow-lg hover:opacity-95 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+        data-testid="button-submit-detail"
+      &gt;
+        &lt;Target className="w-4 h-4" /&gt;
+        정밀 포트폴리오 분석 받기
+        &lt;ChevronRight className="w-4 h-4" /&gt;
+      &lt;/motion.button&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+);
+}
+
+// ── Result Page ───────────────────────────────────────────────────────────────
+
+function ResultPage({
+basic,
+detail,
+onRestart,
+}: {
+basic: BasicInfo;
+detail: DetailInfo;
+onRestart: () =&gt; void;
+}) {
+const results = generateDetailGuide(basic, detail);
+
+const totalSavingsMontly = detail.savings.reduce(
+(s, i) =&gt; s + parseNum(i.monthlyPayment),
+0
+);
+const totalStocks = detail.stocks.reduce(
+(s, i) =&gt; s + parseNum(i.amount),
+0
+);
+const cash = parseNum(detail.cash);
+const realEstate = parseNum(detail.realEstate);
+
+const portfolioData = [
+{ name: "예·적금", value: totalSavingsMontly * 12 || 0, fill: "#10b981" },
+{ name: "주식", value: totalStocks, fill: "#3b82f6" },
+{ name: "현금·CMA", value: cash, fill: "#f59e0b" },
+{ name: "부동산", value: realEstate, fill: "#8b5cf6" },
+].filter((d) =&gt; d.value &gt; 0);
+
+const iconMap = {
+positive: &lt;CheckCircle2 className="w-5 h-5 text-emerald-500" /&gt;,
+warning: &lt;AlertTriangle className="w-5 h-5 text-amber-500" /&gt;,
+info: &lt;ShieldCheck className="w-5 h-5 text-blue-500" /&gt;,
+};
+
+const bgMap = {
+positive: "bg-emerald-50 border-emerald-100",
+warning: "bg-amber-50 border-amber-100",
+info: "bg-blue-50 border-blue-100",
+};
+
+const labelMap = {
+positive: "bg-emerald-100 text-emerald-700",
+warning: "bg-amber-100 text-amber-700",
+info: "bg-blue-100 text-blue-700",
+};
+
+const textMap = {
+positive: "긍정",
+warning: "주의",
+info: "정보",
+};
+
+const stockCategories = detail.stocks.reduce(
+(acc, s) =&gt; {
+const cat = s.category || "기타";
+acc[cat] = (acc[cat] || 0) + parseNum(s.amount);
+return acc;
+},
+{} as Record&lt;string, number&gt;
+);
+const sectorData = Object.entries(stockCategories).map(([name, value], i) =&gt; ({
+name,
+value,
+fill: COLORS[i % COLORS.length],
+}));
+
+return (
+&lt;div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-emerald-50/20 pb-20"&gt;
+&lt;div className="max-w-2xl mx-auto px-4 pt-8"&gt;
+{/* Header */}
+&lt;motion.div
+initial={{ opacity: 0, y: -16 }}
+animate={{ opacity: 1, y: 0 }}
+className="mb-8"
+&gt;
+&lt;div className="flex items-center gap-3 mb-2"&gt;
+&lt;div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 to-emerald-400 flex items-center justify-center shadow"&gt;
+&lt;Sparkles className="w-5 h-5 text-white" /&gt;
+&lt;/div&gt;
+&lt;h1 className="text-lg font-bold text-slate-800"&gt;
+정밀 포트폴리오 분석 결과
+&lt;/h1&gt;
+&lt;/div&gt;
+&lt;p className="text-sm text-slate-400 ml-[52px]"&gt;
+AI가 자산 구성을 분석하고 맞춤 전략을 제시합니다
+&lt;/p&gt;
+&lt;/motion.div&gt;
+    {/* Portfolio Chart */}
+    {portfolioData.length &gt; 0 &amp;&amp; (
+      &lt;motion.div
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.1 }}
+        className="bg-white rounded-3xl shadow-sm border border-slate-100 p-5 mb-6"
+        data-testid="chart-portfolio"
+      &gt;
+        &lt;p className="text-sm font-semibold text-slate-700 mb-1"&gt;
+          자산 포트폴리오 구성
+        &lt;/p&gt;
+        &lt;p className="text-xs text-slate-400 mb-4"&gt;
+          총 자산 배분 현황 (연간 환산)
+        &lt;/p&gt;
+        &lt;div className="grid grid-cols-1 md:grid-cols-2 gap-4"&gt;
+          &lt;ResponsiveContainer width="100%" height={200}&gt;
+            &lt;PieChart&gt;
+              &lt;Pie
+                data={portfolioData}
+                cx="50%"
+                cy="50%"
+                outerRadius={80}
+                paddingAngle={3}
+                dataKey="value"
+              &gt;
+                {portfolioData.map((entry, i) =&gt; (
+                  &lt;Cell key={i} fill={entry.fill} /&gt;
+                ))}
+              &lt;/Pie&gt;
+              &lt;Tooltip
+                formatter={(v: number) =&gt; [`${formatKRW(v)}만원`, ""]}
+              /&gt;
+            &lt;/PieChart&gt;
+          &lt;/ResponsiveContainer&gt;
+          &lt;div className="flex flex-col justify-center gap-2"&gt;
+            {portfolioData.map((d, i) =&gt; {
+              const total = portfolioData.reduce(
+                (s, x) =&gt; s + x.value,
+                0
+              );
+              const pct = total &gt; 0 ? ((d.value / total) * 100).toFixed(1) : "0";
+              return (
+                &lt;div key={i} className="flex items-center gap-2"&gt;
+                  &lt;div
+                    className="w-3 h-3 rounded-full flex-shrink-0"
+                    style={{ background: d.fill }}
+                  /&gt;
+                  &lt;span className="text-xs text-slate-600 flex-1"&gt;
+                    {d.name}
+                  &lt;/span&gt;
+                  &lt;span className="text-xs font-semibold text-slate-700"&gt;
+                    {pct}%
+                  &lt;/span&gt;
+                  &lt;span className="text-xs text-slate-400"&gt;
+                    ({formatKRW(d.value)}만)
+                  &lt;/span&gt;
+                &lt;/div&gt;
+              );
+            })}
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/motion.div&gt;
+    )}
+
+    {/* Sector Chart */}
+    {sectorData.length &gt; 0 &amp;&amp; (
+      &lt;motion.div
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.2 }}
+        className="bg-white rounded-3xl shadow-sm border border-slate-100 p-5 mb-6"
+        data-testid="chart-sector"
+      &gt;
+        &lt;p className="text-sm font-semibold text-slate-700 mb-1"&gt;
+          주식 섹터 분포
+        &lt;/p&gt;
+        &lt;p className="text-xs text-slate-400 mb-4"&gt;투자 종목 섹터별 비중&lt;/p&gt;
+        &lt;ResponsiveContainer width="100%" height={200}&gt;
+          &lt;BarChart
+            data={sectorData}
+            margin={{ top: 5, right: 10, bottom: 5, left: 0 }}
+          &gt;
+            &lt;XAxis
+              dataKey="name"
+              tick={{ fontSize: 10, fill: "#94a3b8" }}
+              axisLine={false}
+              tickLine={false}
+            /&gt;
+            &lt;YAxis
+              tickFormatter={(v) =&gt; `${formatKRW(v)}만`}
+              tick={{ fontSize: 10, fill: "#94a3b8" }}
+              axisLine={false}
+              tickLine={false}
+            /&gt;
+            &lt;Tooltip
+              formatter={(v: number) =&gt; [`${formatKRW(v)}만원`, ""]}
+            /&gt;
+            &lt;Bar dataKey="value" radius={[6, 6, 0, 0]}&gt;
+              {sectorData.map((entry, i) =&gt; (
+                &lt;Cell key={i} fill={entry.fill} /&gt;
+              ))}
+            &lt;/Bar&gt;
+          &lt;/BarChart&gt;
+        &lt;/ResponsiveContainer&gt;
+      &lt;/motion.div&gt;
+    )}
+
+    {/* AI Result Cards */}
+    &lt;motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.3 }}
+      className="mb-6"
+      data-testid="section-ai-detail-guide"
+    &gt;
+      &lt;SectionTitle
+        icon={&lt;Bot className="w-5 h-5 text-white" /&gt;}
+        title="AI 정밀 투자 진단"
+        subtitle="포트폴리오 심층 분석 및 개선 방향"
+      /&gt;
+      &lt;div className="space-y-3"&gt;
+        {results.map((r, i) =&gt; (
+          &lt;motion.div
+            key={i}
+            initial={{ opacity: 0, x: -12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.4 + i * 0.1 }}
+            className={`rounded-2xl border p-4 ${bgMap[r.type]}`}
+            data-testid={`result-card-${i}`}
+          &gt;
+            &lt;div className="flex items-start gap-3"&gt;
+              &lt;div className="flex-shrink-0 mt-0.5"&gt;
+                {iconMap[r.type]}
+              &lt;/div&gt;
+              &lt;div className="flex-1 min-w-0"&gt;
+                &lt;div className="flex items-center gap-2 mb-1.5"&gt;
+                  &lt;span className="text-sm font-semibold text-slate-800"&gt;
+                    {r.title}
+                  &lt;/span&gt;
+                  &lt;span
+                    className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${labelMap[r.type]}`}
+                  &gt;
+                    {textMap[r.type]}
+                  &lt;/span&gt;
+                &lt;/div&gt;
+                &lt;p className="text-xs text-slate-600 leading-relaxed"&gt;
+                  {r.desc}
+                &lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/motion.div&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/motion.div&gt;
+
+    {/* Summary Card */}
+    &lt;motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.5 + results.length * 0.1 }}
+      className="bg-gradient-to-r from-blue-500 to-emerald-400 rounded-3xl p-6 shadow-md mb-6"
+      data-testid="section-summary"
+    &gt;
+      &lt;div className="flex items-center gap-2 mb-3"&gt;
+        &lt;Target className="w-5 h-5 text-white" /&gt;
+        &lt;h3 className="text-white font-bold text-sm"&gt;핵심 실천 체크리스트&lt;/h3&gt;
+      &lt;/div&gt;
+      &lt;ul className="space-y-2"&gt;
+        {[
+          "비상금(월수입 × 3~6개월) 예금 계좌 별도 관리",
+          "연금저축펀드 + IRP 연간 최대 납입 (900만원 한도, 세액공제)",
+          "퇴직연금(DC형) 운용 자산을 펀드/ETF로 전환",
+          "주식 포트폴리오 국내/해외 + 섹터 분산",
+          "만기 예·적금 자동 재예치 설정 및 금리 비교",
+          "연 1회 포트폴리오 리밸런싱 (자산 비율 재조정)",
+        ].map((item, i) =&gt; (
+          &lt;li key={i} className="flex items-start gap-2 text-xs text-white/90"&gt;
+            &lt;CheckCircle2 className="w-3.5 h-3.5 text-white/70 flex-shrink-0 mt-0.5" /&gt;
+            {item}
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/motion.div&gt;
+
+    &lt;motion.button
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 1 }}
+      onClick={onRestart}
+      className="w-full py-3.5 rounded-2xl border-2 border-slate-200 text-slate-600 font-semibold text-sm hover:border-blue-300 hover:text-blue-600 active:scale-[0.98] transition-all"
+      data-testid="button-restart"
+    &gt;
+      처음부터 다시 분석하기
+    &lt;/motion.button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+);
+}
+
+// ── App ───────────────────────────────────────────────────────────────────────
+
+export default function App() {
+const [stage, setStage] = useState&lt;Stage&gt;("onboarding");
+const [basic, setBasic] = useState&lt;BasicInfo | null&gt;(null);
+const [detail, setDetail] = useState&lt;DetailInfo | null&gt;(null);
+
+const handleBasicSubmit = (info: BasicInfo) =&gt; {
+setBasic(info);
+setStage("dashboard");
+};
+
+const handleDetailSubmit = (info: DetailInfo) =&gt; {
+setDetail(info);
+setStage("result");
+};
+
+const handleRestart = () =&gt; {
+setBasic(null);
+setDetail(null);
+setStage("onboarding");
+};
+
+return (
+&lt;AnimatePresence mode="wait"&gt;
+{stage === "onboarding" &amp;&amp; (
+&lt;motion.div
+key="onboarding"
+initial={{ opacity: 0 }}
+animate={{ opacity: 1 }}
+exit={{ opacity: 0 }}
+transition={{ duration: 0.3 }}
+&gt;
+&lt;OnboardingPage onSubmit={handleBasicSubmit} /&gt;
+&lt;/motion.div&gt;
+)}
+  {stage === "dashboard" &amp;&amp; basic &amp;&amp; (
+    &lt;motion.div
+      key="dashboard"
+      initial={{ opacity: 0, x: 30 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -30 }}
+      transition={{ duration: 0.35 }}
+    &gt;
+      &lt;DashboardPage
+        basic={basic}
+        onNext={() =&gt; setStage("detail")}
+      /&gt;
+    &lt;/motion.div&gt;
+  )}
+
+  {stage === "detail" &amp;&amp; (
+    &lt;motion.div
+      key="detail"
+      initial={{ opacity: 0, x: 30 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -30 }}
+      transition={{ duration: 0.35 }}
+    &gt;
+      &lt;DetailInputPage
+        onSubmit={handleDetailSubmit}
+        onBack={() =&gt; setStage("dashboard")}
+      /&gt;
+    &lt;/motion.div&gt;
+  )}
+
+  {stage === "result" &amp;&amp; basic &amp;&amp; detail &amp;&amp; (
+    &lt;motion.div
+      key="result"
+      initial={{ opacity: 0, x: 30 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -30 }}
+      transition={{ duration: 0.35 }}
+    &gt;
+      &lt;ResultPage
+        basic={basic}
+        detail={detail}
+        onRestart={handleRestart}
+      /&gt;
+    &lt;/motion.div&gt;
+  )}
+&lt;/AnimatePresence&gt;
+);
+}
+</code></pre>
+    <p class="back"><a href="day2.html">← 2일차 기록</a></p>
+  </article>
+</body>
+</html>

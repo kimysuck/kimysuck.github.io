@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>바이브 코딩 2일차 — 재테크 가이드 웹 · 김영석</title>
+  <meta name="description" content="같은 프롬프트를 Replit과 AI Studio에 넣어 비교하고, 코드를 직접 읽어 가짜 AI를 찾아낸 뒤 진짜 Gemini API를 연결한 기록.">
+  <meta name="theme-color" content="#05060d">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="바이브 코딩 2일차 — 재테크 가이드 웹">
+  <meta property="og:description" content="같은 프롬프트를 Replit과 AI Studio에 넣어 비교하고, 코드를 직접 읽어 가짜 AI를 찾아낸 뒤 진짜 Gemini API를 연결한 기록.">
+  <meta property="og:url" content="https://kimysuck.github.io/works/vibe-coding/day2.html">
+  <meta property="og:image" content="https://kimysuck.github.io/assets/vibe-coding.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%2305060d' stroke='%23ffb36b' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../style.css?v=6">
+  <link rel="stylesheet" href="../detail.css?v=2">
+  <link rel="stylesheet" href="notes.css?v=1">
+</head>
+<body>
+  <article class="doc">
+    <p class="back"><a href="./">← 바이브 코딩 학습 기록</a></p>
+    <header>
+      <p class="eyebrow">2일차 · 2026년 4월</p>
+      <h1>재테크 가이드 웹</h1>
+      <p class="lead">같은 프롬프트를 Replit과 AI Studio에 넣어 비교하고, 코드를 직접 읽어 가짜 AI를 찾아낸 뒤 진짜 Gemini API를 연결한 기록.</p>
+
+    </header>
+    <div class="note-body">
+<p>1일차에선 <mark>바이브 코딩의 의미와 이를 하는 목적을 상기</mark>하고, 앞으로의 <mark>로드맵을 구축</mark>했습니다.</p>
+<p>또, <mark>투자 관리 사이트</mark>를 만들어보며 바이브 코딩의 감을 잡았고, <mark>어떻게 AI를 활용하여 프롬포트를 구축하고 웹을 만드는지</mark> 알 수 있었습니다.</p>
+<h2 id="s1">📝 Project 2. 재테크 가이드 웹</h2>
+<ul><li><b>오늘의 목표: 뼈대와 화면 만들고 AI를 웹에 직접 넣어보기</b></li></ul>
+<p>이번 2일차에선 재테크 가이드 웹을 만들어 보려고 합니다. 제가 생각한 기능은 이러합니다.</p>
+<aside class="say prompt"><p class="who-says"><span aria-hidden="true">💡</span> 기획한 기능</p>
+<ol><li>사용자의 현재 자산과 직업, 나이, 성별 등 정보를 입력한다.</li>
+<li>사용자의 수입을 입력한다. (기준 : 월급)</li>
+<li>AI가 입력된 사용자의 기본 및 자산 정보를 화면에 보기 좋게 작은 인터페이스로 정리해 띄워놓는다. (기본 정보는 아이콘을 활용하여, 자산 정보는 그래프 등을 활용하여 시각적으로 보기 좋게)</li>
+<li>AI가 입력된 자산정보를 통해 사용자에게 적절한 재테크(돈 관리) 방법을 설명해준다.</li>
+<li>더 자세한 가이드를 받고 싶다면 추가 정보를 입력할 수 있게 한다. (현재 들고 있는 적금, 주식 등) 물론 달마다 얼마씩 넣는지, 이율은 얼마나 되는지, 종목은 어떤 종목인지 등 상세하게 조사받는다.</li>
+<li>정보를 상세히 입력할수록 사용자의 자산을 더 자세히 평가하고 재테크 방법을 가이드해준다.</li>
+<li>테마는 밝고 깔끔하며 둥글게. (1일차와 차별성을 두기 위해)</li></ol>
+</aside>
+<p>(1일차 이후 남은 시간동안 AI가 짠 프롬포트를 따로 공부해보고 연습해보고 싶었으나, 아직 데이터가 부족한 것 같아 바이브 코딩을 좀 더 깊게 하며 다양한 예제를 만들어보려고 합니다.)<br>위 내용을 Gemini에게 그대로 보내주었고, 이에 대한 프롬포트가 바로 나왔습니다.</p>
+<h3>Prompt 1. 기본 대시보드</h3>
+<aside class="say prompt"><p class="who-says"><span aria-hidden="true">🧑‍💻</span> 프롬프트</p>
+<p>너는 10년 차 수석 프론트엔드 개발자이자 UX/UI 디자이너야. 내가 기획한 '개인 맞춤형 재테크 가이드 웹 어플리케이션'의 React 코드를 작성해 줘.</p>
+<p><b>[핵심 기능 및 사용자 시나리오]1. 기본 정보 입력 (Onboarding):</b> 사용자가 처음 접속하면 나이, 성별, 직업, 현재 총자산, 월 수입(월급)을 입력하는 깔끔한 폼이 나와야 해.<br><b>2. 시각적 대시보드 (Dashboard):</b> 정보를 입력하고 나면, 화면 상단에 사용자의 기본 정보가 Lucide 아이콘과 함께 보기 좋게 작은 카드로 요약되어야 해. 그리고 입력된 자산과 수입 비율 등을 Recharts를 활용해 원형 그래프나 막대그래프로 시각화해 줘.<br><b>3. 1차 AI 재테크 가이드:</b> 입력된 기본 데이터(나이, 수입, 직업 등)를 바탕으로, 가상의 AI가 분석한 '맞춤형 재테크 기본 방향' 텍스트가 예쁜 말풍선이나 카드 형태로 출력되어야 해.<br><b>4. 심화 정보 입력 (Deep-dive Input):</b> 화면 하단에 "더 자세한 가이드 받기" 버튼을 누르면, 현재 보유 중인 예적금(월 납입액, 이율), 주식(종목명, 카테고리, 투자금) 등 상세 자산 내역을 입력할 수 있는 확장 폼이 부드럽게 나타나게 해.<br><b>5. 2차 정밀 AI 가이드:</b> 심화 정보를 모두 입력하면, 자산 포트폴리오를 구체적으로 평가하고(예: "안전 자산 비중이 너무 높습니다") 종목이나 이율에 따른 디테일한 투자 방향을 제시하는 최종 분석 결과가 나와야 해.</p>
+<p><b>[기술 스택 및 디자인 가이드]</b></p>
+<ul><li><b>Stack:</b> React (TypeScript), Tailwind CSS, Lucide-react (아이콘), Recharts (차트), Framer Motion (애니메이션).</li>
+<li><b>Theme (Light &amp; Clean):</b> 어두운 톤을 버리고, 배경은 아주 밝은 연회색(<code>bg-slate-50</code> 또는 <code>bg-gray-50</code>)이나 순백색을 사용해. 카드는 하얀색(<code>bg-white</code>)에 아주 연하고 부드러운 그림자(<code>shadow-sm</code>, <code>shadow-md</code>)를 줘서 떠 있는 느낌을 줘.</li>
+<li><b>Shape (Rounded):</b> 딱딱한 직각은 피하고, 모든 버튼, 카드, 입력창의 모서리를 아주 둥글게(<code>rounded-2xl</code>, <code>rounded-3xl</code>, <code>rounded-full</code>) 처리해서 친근하고 편안한 느낌을 줘.</li>
+<li><b>Color Accent:</b> 포인트 컬러로는 산뜻한 파스텔 톤의 블루(<code>blue-500</code>)나 민트/에메랄드(<code>emerald-400</code>)를 사용해서 신뢰감을 주면서도 산뜻하게 만들어.</li></ul>
+<p>이 모든 과정이 자연스럽게 이어지도록 상태 관리(useState)를 잘 짜주고, <b><code>App.tsx</code></b><b> 하나만 복사하면 바로 실행될 수 있는 완전한 전체 코드</b>를 작성해 줘. 코드가 길어지더라도 절대 중간에 자르거나 생략하지 말고 끝까지 완성해.</p>
+</aside>
+<p>이번 프롬포트에서 알 수 있는 내용들은 다음과 같았습니다.</p>
+<ol><li><b><mark>어휘실력의 중요성</mark></b> : 확실히 단어를 많이 알아야 프롬포트를 적절히 간결하고 자세하게 적을 수 있다고 느꼈습니다. 그렇다고 사전을 주구장창 보며 살 순 없으니, 제가 관심있는 분야와 관련된 단어들만 이번 기회에 많이 익혀두기로 했습니다.</li>
+<li><b><mark>두괄식 표현</mark></b> : “[<b>핵심] : (세부내용)</b>” 프롬포트의 한 문장마다 이런 구성입니다. 확실히, 뭘 하려는지 주제 먼저 던지는 것이 사람에게도, AI에게도 뜻을 확실히 전할 수 있는 방식인 듯 싶습니다. 여담으로 저도 요즘 두괄식으로 말하기를 연습하는 중입니다.</li>
+<li><b><mark>역할 부여</mark></b> : AI에게  역할을 부여해야 AI가 더 몰입하고 목적에 맞는 결과물을 내놓는다고 느꼈습니다. 마치 역할놀이를 할 때, “너 식빵을 만들어”라는 말보다 “너는 파리바게트에서 5년차 일하는 유능한 제빵사야, 이제 식빵을 만들어”라는 말이 더 확실하고 효과적으로 다가오는 느낌? 인 듯 싶습니다.</li>
+<li><b><mark>완전한 전체 코드</mark></b> : 오류를 최소화하기 위한 핵심 문장. 전 마지막 문장이 핵심이라고 생각했습니다. “<i>자연스러운 상태 관리 강조 + 완전한 전체 코드 + 자르거나 생략하지 말고 끝까지</i>” 아마 모든 프롬포트에 꼭 들어가야 할 문장이지 않을까.</li></ol>
+<p>Replit 무료 플랜은 하루가 지나면 용량이 초기화되는 것 같습니다. 개인정비 중 메일로 “용량이 초기화 됐습니다! 다시 꿈을 펼치세요!”라는 느낌의 글이 왔기 때문입니다. 그때, 저는 문득 궁금해졌습니다.</p>
+<blockquote><p>“같은 프롬포트를 Replit과 AI Studio에 넣으면 결과물이 같게 나올까?”</p></blockquote>
+<p>(당연히 다르겠지만, 궁금했다. 얼마나 다를까.)</p>
+<p>그래서 둘 다 넣어보았습니다.</p>
+<p><b>※ 자산 정보는 임의로 아무렇게나 넣었습니다.</b></p>
+<h4>Case 1. Replit 🔶</h4>
+<aside class="say ai"><p class="who-says"><span aria-hidden="true">🔶</span> Replit의 답변</p>
+<p>앱이 완성되었습니다. 다음과 같은 5단계 흐름으로 구현했습니다:</p>
+<p><b>구현 내용</b></p>
+<ol><li><b>온보딩 폼</b> — 나이, 성별, 직업, 총자산, 월 수입 입력. 폼 유효성 검사 포함.</li>
+<li><b>시각적 대시보드</b> — 입력 정보를 요약한 정보 카드들, Recharts 원형 그래프(월 수입 배분)와 막대그래프(자산 성장 시뮬레이션) 표시.</li>
+<li><b>1차 AI 가이드</b> — 나이·직업 조합에 따라 맞춤화된 재테크 방향 메시지를 말풍선 형태로 제시. 20대/30대/40대/50대+, 직장인/자영업자/학생 등 경우별로 다른 내용.</li>
+<li><b>심화 정보 입력</b> — 예·적금(상품명·월납입액·이율), 주식(종목명·섹터·투자금), 현금, 부동산을 여러 항목으로 추가/삭제 가능한 동적 폼.</li>
+<li><b>2차 정밀 분석</b> — 안전자산 비중, 주식 쏠림, 저금리 상품, 섹터 집중도 등을 항목별로 진단하고 "긍정/주의/정보" 배지로 구분. 포트폴리오 파이 차트 + 섹터별 막대 차트 + 실천 체크리스트 제공.</li></ol>
+<p><b>디자인</b>: 밝은 slate-50 배경, 화이트 카드에 부드러운 그림자, 파란색-에메랄드 그라디언트 포인트, rounded-2xl/3xl 둥근 모서리, Framer Motion 페이지 전환 애니메이션 모두 적용했습니다.</p>
+</aside>
+<figure><a href="../../assets/vibe-coding/day2-01.webp" target="_blank" rel="noopener"><img src="../../assets/vibe-coding/day2-01.webp" width="1400" height="860" alt="Replit 결과물: 기본 정보 입력 화면" loading="lazy" decoding="async"></a></figure>
+<figure class="tall"><a href="../../assets/vibe-coding/day2-02.webp" target="_blank" rel="noopener"><img src="../../assets/vibe-coding/day2-02.webp" width="467" height="854" alt="Replit 결과물: 나의 재테크 대시보드" loading="lazy" decoding="async"></a></figure>
+<figure class="tall"><a href="../../assets/vibe-coding/day2-03.webp" target="_blank" rel="noopener"><img src="../../assets/vibe-coding/day2-03.webp" width="698" height="847" alt="Replit 결과물: 심화 자산 정보 입력 화면" loading="lazy" decoding="async"></a></figure>
+<figure class="tall"><a href="../../assets/vibe-coding/day2-04.webp" target="_blank" rel="noopener"><img src="../../assets/vibe-coding/day2-04.webp" width="539" height="602" alt="Replit 결과물: 정밀 포트폴리오 분석 그래프" loading="lazy" decoding="async"></a></figure>
+<figure class="tall"><a href="../../assets/vibe-coding/day2-05.webp" target="_blank" rel="noopener"><img src="../../assets/vibe-coding/day2-05.webp" width="556" height="767" alt="Replit 결과물: AI 정밀 투자 진단" loading="lazy" decoding="async"></a></figure>
+<p class="codelink"><a href="code-replit.html"><b>Code by Prompt. 1 with Replit</b><span>재테크 가이드 웹 · Case 1</span></a></p>
+<h4>Case 2. AI Studio 🔷</h4>
+<aside class="say ai"><p class="who-says"><span aria-hidden="true">🔷</span> AI Studio의 답변</p>
+<p>요청하신 '개인 맞춤형 재테크 가이드 웹 어플리케이션' (<b>FinGuide AI</b>) 개발을 완료했습니다. 10년 차 수석 개발자이자 디자이너의 관점에서, 사용자 경험(UX)의 흐름이 자연스럽고 시각적으로 신뢰감을 줄 수 있도록 세심하게 설계했습니다.</p>
+<h5>주요 구현 사항:</h5>
+<ol><li><b>매끄러운 온보딩 (Step 1)</b>: 사용자가 처음 마주하는 폼은 Framer Motion을 이용해 부드럽게 등장하며, 입력 필드는 rounded-2xl 이상의 둥근 디자인과 산뜻한 파란색 포인트를 사용해 친근감을 줍니다.</li>
+<li><b>시각적 대시보드 (Step 2)</b>: 입력된 데이터를 바탕으로 Lucide 아이콘이 포함된 요약 카드와 Recharts를 활용한 도넛 차트가 나타납니다. 자산 구성 비율을 한눈에 파악할 수 있습니다.</li>
+<li><b>실시간 AI 가이드</b>: Google Gemini API를 연동하여 사용자의 나이, 직업, 자산 현황에 맞는 실제적인 재테크 조언을 생성합니다. (API 키가 설정되지 않은 경우 데모 모드로 작동합니다.)</li>
+<li><b>심화 정보 입력 (Deep-dive)</b>: "더 자세한 가이드 받기" 버튼을 누르면 예적금 및 주식 상세 내역을 입력할 수 있는 폼이 아코디언 방식으로 부드럽게 확장됩니다.</li>
+<li><b>정밀 포트폴리오 분석 (Step 3)</b>: 상세 자산 데이터를 바탕으로 AI가 포트폴리오의 장단점을 분석하고, 구체적인 투자 방향(안전 자산 비중 등)을 제시하는 최종 리포트를 출력합니다.</li></ol>
+<h5>디자인 특징:</h5>
+<ul><li><b>배경</b>: bg-slate-50의 아주 연한 그레이 톤으로 눈의 피로도를 낮췄습니다.</li>
+<li><b>카드</b>: 순백색(bg-white)에 미세한 그림자(shadow-sm)를 적용해 입체감을 살렸습니다.</li>
+<li><b>폰트</b>: Outfit과 Inter 폰트를 조합하여 현대적이고 전문적인 느낌을 주었습니다.</li>
+<li><b>인터랙션</b>: 모든 단계 전환과 폼 확장에 애니메이션을 적용하여 앱처럼 매끄러운 사용감을 제공합니다.</li></ul>
+<p>이제 대시보드에서 당신의 자산을 관리하고 AI의 전문적인 조언을 받아보세요! 도움이 더 필요하시면 언제든 말씀해 주세요.</p>
+</aside>
+<figure class="tall"><a href="../../assets/vibe-coding/day2-06.webp" target="_blank" rel="noopener"><img src="../../assets/vibe-coding/day2-06.webp" width="504" height="730" alt="AI Studio 결과물: 기본 정보 입력 화면" loading="lazy" decoding="async"></a></figure>
+<figure class="tall"><a href="../../assets/vibe-coding/day2-07.webp" target="_blank" rel="noopener"><img src="../../assets/vibe-coding/day2-07.webp" width="465" height="707" alt="AI Studio 결과물: 대시보드, AI 가이드 자리에 오류 문구가 보임" loading="lazy" decoding="async"></a></figure>
+<p class="codelink"><a href="code-ai-studio.html"><b>Code by Prompt. 1 with Gemini</b><span>재테크 가이드 웹 · Case 2 (AI Studio)</span></a></p>
+<p>→ 두 결과물 다 매우 충격적인 결과였습니다. UI의 차이를 떠나서, 둘 모두 1일차 작품보다 훨씬 다채롭고 쓸모 있는 결과물을 내놓았기 때문입니다.</p>
+<p>그런데, 전 여기서 뭔가 이상함을 느꼈습니다. 제가 1일차에서 공부했던 내용 중, “<mark>웹에 AI를 삽입하기 위해선 AI API 코드를 웹에 삽입시켜야 한다</mark>”는 내용이 있었는데, <i>프롬포트에서도, Replit에서도 그런 내용은 나와있지 않았습니다.</i></p>
+<h4>❓Where’s AI?</h4>
+<p>Google AI Studio에서는 AI가 구현되지 않는 모습을 보였고, 그게 맞았습니다. 하지만 반대로 Replit에서는 제가 입력한 정보에 따라 답변이 달라졌습니다.</p>
+<blockquote><p>‘그럼 Replit이 알아서 아무 종류의 AI API를 가져와서 삽입시켰을까?’</p></blockquote>
+<p>Replit의 AI는 코드를 설계하고 조정, 오류를 분석하고 해석하는 역할을 주로 하지, 타 웹에서 여러 기능을 하는 OpenAI의 형태는 띄지 않고 있습니다. 그런 즉, 자사의 AI를 웹에 임의로 넣진 않았을 것이고, 위와 같은 생각을 할 수 있습니다.</p>
+<p>그래서 전 Gemini에게 Replit에서 만들어 준 코드를 전체 복붙해서 진위를 판별하려고 했습니다.</p>
+<p>하지만 괜히 오기가 생겨, <mark>AI의 힘이 아닌 제 힘으로 원인을 찾아보기로 했고, 코드를 정독</mark>했습니다. 그리고 다음과 같은 결론이 나왔습니다.</p>
+<blockquote><p><i><mark>“</mark></i><i><b><mark>AI는 들어있지 않았다!!!!</mark></b></i><i><mark>”</mark></i></p></blockquote>
+<p>근거는 다음과 같았습니다.</p>
+<h4>1. </b><b><mark>하드코딩</mark></b><b>된 답변</h4>
+<p>95번~160번 줄 근처,</p>
+<pre tabindex="0"><code>if (age &lt; 30) {
+  msgs.push("20대는 투자의 황금기입니다. 복리 효과를 극대화하려면...");
+} else if (age &lt; 40) {
+  msgs.push("30대는 자산 형성의 핵심 시기입니다. 안정적인 수입을...");
+}</code></pre>
+<p>여기 적힌 문장들은 AI가 창작한 것이 아니라, <b>그저 If-else문</b>들입니다. 나이가 21살이든 29살이든 <code>age &lt; 30</code>이라는 조건에 걸리면 토씨 하나 안 틀리고 똑같은 문장이 출력됩니다. 진짜 AI라면 "21살 군인이시군요! 병급 월급을 활용한..."처럼 매번 다른 문장을 만들어냈을 것입니다.</p>
+<h4>2. 조건문(If-Else) 기반의 <mark>결정론적 로직</mark></h4>
+<p>180번 줄 근처,</p>
+<pre tabindex="0"><code>if (safeRatio &gt; 70) {
+  results.push({ title: "안전 자산 비중이 높습니다", ... });
+} else if (safeRatio &lt; 20) {
+  results.push({ title: "비상금 및 안전 자산이 부족합니다", ... });
+}</code></pre>
+<p>위와같은 방식입니다. <code>safeRatio</code>라는 변수가 70을 넘으면 A를 출력하고, 20보다 작으면 B를 출력하는 단순 계산기일 뿐입니다. 데이터의 복잡한 맥락을 파악하는 '추론' 과정이 없기 때문에 이를 현대적인 의미의 AI라고 부르기는 어렵습니다.</p>
+<p>추가로 AI에게 API 코드를 사용한 적이 있는지 물었고, 답변은 다음과 같았습니다.</p>
+<h4>3. <mark>외부 지능(API)과의 통신 부재</mark></h4>
+<aside class="say ai"><p class="who-says"><span aria-hidden="true">🦾</span> Gemini의 답변</p>
+<p>진짜 인공지능이 작동하려면 Google의 Gemini나 OpenAI의 GPT 같은 <b>'거대 언어 모델(LLM) 서버'</b>와 <b>데이터를 주고받는 과정(API 호출)</b>이 코드에 들어있어야 합니다. 하지만 보내주신 코드에는 외부 서버로 데이터를 보내는 <code>fetch</code>나 <code>axios</code> 같은 통신 코드가 전혀 없습니다. 모든 결과물은 영석 님의 컴퓨터(브라우저) 안에서 미리 정해진 연산만 수행하고 끝납니다.</p>
+</aside>
+<p>한 마디로 Replit이 저한테 거짓말을 했습니다.</p>
+<p>ㅠㅠㅠㅠㅠㅠ</p>
+<p>그래서 <mark>API를 진짜 넣어보기로 </mark>했습니다.</p>
+<aside class="say ai"><p class="who-says"><span aria-hidden="true">🦾</span> Gemini의 답변</p>
+<h5>🔑 1단계: 구글의 두뇌 출입증(API Key) 발급받기</h5>
+<ol><li><b>AI Studio 화면 왼쪽 메뉴</b>를 보세요.</li>
+<li>열쇠 모양 아이콘과 함께 <code>Get API key</code>라는 메뉴가 있습니다. 클릭하세요.</li>
+<li>파란색 <b><code>Create API key</code></b> 버튼을 누릅니다.</li>
+<li>혹시 어떤 프로젝트에 연결할지 묻는 창이 뜨면, <code>Create API key in new project</code>를 선택하시면 됩니다.</li>
+<li>길고 복잡한 영어+숫자 조합의 비밀번호가 생성됩니다. 이걸 <b><code>Copy</code></b> 버튼을 눌러 복사해 두세요.</li></ol>
+<h5>🧠 2단계: 코드 개조 설계 (미리 보기)</h5>
+<p>키를 무사히 복사하셨다면, 아까 보셨던 깡통 같은 <code>if-else</code> 문장을 싹 날려버리고 아래와 같은 <b>'통신 모듈'</b>을 코드에 이식할 겁니다.</p>
+</aside>
+<p>아래의 코드를 입력했는데, 내가 맘에 들었던 Replit의 모든 디자인이 날아가고 심심한 기본 인터페이스만 남아버렸습니다. Gemini는 내가 Replit하고만 노는게 싫었나봅니다.</p>
+<figure><a href="../../assets/vibe-coding/day2-08.webp" target="_blank" rel="noopener"><img src="../../assets/vibe-coding/day2-08.webp" width="779" height="532" alt="디자인이 달라졌다는 말에 대한 Gemini의 답변" loading="lazy" decoding="async"></a></figure>
+<p>살짝 삐진듯</p>
+<p class="codelink"><a href="code-ai-api.html"><b>Code by Gemini feat. AI API</b><span>Gemini API를 연결한 최종 코드</span></a></p>
+<aside class="say ai"><p class="who-says"><span aria-hidden="true">🦾</span> Gemini의 답변</p>
+<h5>💡 달라진 점 &amp; 테스트 방법</h5>
+<ol><li><b>디자인은 그대로:</b> 그래프, 색상, 아이콘, 폼 입력 방식 등 네가 짠 그 예쁜 인터페이스는 100% 동일해.</li>
+<li><b>API 키 입력 필수:</b> 코드 37번째 줄 쯤에 <code>const GEMINI_API_KEY = "여기에_발급받은_API_키를_넣어주세요";</code>를 꼭 채워넣어!</li>
+<li><b>로딩 스피너 추가:</b> 사용자가 데이터를 입력하고 '다음'으로 넘어가면, 빙글빙글 도는 로딩 애니메이션(<code>Loader2</code> 아이콘)이 뜨면서 "AI가 분석 중입니다"라는 메시지가 나와.</li>
+<li><b>JSON 포맷 통신:</b> 구글 API를 호출할 때 <code>responseMimeType: "application/json"</code> 옵션을 넣어서, AI가 헛소리를 하지 않고 딱 네가 만든 UI 카드 규격에 맞게 데이터를 정돈해서 내려주도록 짰어.</li></ol>
+<p>이제 코드를 실행해 보고, 임의의 월급과 주식 종목을 넣었을 때 <b>'진짜 AI가 써주는 날카로운 맞춤 분석'</b>이 화면에 잘 출력되는지 확인해 봐! 에러 없이 부드럽게 넘어가면 드디어 대성공이야. 결과가 어떤지 바로 알려줄래?</p>
+</aside>
+<p>Replit의 코드를 Google AI Studio에 옮겼습니다. AI Studio가 Gemini와 기본연동이 되는 만큼 Gemini API를 연결하는데 더 원만할 것이라 생각했기 때문입니다.</p>
+<h3><mark>✔</mark> 최종 결과</h3>
+<figure class="tall"><a href="../../assets/vibe-coding/day2-09.webp" target="_blank" rel="noopener"><img src="../../assets/vibe-coding/day2-09.webp" width="412" height="603" alt="최종 결과: 기본 정보 입력 화면" loading="lazy" decoding="async"></a></figure>
+<figure class="tall"><a href="../../assets/vibe-coding/day2-10.webp" target="_blank" rel="noopener"><img src="../../assets/vibe-coding/day2-10.webp" width="528" height="759" alt="최종 결과: 22세 군인 조건으로 받은 AI 맞춤 조언" loading="lazy" decoding="async"></a></figure>
+<figure class="tall"><a href="../../assets/vibe-coding/day2-11.webp" target="_blank" rel="noopener"><img src="../../assets/vibe-coding/day2-11.webp" width="545" height="417" alt="최종 결과: AI 정밀 투자 진단" loading="lazy" decoding="async"></a></figure>
+<p>→ AI Studio와 연동하는 것이 중요한 한 수였습니다. Gemini와 쉽게 API를 연동할 수 있었고, <b><mark>어렵지 않게 AI를 연결시키는 것에 성공했습니다.</mark></b></p>
+<p>위 사진은 임의의 값과 조건을 넣어 나타난 결과입니다. 군인이라는 신분에 맞게 AI가 ‘장병내일준비적금’을 언급했고, 다른 조건에서는 다른 적절한 답변을 보였습니다.</p>
+<figure class="tall"><a href="../../assets/vibe-coding/day2-12.webp" target="_blank" rel="noopener"><img src="../../assets/vibe-coding/day2-12.webp" width="510" height="321" alt="최종 결과: 같은 22세에 직업만 학생으로 바꾼 AI 조언" loading="lazy" decoding="async"></a></figure>
+<p><u>같은 22세의 조건으로 직업만 바꿔서 넣어본 결과</u>입니다. 제가 집중한 부분은 세 번째 부분이었습니다. 둘 모두 ‘22세’라는 공통분모가 있었지만, 그의 대한 <b><mark>답은 비슷하면서도 달랐습니다</mark></b>.</p>
+<p>아마 직업을 고려하여 답변의 방향을 살짝 달리한 모양인데, 이는 곧 위에서 만났던 조건문 논리회로식 코딩이 아니라,<b> AI가 직접 답한 결과</b>라는 뜻으로 이해할 수 있었습니다.</p>
+<p>이렇게 2일차 목표를 모두 달성했습니다. 어떻게 보면 뚝심 없이 이것 저것 다 해보는 것처럼 보일 수 있습니다. 저도 그렇게 생각했습니다.</p>
+<p>하지만 제가 힘들더라도 스스로 남는 시간을 짬내서 바이브 코딩을 공부하고 결과물을 보며 뿌듯해하는 모습을 보면, 저 자신의 AI를 보는 시선이 확실하게 달라졌고, 잘 배워가고 있다고 생각합니다.</p>
+<p>(말은 2일차지만, 하루 안에 끝낼 수 없어서 약 사흘 간 매일 점심시간, 일과 후 개인정비 시간, 연등시간을 활용하여 공부했습니다.)</p>
+<p>군대에 입대하고 나서 이렇게 즐겁게 공부해보는 건 처음인 것 같습니다.</p>
+<p>어서 전역해서 바닐라 라떼를 마시며 카페에서 여러 공부를 해보고 싶습니다.</p>
+<h4>📝 다음 목표</h4>
+<ul><li>재테크 가이드 웹에 더 다양한 요소를 넣어보기</li>
+<li>직접 대화하면서 심리분석을 해주는 챗봇 만들어보기</li></ul>
+    </div>
+    <div class="live"><h2>직접 써 보기</h2><ul><li><a href="../../apps/wealth-navigator/" target="_blank" rel="noopener">맞춤 재테크 가이드</a> — Replit에서 만든 버전(Case 1)</li><li><a href="https://ai-finance-guide-sandy.vercel.app" target="_blank" rel="noopener">AI 맞춤 재테크 가이드</a> — Gemini를 실제로 연결한 2일차 최종 결과</li></ul></div>
+    <p class="back pn"><a href="day1.html">← 1일차 — 입문 + 투자 관리 사이트</a></p>
+  </article>
+</body>
+</html>

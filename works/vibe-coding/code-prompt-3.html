@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Code by Prompt. 3 · 김영석</title>
+  <meta name="description" content="바이브 코딩 1일차 코드: 삼성전자 실제 주가 넣기 · Replit">
+  <meta name="theme-color" content="#05060d">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Code by Prompt. 3">
+  <meta property="og:description" content="바이브 코딩 1일차 코드: 삼성전자 실제 주가 넣기 · Replit">
+  <meta property="og:url" content="https://kimysuck.github.io/works/vibe-coding/code-prompt-3.html">
+  <meta property="og:image" content="https://kimysuck.github.io/assets/vibe-coding.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%2305060d' stroke='%23ffb36b' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../style.css?v=6">
+  <link rel="stylesheet" href="../detail.css?v=2">
+  <link rel="stylesheet" href="notes.css?v=1">
+</head>
+<body>
+  <article class="doc">
+    <p class="back"><a href="day1.html">← 1일차 기록</a></p>
+    <header><p class="eyebrow">1일차 · 코드</p><h1>Code by Prompt. 3</h1><p class="lead">삼성전자 실제 주가 넣기 · Replit · 1151줄</p></header>
+    
+    <pre class="full" tabindex="0"><code>import { useState, useEffect, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+Tooltip as ReTooltip,
+XAxis,
+YAxis,
+CartesianGrid,
+ResponsiveContainer,
+Area,
+AreaChart,
+} from "recharts";
+import {
+TrendingUp,
+TrendingDown,
+Wallet,
+BarChart3,
+RefreshCw,
+Bell,
+Settings,
+ChevronRight,
+ArrowUpRight,
+ArrowDownRight,
+Layers,
+Star,
+Target,
+Brain,
+Newspaper,
+X,
+Calendar,
+Activity,
+Info,
+ExternalLink,
+} from "lucide-react";
+/* ─── Design Tokens ──────────────────────────────────────── */
+const C = {
+red: "#e11d48",
+redMid: "#f43f5e",
+redDim: "rgba(225,29,72,0.15)",
+green: "#34d399",
+greenDim: "rgba(52,211,153,0.15)",
+lossRed: "#f87171",
+lossRedDim: "rgba(248,113,113,0.15)",
+textPrimary: "#e2e8f0",
+textMuted: "rgba(148,163,184,0.7)",
+textDim: "rgba(148,163,184,0.4)",
+glass: "rgba(255,255,255,0.04)",
+glassBorder: "rgba(255,255,255,0.08)",
+glassBorderHover: "rgba(225,29,72,0.25)",
+track: "rgba(255,255,255,0.06)",
+};
+/* ─── Dummy Data ─────────────────────────────────────────── */
+const CMA_DATA = [
+{ day: "4/1", amount: 12_430, rate: 3.52 },
+{ day: "4/2", amount: 12_543, rate: 3.58 },
+{ day: "4/3", amount: 11_980, rate: 3.41 },
+{ day: "4/4", amount: 13_210, rate: 3.75 },
+{ day: "4/5", amount: 14_050, rate: 3.99 },
+{ day: "4/6", amount: 13_620, rate: 3.87 },
+{ day: "4/7", amount: 15_340, rate: 4.36 },
+{ day: "4/8", amount: 14_780, rate: 4.20 },
+{ day: "4/9", amount: 16_100, rate: 4.57 },
+{ day: "4/10", amount: 15_560, rate: 4.42 },
+{ day: "4/11", amount: 17_200, rate: 4.89 },
+{ day: "4/12", amount: 16_450, rate: 4.67 },
+{ day: "4/13", amount: 18_320, rate: 5.21 },
+{ day: "4/14", amount: 17_890, rate: 5.08 },
+{ day: "4/15", amount: 19_450, rate: 5.52 },
+];
+const GOAL_AMOUNT = 1_000_000_000;
+const ASSET_SUMMARY = {
+total: 148_327_500,
+prevDayTotal: 145_982_000,
+stocks: 102_450_000,
+cma: 38_700_000,
+bonds: 7_177_500,
+cash: 0,
+returnRate: 12.43,
+prevDayReturn: 1.61,
+};
+ASSET_SUMMARY.cash = ASSET_SUMMARY.total - ASSET_SUMMARY.stocks - ASSET_SUMMARY.cma - ASSET_SUMMARY.bonds;
+const PIE_DATA = [
+{ name: "국내 주식", value: 102_450_000, color: "#e11d48" },
+{ name: "CMA", value: 38_700_000, color: "#34d399" },
+{ name: "채권", value: 7_177_500, color: "#fbbf24" },
+{ name: "현금", value: ASSET_SUMMARY.cash &gt; 0 ? ASSET_SUMMARY.cash : 0, color: "#a78bfa" },
+];
+type Stock = {
+id: number;
+name: string;
+ticker: string;
+targetShares: number;
+currentShares: number;
+avgPrice: number;
+currentPrice: number;
+monthlyBuy: number;
+category: string;
+color: string;
+priceHistory: { date: string; price: number }[];
+description: string;
+marketCap: string;
+dividend: string;
+per: string;
+};
+const STOCKS: Stock[] = [
+{
+id: 1,
+name: "삼성전자",
+ticker: "005930",
+targetShares: 100,
+currentShares: 73,
+avgPrice: 68_400,
+currentPrice: 72_100,
+monthlyBuy: 5,
+category: "반도체",
+color: "#e11d48",
+description: "국내 최대 반도체·스마트폰 제조기업. HBM 및 파운드리 사업 확장 중.",
+marketCap: "430조",
+dividend: "2.4%",
+per: "14.2",
+priceHistory: [
+{ date: "3/1", price: 66_200 }, { date: "3/5", price: 67_800 },
+{ date: "3/10", price: 65_500 }, { date: "3/15", price: 68_100 },
+{ date: "3/20", price: 69_400 }, { date: "3/25", price: 71_200 },
+{ date: "4/1", price: 70_600 }, { date: "4/5", price: 72_800 },
+{ date: "4/10", price: 71_300 }, { date: "4/15", price: 72_100 },
+],
+},
+{
+id: 2,
+name: "TIGER 미국S&amp;P500",
+ticker: "360750",
+targetShares: 200,
+currentShares: 142,
+avgPrice: 15_230,
+currentPrice: 16_840,
+monthlyBuy: 10,
+category: "ETF",
+color: "#34d399",
+description: "미국 S&amp;P 500 지수를 추종하는 ETF. 글로벌 분산 투자의 핵심 수단.",
+marketCap: "3.2조",
+dividend: "0.8%",
+per: "22.1",
+priceHistory: [
+{ date: "3/1", price: 14_800 }, { date: "3/5", price: 15_200 },
+{ date: "3/10", price: 15_050 }, { date: "3/15", price: 15_600 },
+{ date: "3/20", price: 16_100 }, { date: "3/25", price: 15_900 },
+{ date: "4/1", price: 16_300 }, { date: "4/5", price: 16_700 },
+{ date: "4/10", price: 16_550 }, { date: "4/15", price: 16_840 },
+],
+},
+{
+id: 3,
+name: "카카오뱅크",
+ticker: "323410",
+targetShares: 150,
+currentShares: 89,
+avgPrice: 22_800,
+currentPrice: 21_350,
+monthlyBuy: 8,
+category: "금융",
+color: "#fbbf24",
+description: "국내 1위 인터넷 전문은행. MAU 2,300만 명의 강력한 플랫폼 보유.",
+marketCap: "10.1조",
+dividend: "0.5%",
+per: "31.4",
+priceHistory: [
+{ date: "3/1", price: 24_100 }, { date: "3/5", price: 23_600 },
+{ date: "3/10", price: 23_200 }, { date: "3/15", price: 22_800 },
+{ date: "3/20", price: 22_100 }, { date: "3/25", price: 21_900 },
+{ date: "4/1", price: 22_300 }, { date: "4/5", price: 21_700 },
+{ date: "4/10", price: 21_100 }, { date: "4/15", price: 21_350 },
+],
+},
+{
+id: 4,
+name: "KODEX 2차전지산업",
+ticker: "305720",
+targetShares: 300,
+currentShares: 241,
+avgPrice: 9_850,
+currentPrice: 10_420,
+monthlyBuy: 20,
+category: "ETF",
+color: "#a78bfa",
+description: "2차전지 관련 국내 기업들을 편입한 테마 ETF. 전기차 성장 수혜 기대.",
+marketCap: "8.4조",
+dividend: "0.3%",
+per: "18.7",
+priceHistory: [
+{ date: "3/1", price: 9_200 }, { date: "3/5", price: 9_600 },
+{ date: "3/10", price: 9_400 }, { date: "3/15", price: 9_800 },
+{ date: "3/20", price: 10_100 }, { date: "3/25", price: 10_300 },
+{ date: "4/1", price: 10_000 }, { date: "4/5", price: 10_500 },
+{ date: "4/10", price: 10_200 }, { date: "4/15", price: 10_420 },
+],
+},
+{
+id: 5,
+name: "현대차",
+ticker: "005380",
+targetShares: 50,
+currentShares: 27,
+avgPrice: 194_500,
+currentPrice: 187_000,
+monthlyBuy: 3,
+category: "자동차",
+color: "#60a5fa",
+description: "글로벌 자동차 제조사. 전기차 전환 및 UAM 사업으로 미래 성장 모색 중.",
+marketCap: "39.8조",
+dividend: "3.1%",
+per: "5.8",
+priceHistory: [
+{ date: "3/1", price: 198_000 }, { date: "3/5", price: 196_500 },
+{ date: "3/10", price: 200_000 }, { date: "3/15", price: 197_000 },
+{ date: "3/20", price: 193_500 }, { date: "3/25", price: 191_000 },
+{ date: "4/1", price: 189_000 }, { date: "4/5", price: 188_500 },
+{ date: "4/10", price: 186_000 }, { date: "4/15", price: 187_000 },
+],
+},
+];
+const AI_DIAGNOSIS = {
+score: 78,
+grade: "B+",
+gradeColor: "#34d399",
+summary: "전반적으로 안정적인 포트폴리오입니다. 국내 주식 비중이 다소 높아 환율 리스크에 노출될 수 있습니다. CMA 비중을 현재 수준으로 유지하되, 미국 ETF를 통한 해외 분산을 조금 더 늘리는 것을 권장합니다.",
+tips: [
+{ emoji: "✅", text: "CMA 비중(26.1%)이 유동성 확보에 적절합니다." },
+{ emoji: "⚠️", text: "카카오뱅크 평가손실 중 — 추가 매수 or 손절 검토 필요." },
+{ emoji: "💡", text: "배당주 비중을 5% 이상 늘리면 현금흐름이 안정됩니다." },
+],
+};
+const NEWS = [
+{
+id: 1,
+title: "삼성전자, HBM4 양산 돌입…엔비디아 납품 임박",
+source: "한국경제",
+date: "2025.04.05",
+time: "2시간 전",
+tag: "삼성전자",
+tagColor: "#e11d48",
+sentiment: "pos" as const,
+},
+{
+id: 2,
+title: "美 연준, 5월 금리 동결 유력…나스닥 반등 기대감 고조",
+source: "매일경제",
+date: "2025.04.05",
+time: "4시간 전",
+tag: "TIGER S&amp;P500",
+tagColor: "#34d399",
+sentiment: "pos" as const,
+},
+{
+id: 3,
+title: "현대차, 전기차 생산비용 20% 절감 목표 공시",
+source: "조선비즈",
+date: "2025.04.04",
+time: "7시간 전",
+tag: "현대차",
+tagColor: "#60a5fa",
+sentiment: "neu" as const,
+},
+];
+/* ─── Helpers ────────────────────────────────────────────── */
+function formatKRW(amount: number): string {
+if (Math.abs(amount) &gt;= 100_000_000) return `${(amount / 100_000_000).toFixed(2)}억`;
+if (Math.abs(amount) &gt;= 10_000) return `${Math.floor(amount / 10_000).toLocaleString("ko-KR")}만`;
+return amount.toLocaleString("ko-KR");
+}function formatFull(amount: number): string {
+return amount.toLocaleString("ko-KR") + "원";
+}/* ─── Sub Components ─────────────────────────────────────── */
+function ProgressBar({ value, color, delay = 0 }: { value: number; color: string; delay?: number }) {
+return (
+&lt;div className="h-1.5 w-full rounded-full overflow-hidden" style={{ background: C.track }}&gt;
+&lt;motion.div
+className="h-full rounded-full"
+style={{ backgroundColor: color }}
+initial={{ width: 0 }}
+animate={{ width: `${Math.min(value, 100)}%` }}
+transition={{ duration: 0.9, delay, ease: "easeOut" }}
+/&gt;
+&lt;/div&gt;
+);
+}function StatCard({ label, value, sub, up, delay = 0 }: { label: string; value: string; sub: string; up: boolean; delay?: number }) {
+return (
+&lt;motion.div
+className="glass-card glass-card-hover rounded-2xl p-5 flex flex-col gap-2"
+initial={{ opacity: 0, y: 16 }}
+animate={{ opacity: 1, y: 0 }}
+transition={{ duration: 0.5, delay }}
+&gt;
+&lt;span className="text-xs font-medium" style={{ color: C.textMuted }}&gt;{label}&lt;/span&gt;
+&lt;span className="text-xl font-bold" style={{ color: C.textPrimary }}&gt;{value}&lt;/span&gt;
+&lt;span className="text-xs flex items-center gap-1" style={{ color: up ? C.green : C.lossRed }}&gt;
+{up ? &lt;ArrowUpRight className="w-3 h-3" /&gt; : &lt;ArrowDownRight className="w-3 h-3" /&gt;}
+{sub}
+&lt;/span&gt;
+&lt;/motion.div&gt;
+);
+}function CMABarChart({ data }: { data: typeof CMA_DATA }) {
+const max = Math.max(...data.map((d) =&gt; d.amount));
+const [hovered, setHovered] = useState&lt;number | null&gt;(null);
+return (
+&lt;div className="relative flex items-end gap-1 h-36 w-full pt-4"&gt;
+{data.map((item, i) =&gt; {
+const height = (item.amount / max) * 100;
+const isH = hovered === i;
+return (
+&lt;div
+key={i}
+className="flex-1 flex flex-col items-center gap-1 cursor-pointer relative"
+onMouseEnter={() =&gt; setHovered(i)}
+onMouseLeave={() =&gt; setHovered(null)}
+&gt;
+{isH &amp;&amp; (
+&lt;div
+className="absolute -top-11 left-1/2 -translate-x-1/2 rounded-lg px-2 py-1.5 text-[10px] whitespace-nowrap z-10 shadow-xl"
+style={{ background: "rgba(20,10,30,0.95)", border: "1px solid rgba(225,29,72,0.3)" }}
+&gt;
+&lt;div className="font-semibold" style={{ color: C.textPrimary }}&gt;{formatKRW(item.amount)}원&lt;/div&gt;
+&lt;div style={{ color: C.red }}&gt;{item.rate}%&lt;/div&gt;
+&lt;/div&gt;
+)}
+&lt;motion.div
+className="w-full rounded-sm relative overflow-hidden"
+style={{ height: `${height}%` }}
+initial={{ height: 0 }}
+animate={{ height: `${height}%` }}
+transition={{ delay: i * 0.04, duration: 0.5, ease: "easeOut" }}
+&gt;
+&lt;div
+className="absolute inset-0 rounded-sm transition-all duration-200"
+style={{
+background: isH
+? `linear-gradient(to top, ${C.red}, ${C.redMid})`
+: `linear-gradient(to top, rgba(225,29,72,0.5), rgba(244,63,94,0.8))`,
+}}
+/&gt;
+&lt;/motion.div&gt;
+&lt;span className="text-[8px]" style={{ color: C.textDim }}&gt;{i % 3 === 0 ? item.day : ""}&lt;/span&gt;
+&lt;/div&gt;
+);
+})}
+&lt;/div&gt;
+);
+}/* ─── CSS Donut Chart ────────────────────────────────────── */
+function DonutChart({ data, total }: { data: typeof PIE_DATA; total: number }) {
+const [hovered, setHovered] = useState&lt;number | null&gt;(null);
+const filtered = data.filter((d) =&gt; d.value &gt; 0);
+let accumulated = 0;
+const gradientParts = filtered.map((seg) =&gt; {
+const pct = (seg.value / total) * 100;
+const from = accumulated;
+const to = accumulated + pct;
+accumulated = to;
+return `${seg.color} ${from.toFixed(2)}% ${to.toFixed(2)}%`;
+});
+const gradient = `conic-gradient(${gradientParts.join(", ")})`;
+return (
+&lt;div className="flex flex-col items-center"&gt;
+&lt;div className="relative" style={{ width: 160, height: 160 }}&gt;
+&lt;div
+className="rounded-full"
+style={{
+width: 160,
+height: 160,
+background: gradient,
+mask: "radial-gradient(transparent 52px, black 53px)",
+WebkitMask: "radial-gradient(transparent 52px, black 53px)",
+}}
+/&gt;
+&lt;div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none"&gt;
+{hovered !== null ? (
+&lt;&gt;
+&lt;div className="text-xs font-bold" style={{ color: filtered[hovered].color }}&gt;
+{((filtered[hovered].value / total) * 100).toFixed(1)}%
+&lt;/div&gt;
+&lt;div className="text-[9px] mt-0.5 text-center max-w-[56px] leading-tight" style={{ color: C.textMuted }}&gt;
+{filtered[hovered].name}
+&lt;/div&gt;
+&lt;/&gt;
+) : (
+&lt;&gt;
+&lt;div className="text-xs font-bold" style={{ color: C.textPrimary }}&gt;{filtered.length}개&lt;/div&gt;
+&lt;div className="text-[9px]" style={{ color: C.textMuted }}&gt;자산군&lt;/div&gt;
+&lt;/&gt;
+)}
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div className="w-full space-y-2 mt-4"&gt;
+{filtered.map((seg, i) =&gt; (
+&lt;div
+key={i}
+className="flex items-center justify-between text-xs cursor-pointer transition-opacity duration-150"
+style={{ opacity: hovered === null || hovered === i ? 1 : 0.35 }}
+onMouseEnter={() =&gt; setHovered(i)}
+onMouseLeave={() =&gt; setHovered(null)}
+&gt;
+&lt;div className="flex items-center gap-2"&gt;
+&lt;span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: seg.color }} /&gt;
+&lt;span style={{ color: C.textMuted }}&gt;{**seg.name**}&lt;/span&gt;
+&lt;/div&gt;
+&lt;div className="flex items-center gap-2"&gt;
+&lt;span className="font-semibold" style={{ color: C.textPrimary }}&gt;{formatKRW(seg.value)}원&lt;/span&gt;
+&lt;span className="w-10 text-right" style={{ color: C.textDim }}&gt;
+{((seg.value / total) * 100).toFixed(1)}%
+&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+))}
+&lt;/div&gt;
+&lt;/div&gt;
+);
+}/* ─── Stock Modal ────────────────────────────────────────── */
+function StockModal({ stock, onClose }: { stock: Stock; onClose: () =&gt; void }) {
+const pnl = (stock.currentPrice - stock.avgPrice) * stock.currentShares;
+const pnlRate = ((stock.currentPrice - stock.avgPrice) / stock.avgPrice) * 100;
+const isUp = pnl &gt;= 0;
+const progress = (stock.currentShares / stock.targetShares) * 100;
+useEffect(() =&gt; {
+const esc = (e: KeyboardEvent) =&gt; { if (e.key === "Escape") onClose(); };
+window.addEventListener("keydown", esc);
+document.body.style.overflow = "hidden";
+return () =&gt; { window.removeEventListener("keydown", esc); document.body.style.overflow = ""; };
+}, [onClose]);
+const lineColor = isUp ? C.green : C.lossRed;
+const minP = Math.min(...stock.priceHistory.map((p) =&gt; p.price));
+const maxP = Math.max(...stock.priceHistory.map((p) =&gt; p.price));
+const padding = (maxP - minP) * 0.1;
+function CustomLineTooltip({ active, payload, label }: { active?: boolean; payload?: Array&lt;{ value: number }&gt;; label?: string }) {
+if (!active || !payload?.length) return null;
+return (
+&lt;div className="rounded-xl px-3 py-2 shadow-xl text-xs" style={{ background: "rgba(10,15,40,0.95)", border: "1px solid rgba(255,255,255,0.1)" }}&gt;
+&lt;div className="mb-0.5" style={{ color: C.textMuted }}&gt;{label}&lt;/div&gt;
+&lt;div className="font-bold" style={{ color: lineColor }}&gt;{payload[0].value.toLocaleString("ko-KR")}원&lt;/div&gt;
+&lt;/div&gt;
+);
+}
+return (
+&lt;AnimatePresence&gt;
+&lt;motion.div
+className="fixed inset-0 z-50 flex items-center justify-center p-4"
+initial={{ opacity: 0 }}
+animate={{ opacity: 1 }}
+exit={{ opacity: 0 }}
+&gt;
+&lt;motion.div
+className="absolute inset-0 backdrop-blur-sm"
+style={{ background: "rgba(2,8,23,0.8)" }}
+initial={{ opacity: 0 }}
+animate={{ opacity: 1 }}
+exit={{ opacity: 0 }}
+onClick={onClose}
+/&gt;
+&lt;motion.div
+className="relative z-10 w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl"
+style={{
+background: "rgba(8,14,36,0.96)",
+border: "1px solid rgba(255,255,255,0.1)",
+backdropFilter: "blur(24px)",
+}}
+initial={{ opacity: 0, scale: 0.94, y: 24 }}
+animate={{ opacity: 1, scale: 1, y: 0 }}
+exit={{ opacity: 0, scale: 0.94, y: 24 }}
+transition={{ type: "spring", stiffness: 300, damping: 28 }}
+&gt;
+{/* Ambient glow */}
+&lt;div className="absolute top-0 right-0 w-48 h-48 rounded-full blur-3xl pointer-events-none" style={{ background: stock.color + "12" }} /&gt;
+{/* Header */}
+&lt;div className="px-6 pt-6 pb-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}&gt;
+&lt;div className="flex items-start justify-between"&gt;
+&lt;div className="flex items-center gap-3"&gt;
+&lt;div
+className="w-12 h-12 rounded-xl flex items-center justify-center text-sm font-bold"
+style={{ backgroundColor: stock.color + "20", border: `1px solid ${stock.color}40` }}
+&gt;
+&lt;span style={{ color: stock.color }}&gt;{stock.name.slice(0, 2)}&lt;/span&gt;
+&lt;/div&gt;
+&lt;div&gt;
+&lt;h2 className="text-lg font-bold" style={{ color: C.textPrimary }}&gt;{**stock.name**}&lt;/h2&gt;
+&lt;div className="flex items-center gap-2 mt-0.5"&gt;
+&lt;span className="text-xs" style={{ color: C.textMuted }}&gt;{stock.ticker}&lt;/span&gt;
+&lt;span
+className="text-[10px] px-1.5 py-0.5 rounded-md font-medium"
+style={{ backgroundColor: stock.color + "20", color: stock.color }}
+&gt;
+{stock.category}
+&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;button
+onClick={onClose}
+className="w-8 h-8 rounded-lg flex items-center justify-center transition-colors"
+style={{ background: C.glass, border: `1px solid ${C.glassBorder}` }}
+&gt;
+&lt;X className="w-4 h-4" style={{ color: C.textMuted }} /&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;p className="mt-3 text-xs leading-relaxed" style={{ color: C.textMuted }}&gt;{stock.description}&lt;/p&gt;
+&lt;/div&gt;
+{/* Key Metrics */}
+&lt;div className="px-6 py-4 grid grid-cols-2 sm:grid-cols-4 gap-3" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}&gt;
+{[
+{ label: "현재가", value: formatFull(stock.currentPrice), color: C.textPrimary },
+{ label: "평균 단가", value: formatFull(stock.avgPrice), color: C.textMuted },
+{ label: "평가 손익", value: `${isUp ? "+" : ""}${pnlRate.toFixed(2)}%`, color: isUp ? C.green : C.lossRed },
+{ label: "손익 금액", value: `${isUp ? "+" : ""}${formatKRW(pnl)}원`, color: isUp ? C.green : C.lossRed },
+].map((m, i) =&gt; (
+&lt;div key={i} className="rounded-xl px-3 py-3" style={{ background: C.glass, border: `1px solid ${C.glassBorder}` }}&gt;
+&lt;p className="text-[10px] mb-1" style={{ color: C.textDim }}&gt;{m.label}&lt;/p&gt;
+&lt;p className="text-sm font-bold" style={{ color: m.color }}&gt;{m.value}&lt;/p&gt;
+&lt;/div&gt;
+))}
+&lt;/div&gt;
+{/* Extra Info */}
+&lt;div className="px-6 py-3 flex gap-6" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}&gt;
+{[
+{ label: "시가총액", value: stock.marketCap },
+{ label: "배당수익률", value: stock.dividend },
+{ label: "PER", value: stock.per },
+].map((item, i) =&gt; (
+&lt;div key={i} className="text-xs"&gt;
+&lt;span style={{ color: C.textDim }}&gt;{item.label}&lt;/span&gt;
+&lt;span className="ml-2 font-semibold" style={{ color: C.textPrimary }}&gt;{item.value}&lt;/span&gt;
+&lt;/div&gt;
+))}
+&lt;/div&gt;
+{/* Progress */}
+&lt;div className="px-6 py-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}&gt;
+&lt;div className="flex justify-between items-center mb-2"&gt;
+&lt;span className="text-xs" style={{ color: C.textMuted }}&gt;적립 목표 진행률&lt;/span&gt;
+&lt;span className="text-xs font-bold" style={{ color: stock.color }}&gt;
+{stock.currentShares}주 / {stock.targetShares}주 ({progress.toFixed(1)}%)
+&lt;/span&gt;
+&lt;/div&gt;
+&lt;ProgressBar value={progress} color={stock.color} /&gt;
+&lt;p className="mt-1.5 text-[10px]" style={{ color: C.textDim }}&gt;
+매월 {stock.monthlyBuy}주 자동매수 중 · 완료까지 약 {Math.ceil((stock.targetShares - stock.currentShares) / stock.monthlyBuy)}개월
+&lt;/p&gt;
+&lt;/div&gt;
+{/* Line Chart */}
+&lt;div className="px-6 py-4"&gt;
+&lt;h3 className="text-xs font-semibold mb-4 flex items-center gap-2" style={{ color: C.textMuted }}&gt;
+&lt;Activity className="w-3.5 h-3.5" style={{ color: stock.color }} /&gt;
+최근 45일 주가 흐름
+&lt;/h3&gt;
+&lt;ResponsiveContainer width="100%" height={180}&gt;
+&lt;AreaChart data={stock.priceHistory} margin={{ top: 4, right: 4, bottom: 0, left: 0 }}&gt;
+&lt;defs&gt;
+&lt;linearGradient id={`grad-${stock.id}`} x1="0" y1="0" x2="0" y2="1"&gt;
+&lt;stop offset="0%" stopColor={lineColor} stopOpacity={0.3} /&gt;
+&lt;stop offset="100%" stopColor={lineColor} stopOpacity={0.02} /&gt;
+&lt;/linearGradient&gt;
+&lt;/defs&gt;
+&lt;CartesianGrid stroke="rgba(255,255,255,0.04)" strokeDasharray="3 3" vertical={false} /&gt;
+&lt;XAxis dataKey="date" tick={{ fill: "rgba(148,163,184,0.5)", fontSize: 10 }} axisLine={false} tickLine={false} /&gt;
+&lt;YAxis
+domain={[minP - padding, maxP + padding]}
+tick={{ fill: "rgba(148,163,184,0.5)", fontSize: 10 }}
+axisLine={false}
+tickLine={false}
+tickFormatter={(v) =&gt; formatKRW(v)}
+width={52}
+/&gt;
+&lt;ReTooltip content={&lt;CustomLineTooltip /&gt;} /&gt;
+&lt;Area
+type="monotone"
+dataKey="price"
+stroke={lineColor}
+strokeWidth={2}
+fill={`url(#grad-${stock.id})`}
+dot={{ fill: lineColor, r: 3, strokeWidth: 0 }}
+activeDot={{ fill: lineColor, r: 5, strokeWidth: 2, stroke: "rgba(8,14,36,1)" }}
+/&gt;
+&lt;/AreaChart&gt;
+&lt;/ResponsiveContainer&gt;
+&lt;/div&gt;
+&lt;/motion.div&gt;
+&lt;/motion.div&gt;
+&lt;/AnimatePresence&gt;
+);
+}/* ─── Main Dashboard ─────────────────────────────────────── */
+const GLASS_SECTION = {
+background: "rgba(255,255,255,0.04)",
+backdropFilter: "blur(20px)",
+WebkitBackdropFilter: "blur(20px)",
+border: "1px solid rgba(255,255,255,0.08)",
+borderRadius: "1rem",
+} as const;
+const HOVER_LIFT = {
+whileHover: { y: -4, borderColor: "rgba(225,29,72,0.28)", boxShadow: "0 20px 60px rgba(225,29,72,0.12), 0 8px 24px rgba(0,0,0,0.5)" },
+transition: { type: "spring" as const, stiffness: 400, damping: 28 },
+};
+export default function Dashboard() {
+const [currentTime, setCurrentTime] = useState(new Date());
+const [selectedStock, setSelectedStock] = useState&lt;Stock | null&gt;(null);
+const [samsungLivePrice, setSamsungLivePrice] = useState&lt;number | null&gt;(null);
+const [samsungLoading, setSamsungLoading] = useState(true);
+useEffect(() =&gt; {
+fetch("/api/stock/005930.KS")
+.then((r) =&gt; r.json())
+.then((data: { ok: boolean; data?: { price: number } }) =&gt; {
+if (data.ok &amp;&amp; data.data?.price) setSamsungLivePrice(data.data.price);
+})
+.catch(() =&gt; {})
+.finally(() =&gt; setSamsungLoading(false));
+}, []);
+function resolvePrice(stock: Stock): number {
+if (stock.ticker === "005930" &amp;&amp; samsungLivePrice !== null) return samsungLivePrice;
+return stock.currentPrice;
+}
+function isPriceLoading(stock: Stock): boolean {
+return stock.ticker === "005930" &amp;&amp; samsungLoading;
+}
+const prevDiff = ASSET_SUMMARY.total - ASSET_SUMMARY.prevDayTotal;
+const isUp = prevDiff &gt;= 0;
+const goalPct = (ASSET_SUMMARY.total / GOAL_AMOUNT) * 100;
+useEffect(() =&gt; {
+const t = setInterval(() =&gt; setCurrentTime(new Date()), 1000);
+return () =&gt; clearInterval(t);
+}, []);
+const handleCloseModal = useCallback(() =&gt; setSelectedStock(null), []);
+return (
+&lt;div
+className="min-h-screen font-sans navy-grid"
+style={{ background: "linear-gradient(135deg, #020817 0%, #050e24 50%, #030b1e 100%)", color: C.textPrimary }}
+&gt;
+{/* Ambient background orbs */}
+&lt;div className="fixed inset-0 pointer-events-none overflow-hidden z-0"&gt;
+&lt;div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full blur-[120px]" style={{ background: "rgba(225,29,72,0.07)" }} /&gt;
+&lt;div className="absolute bottom-[10%] left-[-5%] w-[400px] h-[400px] rounded-full blur-[100px]" style={{ background: "rgba(29,78,216,0.06)" }} /&gt;
+&lt;div className="absolute top-[40%] left-[40%] w-[300px] h-[300px] rounded-full blur-[80px]" style={{ background: "rgba(52,211,153,0.04)" }} /&gt;
+&lt;/div&gt;
+{/* ── Nav ────────────────────────────────────────────── */}
+&lt;nav
+className="sticky top-0 z-40 px-6 py-4"
+style={{ background: "rgba(2,8,23,0.7)", backdropFilter: "blur(24px)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}
+&gt;
+&lt;div className="max-w-6xl mx-auto flex items-center justify-between"&gt;
+&lt;div className="flex items-center gap-3"&gt;
+&lt;div
+className="w-8 h-8 rounded-lg flex items-center justify-center shadow-lg"
+style={{ background: `linear-gradient(135deg, ${C.red}, #be123c)` }}
+&gt;
+&lt;Layers className="w-4 h-4 text-white" /&gt;
+&lt;/div&gt;
+&lt;div&gt;
+&lt;h1 className="text-sm font-bold tracking-tight" style={{ color: C.textPrimary }}&gt;PortFolio&lt;/h1&gt;
+&lt;p className="text-[10px]" style={{ color: C.textMuted }}&gt;개인 투자 대시보드&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div className="flex items-center gap-2"&gt;
+&lt;span className="text-[11px] tabular-nums hidden sm:block" style={{ color: C.textMuted }}&gt;
+{currentTime.toLocaleTimeString("ko-KR")} 기준
+&lt;/span&gt;
+&lt;button
+className="w-8 h-8 rounded-lg flex items-center justify-center transition-colors hover:border-white/20"
+style={{ background: C.glass, border: `1px solid ${C.glassBorder}` }}
+&gt;
+&lt;Bell className="w-3.5 h-3.5" style={{ color: C.textMuted }} /&gt;
+&lt;/button&gt;
+&lt;button
+className="w-8 h-8 rounded-lg flex items-center justify-center transition-colors"
+style={{ background: C.glass, border: `1px solid ${C.glassBorder}` }}
+&gt;
+&lt;Settings className="w-3.5 h-3.5" style={{ color: C.textMuted }} /&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/nav&gt;
+&lt;main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6"&gt;
+{/* ── Hero Row ────────────────────────────────────── */}
+&lt;div className="grid grid-cols-1 lg:grid-cols-5 gap-5"&gt;
+{/* Total Asset Hero */}
+&lt;motion.section
+className="lg:col-span-3 relative rounded-2xl p-8 overflow-hidden"
+style={GLASS_SECTION}
+initial={{ opacity: 0, y: 24 }}
+animate={{ opacity: 1, y: 0 }}
+transition={{ duration: 0.6 }}
+{...HOVER_LIFT}
+&gt;
+{/* Inner glow */}
+&lt;div className="absolute top-0 right-0 w-72 h-72 rounded-full blur-3xl pointer-events-none" style={{ background: "rgba(225,29,72,0.06)" }} /&gt;
+&lt;div className="absolute -bottom-10 -left-10 w-48 h-48 rounded-full blur-3xl pointer-events-none" style={{ background: "rgba(29,78,216,0.05)" }} /&gt;
+&lt;div className="relative z-10"&gt;
+&lt;p className="text-sm font-medium mb-2 flex items-center gap-2" style={{ color: C.textMuted }}&gt;
+&lt;Wallet className="w-4 h-4" style={{ color: C.red }} /&gt; 총 자산 평가액
+&lt;/p&gt;
+&lt;motion.p
+className="text-5xl sm:text-6xl font-black tracking-tight text-white"
+initial={{ opacity: 0, scale: 0.95 }}
+animate={{ opacity: 1, scale: 1 }}
+transition={{ delay: 0.2, duration: 0.5 }}
+&gt;
+{formatFull(ASSET_SUMMARY.total)}
+&lt;/motion.p&gt;
+&lt;div className="flex items-center gap-4 mt-3 flex-wrap"&gt;
+&lt;div className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: isUp ? C.green : C.lossRed }}&gt;
+{isUp ? &lt;TrendingUp className="w-4 h-4" /&gt; : &lt;TrendingDown className="w-4 h-4" /&gt;}
+전일 대비 {isUp ? "+" : ""}{formatFull(prevDiff)}
+&lt;span className="text-xs opacity-80"&gt;({isUp ? "+" : ""}{ASSET_SUMMARY.prevDayReturn}%)&lt;/span&gt;
+&lt;/div&gt;
+&lt;div className="text-sm" style={{ color: C.textMuted }}&gt;
+총 수익률 &lt;span className="font-bold" style={{ color: C.redMid }}&gt;+{ASSET_SUMMARY.returnRate}%&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div className="mt-6 space-y-2"&gt;
+&lt;p className="text-xs" style={{ color: C.textMuted }}&gt;자산 배분&lt;/p&gt;
+&lt;div className="flex h-2 rounded-full overflow-hidden gap-px"&gt;
+{PIE_DATA.filter((d) =&gt; d.value &gt; 0).map((seg, i) =&gt; (
+&lt;motion.div
+key={i}
+className="h-full first:rounded-l-full last:rounded-r-full"
+style={{ width: `${(seg.value / ASSET_SUMMARY.total) * 100}%`, backgroundColor: seg.color }}
+initial={{ width: 0 }}
+animate={{ width: `${(seg.value / ASSET_SUMMARY.total) * 100}%` }}
+transition={{ duration: 0.9, delay: 0.3 + i * 0.1 }}
+/&gt;
+))}
+&lt;/div&gt;
+&lt;div className="flex flex-wrap gap-3 text-xs" style={{ color: C.textMuted }}&gt;
+{PIE_DATA.filter((d) =&gt; d.value &gt; 0).map((seg, i) =&gt; (
+&lt;span key={i} className="flex items-center gap-1"&gt;
+&lt;span className="w-2 h-2 rounded-full inline-block" style={{ backgroundColor: seg.color }} /&gt;
+{**seg.name**} {((seg.value / ASSET_SUMMARY.total) * 100).toFixed(1)}%
+&lt;/span&gt;
+))}
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/motion.section&gt;
+{/* Pie Chart */}
+&lt;motion.section
+className="lg:col-span-2 rounded-2xl p-6 flex flex-col"
+style={GLASS_SECTION}
+initial={{ opacity: 0, y: 24 }}
+animate={{ opacity: 1, y: 0 }}
+transition={{ duration: 0.6, delay: 0.1 }}
+{...HOVER_LIFT}
+&gt;
+&lt;h2 className="text-sm font-semibold flex items-center gap-2 mb-1" style={{ color: C.textPrimary }}&gt;
+&lt;BarChart3 className="w-4 h-4" style={{ color: C.red }} /&gt;
+포트폴리오 구성
+&lt;/h2&gt;
+&lt;p className="text-xs mb-4" style={{ color: C.textMuted }}&gt;자산 유형별 비중&lt;/p&gt;
+&lt;DonutChart data={PIE_DATA} total={ASSET_SUMMARY.total} /&gt;
+&lt;/motion.section&gt;
+&lt;/div&gt;
+{/* ── Stats Row ────────────────────────────────────── */}
+&lt;div className="grid grid-cols-2 sm:grid-cols-4 gap-4"&gt;
+&lt;StatCard label="주식 수익" value="+₩8,420,000" sub="+8.95% 수익중" up={true} delay={0.1} /&gt;
+&lt;StatCard label="CMA 누적 이자" value="₩1,247,000" sub="이번 달 +₩87,400" up={true} delay={0.15} /&gt;
+&lt;StatCard label="채권 평가손익" value="-₩23,000" sub="-0.32% 평가손실" up={false} delay={0.2} /&gt;
+&lt;StatCard label="이번 달 매수" value="₩1,850,000" sub="목표 대비 92%" up={true} delay={0.25} /&gt;
+&lt;/div&gt;
+{/* ── Goal UI ───────────────────────────────────────── */}
+&lt;motion.section
+className="relative rounded-2xl p-6 overflow-hidden"
+style={GLASS_SECTION}
+initial={{ opacity: 0, y: 20 }}
+animate={{ opacity: 1, y: 0 }}
+transition={{ duration: 0.5, delay: 0.15 }}
+{...HOVER_LIFT}
+&gt;
+&lt;div className="absolute inset-0 pointer-events-none rounded-2xl overflow-hidden"&gt;
+&lt;div className="absolute inset-0 opacity-[0.03]" style={{ background: `linear-gradient(90deg, transparent, ${C.red}, transparent)` }} /&gt;
+&lt;/div&gt;
+&lt;div className="relative z-10 flex flex-col sm:flex-row sm:items-center gap-6"&gt;
+&lt;div className="flex items-center gap-3 shrink-0"&gt;
+&lt;div className="w-12 h-12 rounded-xl flex items-center justify-center shadow-lg" style={{ background: "linear-gradient(135deg, #f59e0b, #d97706)" }}&gt;
+&lt;Target className="w-6 h-6 text-white" /&gt;
+&lt;/div&gt;
+&lt;div&gt;
+&lt;p className="text-sm font-bold" style={{ color: C.textPrimary }}&gt;최종 투자 목표&lt;/p&gt;
+&lt;p className="text-xs" style={{ color: C.textMuted }}&gt;은퇴 목표 자산: 10억원&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div className="flex-1 space-y-3"&gt;
+&lt;div className="flex justify-between items-end"&gt;
+&lt;div&gt;
+&lt;span className="text-2xl font-black" style={{ color: "#fbbf24" }}&gt;{goalPct.toFixed(1)}%&lt;/span&gt;
+&lt;span className="text-xs ml-2" style={{ color: C.textMuted }}&gt;달성&lt;/span&gt;
+&lt;/div&gt;
+&lt;div className="text-right"&gt;
+&lt;p className="text-xs" style={{ color: C.textMuted }}&gt;잔여 목표&lt;/p&gt;
+&lt;p className="text-sm font-bold" style={{ color: C.textPrimary }}&gt;{formatKRW(GOAL_AMOUNT - ASSET_SUMMARY.total)}원&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div className="h-4 rounded-full overflow-hidden relative" style={{ background: C.track }}&gt;
+&lt;motion.div
+className="h-full rounded-full relative overflow-hidden"
+style={{ background: "linear-gradient(90deg, #d97706, #fbbf24)" }}
+initial={{ width: 0 }}
+animate={{ width: `${Math.min(goalPct, 100)}%` }}
+transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}
+&gt;
+&lt;div className="absolute inset-0 bg-gradient-to-r from-transparent to-white/20 rounded-full" /&gt;
+&lt;motion.div
+className="absolute top-0 h-full w-8 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+initial={{ left: "-2rem" }}
+animate={{ left: "110%" }}
+transition={{ duration: 1.5, delay: 1.6, ease: "easeInOut" }}
+/&gt;
+&lt;/motion.div&gt;
+{[25, 50, 75].map((m) =&gt; (
+&lt;div key={m} className="absolute top-1/2 -translate-y-1/2 w-px h-3" style={{ left: `${m}%`, background: "rgba(2,8,23,0.5)" }} /&gt;
+))}
+&lt;/div&gt;
+&lt;div className="flex justify-between text-[10px]" style={{ color: C.textDim }}&gt;
+{[{ pct: 0, label: "0" }, { pct: 25, label: "2.5억" }, { pct: 50, label: "5억" }, { pct: 75, label: "7.5억" }, { pct: 100, label: "10억" }].map((m) =&gt; (
+&lt;span key={m.pct} style={{ color: m.pct &lt;= goalPct ? "#fbbf24" : undefined }}&gt;{m.label}&lt;/span&gt;
+))}
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div className="shrink-0 rounded-xl px-4 py-3 text-center" style={{ background: C.glass, border: `1px solid ${C.glassBorder}` }}&gt;
+&lt;p className="text-[10px] mb-1" style={{ color: C.textMuted }}&gt;예상 달성 시기&lt;/p&gt;
+&lt;p className="text-lg font-black" style={{ color: "#fbbf24" }}&gt;2031년&lt;/p&gt;
+&lt;p className="text-[10px]" style={{ color: C.textDim }}&gt;월 200만원 기준&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/motion.section&gt;
+{/* ── CMA Bar + Key Metrics ────────────────────────── */}
+&lt;div className="grid grid-cols-1 lg:grid-cols-5 gap-5"&gt;
+&lt;motion.section
+className="lg:col-span-3 rounded-2xl p-6"
+style={GLASS_SECTION}
+initial={{ opacity: 0, y: 20 }}
+animate={{ opacity: 1, y: 0 }}
+transition={{ duration: 0.5, delay: 0.2 }}
+{...HOVER_LIFT}
+&gt;
+&lt;div className="flex items-start justify-between mb-6"&gt;
+&lt;div&gt;
+&lt;h2 className="text-sm font-semibold flex items-center gap-2" style={{ color: C.textPrimary }}&gt;
+&lt;BarChart3 className="w-4 h-4" style={{ color: C.red }} /&gt;
+CMA 일별 이자 수익
+&lt;/h2&gt;
+&lt;p className="text-xs mt-1" style={{ color: C.textMuted }}&gt;최근 15일 기준&lt;/p&gt;
+&lt;/div&gt;
+&lt;div className="text-right"&gt;
+&lt;p className="text-2xl font-bold" style={{ color: C.redMid }}&gt;
+{CMA_DATA[CMA_DATA.length - 1].rate}%
+&lt;/p&gt;
+&lt;p className="text-xs" style={{ color: C.textMuted }}&gt;오늘 연환산&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;CMABarChart data={CMA_DATA} /&gt;
+&lt;div className="mt-4 flex items-center justify-between text-xs" style={{ color: C.textMuted }}&gt;
+&lt;span&gt;오늘 이자: &lt;span className="font-semibold" style={{ color: C.textPrimary }}&gt;{formatKRW(CMA_DATA[CMA_DATA.length - 1].amount)}원&lt;/span&gt;&lt;/span&gt;
+&lt;span&gt;누적: &lt;span className="font-semibold" style={{ color: C.green }}&gt;+₩1,247,000&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;/motion.section&gt;
+&lt;motion.section
+className="lg:col-span-2 rounded-2xl p-6 flex flex-col gap-5"
+style={GLASS_SECTION}
+initial={{ opacity: 0, y: 20 }}
+animate={{ opacity: 1, y: 0 }}
+transition={{ duration: 0.5, delay: 0.3 }}
+{...HOVER_LIFT}
+&gt;
+&lt;div&gt;
+&lt;h2 className="text-sm font-semibold flex items-center gap-2 mb-4" style={{ color: C.textPrimary }}&gt;
+&lt;Star className="w-4 h-4" style={{ color: "#fbbf24" }} /&gt;
+핵심 지표
+&lt;/h2&gt;
+&lt;div className="space-y-4"&gt;
+{[
+{ label: "연간 목표 달성률", value: "68.4%", pct: 68.4, color: C.red },
+{ label: "월 자동매수 달성", value: "92%", pct: 92, color: C.green },
+{ label: "배당금 재투자율", value: "100%", pct: 100, color: "#a78bfa" },
+{ label: "포트폴리오 다변화", value: "5종목", pct: 75, color: "#fbbf24" },
+].map((item, i) =&gt; (
+&lt;div key={i} className="space-y-1.5"&gt;
+&lt;div className="flex justify-between text-xs"&gt;
+&lt;span style={{ color: C.textMuted }}&gt;{item.label}&lt;/span&gt;
+&lt;span className="font-semibold" style={{ color: C.textPrimary }}&gt;{item.value}&lt;/span&gt;
+&lt;/div&gt;
+&lt;ProgressBar value={item.pct} color={item.color} delay={0.4 + i * 0.08} /&gt;
+&lt;/div&gt;
+))}
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div className="pt-4" style={{ borderTop: `1px solid ${C.glassBorder}` }}&gt;
+&lt;p className="text-xs mb-3" style={{ color: C.textMuted }}&gt;다음 자동매수 예정&lt;/p&gt;
+&lt;div className="space-y-2"&gt;
+{STOCKS.slice(0, 3).map((s) =&gt; (
+&lt;div key={**s.id**} className="flex items-center justify-between text-xs"&gt;
+&lt;div className="flex items-center gap-2"&gt;
+&lt;div className="w-2 h-2 rounded-full" style={{ backgroundColor: s.color }} /&gt;
+&lt;span style={{ color: C.textMuted }}&gt;{**s.name**}&lt;/span&gt;
+&lt;/div&gt;
+&lt;span className="font-semibold" style={{ color: C.textPrimary }}&gt;
+{isPriceLoading(s)
+? &lt;span className="animate-pulse" style={{ color: C.textDim }}&gt;로딩 중...&lt;/span&gt;
+: &lt;&gt;{(s.monthlyBuy * resolvePrice(s)).toLocaleString("ko-KR")}원&lt;/&gt;
+}
+&lt;/span&gt;
+&lt;/div&gt;
+))}
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/motion.section&gt;
+&lt;/div&gt;
+{/* ── AI Diagnosis + News ───────────────────────────── */}
+&lt;div className="grid grid-cols-1 lg:grid-cols-5 gap-5"&gt;
+{/* AI Diagnosis */}
+&lt;motion.section
+className="lg:col-span-3 rounded-2xl p-6"
+style={GLASS_SECTION}
+initial={{ opacity: 0, y: 20 }}
+animate={{ opacity: 1, y: 0 }}
+transition={{ duration: 0.5, delay: 0.25 }}
+{...HOVER_LIFT}
+&gt;
+&lt;h2 className="text-sm font-semibold flex items-center gap-2 mb-5" style={{ color: C.textPrimary }}&gt;
+&lt;Brain className="w-4 h-4" style={{ color: "#a78bfa" }} /&gt;
+AI 포트폴리오 진단
+&lt;/h2&gt;
+&lt;div className="flex gap-4 mb-5"&gt;
+&lt;div className="relative shrink-0 w-20 h-20"&gt;
+&lt;svg viewBox="0 0 80 80" className="w-20 h-20 -rotate-90"&gt;
+&lt;circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="6" /&gt;
+&lt;motion.circle
+cx="40" cy="40" r="32"
+fill="none"
+stroke={AI_DIAGNOSIS.gradeColor}
+strokeWidth="6"
+strokeLinecap="round"
+strokeDasharray={`${2 * Math.PI * 32}`}
+initial={{ strokeDashoffset: 2 * Math.PI * 32 }}
+animate={{ strokeDashoffset: 2 * Math.PI * 32 * (1 - AI_DIAGNOSIS.score / 100) }}
+transition={{ duration: 1.2, delay: 0.5, ease: "easeOut" }}
+/&gt;
+&lt;/svg&gt;
+&lt;div className="absolute inset-0 flex flex-col items-center justify-center"&gt;
+&lt;span className="text-xl font-black" style={{ color: AI_DIAGNOSIS.gradeColor }}&gt;{AI_DIAGNOSIS.grade}&lt;/span&gt;
+&lt;span className="text-[10px]" style={{ color: C.textMuted }}&gt;{AI_DIAGNOSIS.score}점&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div className="flex-1"&gt;
+&lt;p className="text-xs leading-relaxed" style={{ color: C.textMuted }}&gt;{AI_DIAGNOSIS.summary}&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div className="space-y-2.5"&gt;
+{AI_DIAGNOSIS.tips.map((tip, i) =&gt; (
+&lt;motion.div
+key={i}
+className="flex items-start gap-2.5 rounded-xl px-3.5 py-2.5"
+style={{ background: C.glass, border: `1px solid ${C.glassBorder}` }}
+initial={{ opacity: 0, x: -8 }}
+animate={{ opacity: 1, x: 0 }}
+transition={{ duration: 0.4, delay: 0.5 + i * 0.1 }}
+&gt;
+&lt;span className="text-sm mt-0.5"&gt;{tip.emoji}&lt;/span&gt;
+&lt;p className="text-xs leading-relaxed" style={{ color: C.textMuted }}&gt;{tip.text}&lt;/p&gt;
+&lt;/motion.div&gt;
+))}
+&lt;/div&gt;
+&lt;div className="mt-4 pt-4 flex items-center gap-2" style={{ borderTop: `1px solid ${C.glassBorder}` }}&gt;
+&lt;Info className="w-3 h-3" style={{ color: C.textDim }} /&gt;
+&lt;p className="text-[10px]" style={{ color: C.textDim }}&gt;AI 진단은 참고용이며 실제 투자 조언이 아닙니다. 가상 데이터 기반.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/motion.section&gt;
+{/* ── 관련 종목 최신 뉴스 ──────────────────────── */}
+&lt;motion.section
+className="lg:col-span-2 rounded-2xl p-6 flex flex-col"
+style={GLASS_SECTION}
+initial={{ opacity: 0, y: 20 }}
+animate={{ opacity: 1, y: 0 }}
+transition={{ duration: 0.5, delay: 0.3 }}
+{...HOVER_LIFT}
+&gt;
+{/* Section header */}
+&lt;div className="flex items-center justify-between mb-5"&gt;
+&lt;h2 className="text-sm font-semibold flex items-center gap-2" style={{ color: C.textPrimary }}&gt;
+&lt;Newspaper className="w-4 h-4" style={{ color: C.red }} /&gt;
+관련 종목 최신 뉴스
+&lt;/h2&gt;
+&lt;span
+className="text-[9px] px-2 py-0.5 rounded-full font-bold"
+style={{ background: C.redDim, color: C.red, border: `1px solid ${C.red}30` }}
+&gt;
+LIVE
+&lt;/span&gt;
+&lt;/div&gt;
+&lt;div className="space-y-3 flex-1"&gt;
+{NEWS.map((item, i) =&gt; (
+&lt;motion.div
+key={**item.id**}
+className="group rounded-xl p-3.5 cursor-pointer transition-all duration-200"
+style={{
+background: "rgba(255,255,255,0.03)",
+border: "1px solid rgba(255,255,255,0.06)",
+}}
+initial={{ opacity: 0, y: 8 }}
+animate={{ opacity: 1, y: 0 }}
+transition={{ duration: 0.4, delay: 0.4 + i * 0.1 }}
+whileHover={{
+background: "rgba(255,255,255,0.06)",
+borderColor: `${item.tagColor}30`,
+y: -2,
+}}
+&gt;
+{/* Tags row */}
+&lt;div className="flex items-center gap-2 mb-2"&gt;
+&lt;span
+className="text-[9px] px-1.5 py-0.5 rounded font-bold"
+style={{ backgroundColor: item.tagColor + "20", color: item.tagColor }}
+&gt;
+{item.tag}
+&lt;/span&gt;
+&lt;span
+className="text-[9px] px-1.5 py-0.5 rounded font-bold"
+style={
+item.sentiment === "pos"
+? { background: C.greenDim, color: C.green }
+: { background: "rgba(148,163,184,0.1)", color: C.textMuted }
+}
+&gt;
+{item.sentiment === "pos" ? "▲ 긍정" : "● 중립"}
+&lt;/span&gt;
+&lt;/div&gt;
+{/* Headline */}
+&lt;p className="text-xs font-semibold leading-snug line-clamp-2 transition-colors duration-150" style={{ color: C.textPrimary }}&gt;
+{item.title}
+&lt;/p&gt;
+{/* Meta */}
+&lt;div className="flex items-center justify-between mt-2"&gt;
+&lt;div className="flex items-center gap-2 text-[10px]" style={{ color: C.textDim }}&gt;
+&lt;Calendar className="w-2.5 h-2.5" /&gt;
+&lt;span&gt;{item.source}&lt;/span&gt;
+&lt;span&gt;·&lt;/span&gt;
+&lt;span&gt;{item.date}&lt;/span&gt;
+&lt;/div&gt;
+&lt;div className="flex items-center gap-1 text-[10px]" style={{ color: C.textDim }}&gt;
+&lt;span&gt;{item.time}&lt;/span&gt;
+&lt;ExternalLink className="w-2.5 h-2.5 opacity-0 group-hover:opacity-100 transition-opacity" /&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/motion.div&gt;
+))}
+&lt;/div&gt;
+&lt;div className="mt-4 pt-3" style={{ borderTop: `1px solid ${C.glassBorder}` }}&gt;
+&lt;button
+className="w-full text-xs flex items-center justify-center gap-1.5 py-1.5 rounded-lg transition-all duration-200"
+style={{ color: C.red, border: `1px solid ${C.red}25`, background: C.redDim }}
+&gt;
+뉴스 더보기 &lt;ChevronRight className="w-3 h-3" /&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/motion.section&gt;
+&lt;/div&gt;
+{/* ── Stock List ────────────────────────────────────── */}
+&lt;motion.section
+className="rounded-2xl overflow-hidden"
+style={GLASS_SECTION}
+initial={{ opacity: 0, y: 20 }}
+animate={{ opacity: 1, y: 0 }}
+transition={{ duration: 0.5, delay: 0.35 }}
+&gt;
+&lt;div className="px-6 py-5 flex items-center justify-between" style={{ borderBottom: `1px solid ${C.glassBorder}` }}&gt;
+&lt;h2 className="text-sm font-semibold flex items-center gap-2" style={{ color: C.textPrimary }}&gt;
+&lt;RefreshCw className="w-4 h-4" style={{ color: C.green }} /&gt;
+적립식 자동매수 종목
+&lt;/h2&gt;
+&lt;span className="text-xs" style={{ color: C.textMuted }}&gt;클릭하면 상세 정보 확인&lt;/span&gt;
+&lt;/div&gt;
+&lt;div&gt;
+{STOCKS.map((stock, i) =&gt; {
+const livePrice = resolvePrice(stock);
+const loading = isPriceLoading(stock);
+const pnl = (livePrice - stock.avgPrice) * stock.currentShares;
+const pnlRate = ((livePrice - stock.avgPrice) / stock.avgPrice) * 100;
+const progress = (stock.currentShares / stock.targetShares) * 100;
+const isStockUp = pnl &gt;= 0;
+return (
+&lt;motion.div
+key={**stock.id**}
+className="px-6 py-4 cursor-pointer group transition-all duration-200"
+style={{ borderBottom: i &lt; STOCKS.length - 1 ? `1px solid ${C.glassBorder}` : "none" }}
+initial={{ opacity: 0, x: -12 }}
+animate={{ opacity: 1, x: 0 }}
+transition={{ duration: 0.4, delay: 0.4 + i * 0.07 }}
+whileHover={{ background: "rgba(255,255,255,0.03)" }}
+onClick={() =&gt; setSelectedStock({ ...stock, currentPrice: livePrice })}
+&gt;
+&lt;div className="flex items-center gap-4"&gt;
+&lt;div
+className="w-10 h-10 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 transition-transform group-hover:scale-105"
+style={{ backgroundColor: stock.color + "20", border: `1px solid ${stock.color}35` }}
+&gt;
+&lt;span style={{ color: stock.color }}&gt;{stock.name.slice(0, 2)}&lt;/span&gt;
+&lt;/div&gt;
+&lt;div className="flex-1 min-w-0"&gt;
+&lt;div className="flex items-center gap-2 flex-wrap"&gt;
+&lt;p className="text-sm font-semibold truncate transition-colors" style={{ color: C.textPrimary }}&gt;{**stock.name**}&lt;/p&gt;
+&lt;span
+className="text-[10px] px-1.5 py-0.5 rounded-md font-medium"
+style={{ backgroundColor: stock.color + "18", color: stock.color }}
+&gt;
+{stock.category}
+&lt;/span&gt;
+&lt;/div&gt;
+&lt;div className="flex items-center gap-3 mt-1"&gt;
+&lt;span className="text-xs" style={{ color: C.textDim }}&gt;{stock.currentShares}주 / {stock.targetShares}주&lt;/span&gt;
+&lt;span className="text-xs" style={{ color: C.textDim }}&gt;월 {stock.monthlyBuy}주&lt;/span&gt;
+&lt;/div&gt;
+&lt;div className="mt-2"&gt;
+&lt;ProgressBar value={progress} color={stock.color} delay={0.5 + i * 0.07} /&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div className="text-right shrink-0 hidden sm:block"&gt;
+&lt;p className="text-sm font-semibold" style={{ color: C.textPrimary }}&gt;
+{loading
+? &lt;span className="text-xs animate-pulse" style={{ color: C.textDim }}&gt;로딩 중...&lt;/span&gt;
+: &lt;&gt;{livePrice.toLocaleString("ko-KR")}원&lt;/&gt;
+}
+&lt;/p&gt;
+&lt;p className="text-xs" style={{ color: C.textDim }}&gt;평균 {stock.avgPrice.toLocaleString("ko-KR")}원&lt;/p&gt;
+&lt;/div&gt;
+&lt;div className="text-right shrink-0 min-w-[80px]" style={{ color: isStockUp ? C.green : C.lossRed }}&gt;
+&lt;p className="text-sm font-bold flex items-center justify-end gap-0.5"&gt;
+{isStockUp ? &lt;ArrowUpRight className="w-3 h-3" /&gt; : &lt;ArrowDownRight className="w-3 h-3" /&gt;}
+{isStockUp ? "+" : ""}{pnlRate.toFixed(2)}%
+&lt;/p&gt;
+&lt;p className="text-xs opacity-80"&gt;{isStockUp ? "+" : ""}{pnl.toLocaleString("ko-KR")}원&lt;/p&gt;
+&lt;/div&gt;
+&lt;ChevronRight className="w-4 h-4 shrink-0 hidden sm:block transition-colors" style={{ color: C.textDim }} /&gt;
+&lt;/div&gt;
+&lt;/motion.div&gt;
+);
+})}
+&lt;/div&gt;
+&lt;div className="px-6 py-4 flex items-center justify-between" style={{ borderTop: `1px solid ${C.glassBorder}` }}&gt;
+&lt;span className="text-xs" style={{ color: C.textMuted }}&gt;총 5종목 적립 중&lt;/span&gt;
+&lt;span className="text-xs font-semibold" style={{ color: C.redMid }}&gt;이번 달 예정 매수액: 2,345,000원&lt;/span&gt;
+&lt;/div&gt;
+&lt;/motion.section&gt;
+{/* Footer */}
+&lt;div className="pb-8 text-center text-xs" style={{ color: C.textDim }}&gt;
+데이터는 데모용 가상 데이터입니다. 실제 투자 정보가 아닙니다.
+&lt;/div&gt;
+&lt;/main&gt;
+{selectedStock &amp;&amp; (
+&lt;StockModal stock={selectedStock} onClose={handleCloseModal} /&gt;
+)}
+&lt;/div&gt;
+);
+}
+</code></pre>
+    <p class="back"><a href="day1.html">← 1일차 기록</a></p>
+  </article>
+</body>
+</html>
