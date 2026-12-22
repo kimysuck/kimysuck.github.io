@@ -19,6 +19,16 @@
 */
 window.WORKS = [
   {
+    id: 'lumien-soul-lab',
+    title: '루미엔의 영혼 연구소',
+    summary: '영혼 분석가 루미엔과 대화를 나누면 답변에서 성향을 읽어 분석 리포트를 만들어 주는 AI 대화 앱. 답변은 Google Gemini가 실시간으로 만들며, 재미로 보는 콘텐츠다. AI 서버가 붐비면 답이 늦을 수 있다.',
+    date: '2026-04',
+    tags: ['서비스 · 앱', 'AI'],
+    thumb: 'assets/lumien-soul-lab.jpg',
+    link: 'https://lumien-soul-lab.vercel.app',
+    ai: 'Google AI Studio로 제작. 대화와 리포트는 Google Gemini가 생성',
+  },
+  {
     id: 'discharge-dday',
     title: '전역일 계산기 & D-Day 대시보드',
     summary: '군 복무 중에 만든 전역 카운트다운 페이지. 복무율과 남은 끼니 수, 25일 픽셀 깨기, 브라우저가 직접 합성하는 응원 음악, 공학수학·전자공학 퀴즈를 한 화면에 담았다. 지금은 전역을 마친 D-Day 화면이 보인다.',
