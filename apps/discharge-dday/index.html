@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>김영석 병장의 D-Day 전역일 계산기 & 대시보드</title>
+    <meta name="description" content="김영석 병장의 전역 D-Day 카운트다운, 실시간 복무율, 25일 픽셀 깨기, 공학수학/전자공학 뇌 활성화 퀴즈, 무광고 BGM 및 전역 후 팁 대시보드" />
+
+    <!-- Google Fonts: Pretendard & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <!-- Theme Preference Initialization (Prevents FOUC on reload) -->
+    <script>
+      (function() {
+        try {
+          const saved = localStorage.getItem('dday_theme_pref');
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('theme-dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <style>
+      :root {
+        --bg-main: #f8fafc;
+        --bg-surface: #ffffff;
+        --bg-subtle: #f1f5f9;
+        --border-color: #e2e8f0;
+        --border-subtle: #edf2f7;
+
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #94a3b8;
+
+        --primary: #2563eb;
+        --primary-hover: #1d4ed8;
+        --primary-light: #dbeafe;
+        --primary-tint: #eff6ff;
+
+        --emerald: #059669;
+        --emerald-light: #d1fae5;
+        --amber: #d97706;
+        --amber-light: #fef3c7;
+        --rose: #e11d48;
+        --rose-light: #ffe4e6;
+
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+        --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.03);
+        --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
+
+        --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+
+      /* Dark / Midnight Theme - Designed for late-night mobile barracks usage */
+      :root.theme-dark,
+      body.theme-dark {
+        --bg-main: #0b0f19;
+        --bg-surface: #111827;
+        --bg-subtle: #1e293b;
+        --border-color: #334155;
+        --border-subtle: #1e293b;
+
+        --text-primary: #f8fafc;
+        --text-secondary: #94a3b8;
+        --text-muted: #64748b;
+
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+        --primary-light: rgba(59, 130, 246, 0.22);
+        --primary-tint: rgba(59, 130, 246, 0.12);
+
+        --emerald: #10b981;
+        --emerald-light: rgba(16, 185, 129, 0.18);
+        --amber: #f59e0b;
+        --amber-light: rgba(245, 158, 11, 0.18);
+        --rose: #f43f5e;
+        --rose-light: rgba(244, 63, 94, 0.18);
+
+        --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 4px 10px -1px rgba(0, 0, 0, 0.45);
+        --shadow-lg: 0 10px 20px -3px rgba(0, 0, 0, 0.55);
+        --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.4);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+        line-height: 1.5;
+        min-height: 100vh;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Seamless Theme Transition */
+      body,
+      .clean-card,
+      .main-header,
+      .clock-cell,
+      .reality-card-item,
+      .reality-icon-box,
+      .quiz-option-btn,
+      .quiz-question-box,
+      .btn,
+      .mode-tab-btn,
+      .audio-player-layout,
+      .escape-runner-track,
+      .pixel-cell,
+      .tip-card {
+        transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .app-wrapper {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 24px 16px 64px;
+      }
+
+      /* Clean Card Base */
+      .clean-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: var(--shadow-card);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.25s ease;
+      }
+
+      .clean-card:hover {
+        box-shadow: var(--shadow-md);
+        border-color: #cbd5e1;
+      }
+
+      body.theme-dark .clean-card:hover {
+        border-color: #475569;
+      }
+
+      /* Navigation / Header */
+      .main-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 24px;
+        padding: 18px 24px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .header-profile {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .soldier-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #eff6ff, #dbeafe);
+        border: 1.5px solid #bfdbfe;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: var(--primary);
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+        flex-shrink: 0;
+      }
+
+      body.theme-dark .soldier-avatar {
+        background: linear-gradient(135deg, #1e293b, #0f172a);
+        border-color: #3b82f6;
+        box-shadow: 0 2px 10px rgba(59, 130, 246, 0.25);
+      }
+
+      .profile-info h1 {
+        font-size: 1.25rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .rank-badge {
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 9999px;
+        background-color: var(--primary-tint);
+        color: var(--primary);
+        border: 1px solid #bfdbfe;
+        letter-spacing: 0.04em;
+      }
+
+      body.theme-dark .rank-badge {
+        border-color: #2563eb;
+      }
+
+      .discharge-target-badge {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+        margin-top: 2px;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border-radius: 12px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        border: none;
+        outline: none;
+        font-family: inherit;
+        text-decoration: none;
+      }
+
+      .btn-primary {
+        background-color: var(--primary);
+        color: #ffffff;
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--primary-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+      }
+
+      .btn-secondary {
+        background-color: var(--bg-subtle);
+        color: var(--text-secondary);
+        border: 1px solid var(--border-color);
+      }
+
+      .btn-secondary:hover {
+        background-color: #e2e8f0;
+        color: var(--text-primary);
+      }
+
+      body.theme-dark .btn-secondary:hover {
+        background-color: #334155;
+        color: var(--text-primary);
+      }
+
+      /* Barracks Night Theme Toggle Button */
+      #btn-theme-toggle {
+        user-select: none;
+      }
+
+      body.theme-dark #btn-theme-toggle {
+        background-color: #1e293b;
+        color: #f8fafc;
+        border-color: #3b82f6;
+        box-shadow: 0 0 12px rgba(59, 130, 246, 0.25);
+      }
+
+      body.theme-dark #btn-theme-toggle:hover {
+        background-color: #24344d;
+        border-color: #60a5fa;
+      }
+
+      /* Hero Section: D-Day & Progress */
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 20px;
+        margin-bottom: 24px;
+      }
+
+      @media (max-width: 860px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .dday-main-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .dday-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .active-status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        background-color: var(--emerald-light);
+        color: var(--emerald);
+      }
+
+      .pulse-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: var(--emerald);
+        animation: pulseAnimation 1.8s infinite;
+      }
+
+      @keyframes pulseAnimation {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.4; transform: scale(0.85); }
+      }
+
+      .dday-title-sub {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+
+      .dday-display-wrapper {
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        margin: 8px 0 16px;
+        flex-wrap: wrap;
+      }
+
+      .dday-big-number {
+        font-family: var(--font-mono);
+        font-size: clamp(3.4rem, 6vw, 4.8rem);
+        font-weight: 900;
+        color: var(--primary);
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+
+      .dday-label-sub {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+      }
+
+      /* Countdown Clock Blocks */
+      .clock-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .clock-cell {
+        background-color: var(--bg-subtle);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 10px 8px;
+        text-align: center;
+      }
+
+      .clock-val {
+        font-family: var(--font-mono);
+        font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+        font-weight: 800;
+        color: var(--text-primary);
+      }
+
+      .clock-lbl {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-top: 2px;
+      }
+
+      /* Progress Bar */
+      .progress-section {
+        margin-top: auto;
+      }
+
+      .progress-label-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 8px;
+      }
+
+      .progress-name {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .progress-percent-val {
+        font-family: var(--font-mono);
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--primary);
+      }
+
+      .progress-track {
+        height: 14px;
+        background-color: var(--border-color);
+        border-radius: 9999px;
+        overflow: hidden;
+        position: relative;
+        padding: 2px;
+      }
+
+      body.theme-dark .progress-track {
+        background-color: #1e293b;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #3b82f6, #2563eb);
+        border-radius: 9999px;
+        transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+      }
+
+      .progress-stats-footer {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+        font-size: 0.78rem;
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+      }
+
+      /* Reality Counter Cards */
+      .reality-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        justify-content: space-between;
+      }
+
+      .reality-card-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 16px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        transition: all 0.2s ease;
+      }
+
+      .reality-card-item:hover {
+        background: var(--bg-surface);
+        border-color: #cbd5e1;
+        transform: translateX(2px);
+        box-shadow: var(--shadow-sm);
+      }
+
+      body.theme-dark .reality-card-item:hover {
+        border-color: #475569;
+      }
+
+      .reality-icon-box {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        flex-shrink: 0;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .reality-details {
+        flex: 1;
+      }
+
+      .reality-label {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+
+      .reality-count {
+        font-family: var(--font-mono);
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: var(--text-primary);
+        line-height: 1.2;
+      }
+
+      .reality-desc {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+      }
+
+      /* 25-Day Pixel Escape Grid */
+      .escape-section {
+        margin-bottom: 24px;
+      }
+
+      .escape-top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .section-title {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .escape-runner-track {
+        background-color: var(--bg-subtle);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 14px 18px;
+        margin-bottom: 16px;
+      }
+
+      .escape-track-labels {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        margin-bottom: 8px;
+      }
+
+      .escape-bar-line {
+        position: relative;
+        height: 8px;
+        background-color: var(--border-color);
+        border-radius: 9999px;
+      }
+
+      body.theme-dark .escape-bar-line {
+        background-color: #334155;
+      }
+
+      .escape-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #10b981, #2563eb);
+        border-radius: 9999px;
+        transition: width 0.4s ease;
+      }
+
+      .runner-avatar-icon {
+        position: absolute;
+        top: -14px;
+        transform: translateX(-50%);
+        font-size: 20px;
+        transition: left 0.4s ease;
+      }
+
+      .pixel-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+      }
+
+      @media (max-width: 580px) {
+        .pixel-grid {
+          gap: 6px;
+        }
+      }
+
+      .pixel-cell {
+        aspect-ratio: 1 / 1;
+        border-radius: 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 6px;
+        transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        text-align: center;
+        user-select: none;
+        font-family: var(--font-mono);
+      }
+
+      .pixel-cell.cleared {
+        background-color: var(--primary-tint);
+        border: 1.5px solid #bfdbfe;
+        color: var(--primary);
+      }
+
+      .pixel-cell.cleared:hover {
+        background-color: var(--primary-light);
+        transform: scale(1.05);
+      }
+
+      .pixel-cell.active-today {
+        background-color: var(--primary);
+        border: 2px solid #1d4ed8;
+        color: #ffffff;
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+        transform: scale(1.04);
+        animation: activePulse 2s infinite ease-in-out;
+      }
+
+      @keyframes activePulse {
+        0%, 100% { box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4); }
+        50% { box-shadow: 0 6px 20px rgba(37, 99, 235, 0.7); }
+      }
+
+      .pixel-cell.locked {
+        background-color: var(--bg-subtle);
+        border: 1px dashed var(--border-color);
+        color: var(--text-muted);
+        opacity: 0.85;
+      }
+
+      .pixel-cell.locked:hover {
+        border-color: #94a3b8;
+        background-color: #e2e8f0;
+        transform: translateY(-2px);
+      }
+
+      .pixel-day-text {
+        font-size: 0.95rem;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .pixel-status-text {
+        font-size: 0.68rem;
+        font-weight: 600;
+        margin-top: 3px;
+        font-family: var(--font-sans);
+      }
+
+      /* Audio & Music Controller Section */
+      .audio-section {
+        margin-bottom: 24px;
+      }
+
+      .audio-card-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .audio-mode-selector {
+        display: flex;
+        background-color: var(--bg-subtle);
+        padding: 4px;
+        border-radius: 12px;
+        gap: 4px;
+        width: fit-content;
+      }
+
+      .mode-tab-btn {
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        border: none;
+        background: transparent;
+        color: var(--text-secondary);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.15s ease;
+      }
+
+      .mode-tab-btn.active {
+        background-color: var(--bg-surface);
+        color: var(--primary);
+        box-shadow: var(--shadow-sm);
+      }
+
+      body.theme-dark .mode-tab-btn.active {
+        color: #60a5fa;
+      }
+
+      .audio-player-layout {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 18px;
+        align-items: center;
+        background-color: var(--bg-subtle);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 16px 20px;
+      }
+
+      @media (max-width: 680px) {
+        .audio-player-layout {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+      }
+
+      .disc-visual-outer {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #1e293b 25%, #334155 45%, #0f172a 70%);
+        border: 2px solid #cbd5e1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        margin: 0 auto;
+        flex-shrink: 0;
+      }
+
+      .disc-visual-outer.spinning {
+        animation: spinDisc 4s linear infinite;
+      }
+
+      @keyframes spinDisc {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      .disc-visual-center {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background-color: var(--primary);
+        border: 2px solid var(--bg-surface);
+      }
+
+      .track-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .track-badge {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--primary);
+        background-color: var(--primary-light);
+        padding: 2px 8px;
+        border-radius: 6px;
+        width: fit-content;
+      }
+
+      @media (max-width: 680px) {
+        .track-badge {
+          margin: 0 auto;
+        }
+      }
+
+      .track-title {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: var(--text-primary);
+      }
+
+      .track-artist {
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+      }
+
+      .audio-controls-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        justify-content: center;
+      }
+
+      .btn-play-circle {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background-color: var(--primary);
+        color: #ffffff;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+        transition: all 0.2s ease;
+      }
+
+      .btn-play-circle:hover {
+        background-color: var(--primary-hover);
+        transform: scale(1.06);
+      }
+
+      .btn-audio-skip {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .btn-audio-skip:hover {
+        background-color: #f1f5f9;
+        color: var(--text-primary);
+      }
+
+      body.theme-dark .btn-audio-skip:hover {
+        background-color: #1e293b;
+        color: var(--text-primary);
+      }
+
+      .audio-notice-bar {
+        font-size: 0.78rem;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+        background-color: var(--bg-subtle);
+        border-radius: 10px;
+      }
+
+      .audio-error-banner {
+        display: none;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background-color: var(--rose-light);
+        border: 1px solid #fecdd3;
+        color: var(--rose);
+        font-size: 0.82rem;
+        font-weight: 600;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 8px;
+      }
+
+      .audio-error-banner.show {
+        display: flex;
+      }
+
+      /* Dual Grid: Quiz & Tips */
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 20px;
+        margin-bottom: 24px;
+      }
+
+      @media (max-width: 860px) {
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Engineering & Math Quiz Card */
+      .quiz-card {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .quiz-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+
+      .quiz-badge {
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 9999px;
+        background-color: var(--emerald-light);
+        color: var(--emerald);
+      }
+
+      .quiz-category-pill {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--primary);
+        background-color: var(--primary-tint);
+        padding: 3px 8px;
+        border-radius: 6px;
+      }
+
+      .quiz-question-box {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        line-height: 1.6;
+        margin-bottom: 18px;
+        background-color: var(--bg-subtle);
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--border-color);
+      }
+
+      .quiz-options-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .quiz-option-btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        font-family: inherit;
+      }
+
+      .quiz-option-btn:hover {
+        background-color: var(--primary-tint);
+        border-color: #bfdbfe;
+      }
+
+      body.theme-dark .quiz-option-btn:hover {
+        background-color: rgba(59, 130, 246, 0.15);
+        border-color: #3b82f6;
+      }
+
+      .quiz-option-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background-color: var(--bg-subtle);
+        border: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-family: var(--font-mono);
+        color: var(--text-secondary);
+        flex-shrink: 0;
+      }
+
+      .quiz-option-btn.correct {
+        background-color: var(--emerald-light);
+        border-color: #6ee7b7;
+        color: var(--emerald);
+      }
+
+      body.theme-dark .quiz-option-btn.correct {
+        border-color: #10b981;
+        color: #34d399;
+      }
+
+      .quiz-option-btn.correct .quiz-option-num {
+        background-color: var(--emerald);
+        color: #ffffff;
+        border-color: var(--emerald);
+      }
+
+      .quiz-option-btn.wrong {
+        background-color: var(--rose-light);
+        border-color: #fca5a5;
+        color: var(--rose);
+      }
+
+      body.theme-dark .quiz-option-btn.wrong {
+        border-color: #f43f5e;
+        color: #fb7185;
+      }
+
+      .quiz-feedback-box {
+        display: none;
+        padding: 12px 14px;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        margin-top: 10px;
+        line-height: 1.5;
+      }
+
+      .quiz-feedback-box.show {
+        display: block;
+      }
+
+      .quiz-feedback-box.success {
+        background-color: var(--emerald-light);
+        border: 1px solid #a7f3d0;
+        color: #065f46;
+      }
+
+      body.theme-dark .quiz-feedback-box.success {
+        border-color: #059669;
+        color: #6ee7b7;
+      }
+
+      .quiz-feedback-box.error {
+        background-color: var(--rose-light);
+        border: 1px solid #fecdd3;
+        color: #9f1239;
+      }
+
+      body.theme-dark .quiz-feedback-box.error {
+        border-color: #e11d48;
+        color: #fda4af;
+      }
+
+      .quiz-footer-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: auto;
+        padding-top: 14px;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .brain-recovery-score {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--emerald);
+      }
+
+      /* 30+ Post-Discharge Tips Card */
+      .tip-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-subtle) 100%);
+        border: 1px solid var(--border-color);
+        cursor: pointer;
+      }
+
+      body.theme-dark .tip-card:hover {
+        border-color: #475569;
+      }
+
+      .tip-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+
+      .tip-badge {
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 9999px;
+        background-color: var(--primary-tint);
+        color: var(--primary);
+        border: 1px solid #bfdbfe;
+      }
+
+      body.theme-dark .tip-badge {
+        border-color: #2563eb;
+      }
+
+      .tip-counter {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .tip-body-content {
+        margin: auto 0;
+        padding: 12px 0;
+      }
+
+      .tip-quote-mark {
+        font-size: 2rem;
+        line-height: 1;
+        color: #93c5fd;
+        font-family: Georgia, serif;
+        margin-bottom: 4px;
+      }
+
+      body.theme-dark .tip-quote-mark {
+        color: #3b82f6;
+      }
+
+      .tip-main-text {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        line-height: 1.6;
+        min-height: 80px;
+        display: flex;
+        align-items: center;
+      }
+
+      .tip-footer-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 16px;
+        border-top: 1px solid var(--border-color);
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+      }
+
+      .tip-click-hint {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+        color: var(--primary);
+      }
+
+      /* Toast Notification */
+      .toast-container {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        pointer-events: none;
+      }
+
+      .toast-msg {
+        background-color: #0f172a;
+        color: #ffffff;
+        padding: 12px 18px;
+        border-radius: 12px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: var(--shadow-lg);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        animation: toastSlideUp 0.3s ease forwards;
+        pointer-events: auto;
+      }
+
+      body.theme-dark .toast-msg {
+        background-color: #1e293b;
+        color: #f8fafc;
+        border-color: #334155;
+      }
+
+      @keyframes toastSlideUp {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* App Footer */
+      .app-footer {
+        text-align: center;
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border-color);
+        color: var(--text-muted);
+        font-size: 0.82rem;
+      }
+
+      .app-footer strong {
+        color: var(--text-secondary);
+      }
+
+      /* Hidden YouTube Player container off-screen */
+      #yt-hidden-container {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Off-screen container for YouTube IFrame API -->
+    <div id="yt-hidden-container">
+      <div id="ytplayer"></div>
+    </div>
+
+    <div class="app-wrapper">
+      <!-- Header Bar -->
+      <header class="main-header">
+        <div class="header-profile">
+          <div class="soldier-avatar">🎖️</div>
+          <div class="profile-info">
+            <h1>
+              <span>김영석 병장</span>
+              <span class="rank-badge">대한민국 육군 만기전역 D-DAY</span>
+            </h1>
+            <p class="discharge-target-badge">
+              입대일: 2025. 04. 01 &nbsp;•&nbsp; 전역일: <strong>2026. 09. 30</strong>
+            </p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-theme-toggle" class="btn btn-secondary" title="생활관 야간 모드 / 클린 주간 모드 전환" aria-label="테마 전환">
+            <span id="theme-toggle-icon">🌙</span>
+            <span id="theme-toggle-text">야간 모드</span>
+          </button>
+          <button id="btn-fireworks" class="btn btn-secondary" title="전역 축하 축포 발사">
+            🎉 축포 발사
+          </button>
+          <button id="btn-share-link" class="btn btn-primary" title="대시보드 링크 복사">
+            🔗 공유하기
+          </button>
+        </div>
+      </header>
+
+      <!-- Hero Section: D-Day & Realistic Count -->
+      <section class="hero-grid">
+        <!-- Main D-Day Card -->
+        <div class="clean-card dday-main-card">
+          <div>
+            <div class="dday-header-row">
+              <span class="dday-title-sub">만기전역 카운트다운</span>
+              <span class="active-status-pill">
+                <span class="pulse-dot"></span>
+                실시간 복무 진행 중
+              </span>
+            </div>
+            <div class="dday-display-wrapper">
+              <div id="dday-number" class="dday-big-number">D-...</div>
+              <div class="dday-label-sub" id="dday-subtext">남은 시간 계산 중</div>
+            </div>
+
+            <!-- Live Clock -->
+            <div class="clock-grid">
+              <div class="clock-cell">
+                <div class="clock-val" id="clock-days">00</div>
+                <div class="clock-lbl">Days</div>
+              </div>
+              <div class="clock-cell">
+                <div class="clock-val" id="clock-hours">00</div>
+                <div class="clock-lbl">Hours</div>
+              </div>
+              <div class="clock-cell">
+                <div class="clock-val" id="clock-mins">00</div>
+                <div class="clock-lbl">Mins</div>
+              </div>
+              <div class="clock-cell">
+                <div class="clock-val" id="clock-secs">00</div>
+                <div class="clock-lbl">Secs</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="progress-section">
+            <div class="progress-label-row">
+              <span class="progress-name">전체 복무 진행률</span>
+              <span class="progress-percent-val" id="progress-percent-display">0.00%</span>
+            </div>
+            <div class="progress-track">
+              <div id="progress-bar-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="progress-stats-footer">
+              <span id="stat-served-days">복무: 0일</span>
+              <span id="stat-remaining-days">잔여: 0일</span>
+              <span id="stat-total-days">총 548일</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Military Reality Counters -->
+        <div class="clean-card reality-list">
+          <div style="font-size: 0.95rem; font-weight: 800; color: var(--text-primary); margin-bottom: 2px;">
+            현실 체감 밀리터리 역산
+          </div>
+
+          <div class="reality-card-item">
+            <div class="reality-icon-box">🍽️</div>
+            <div class="reality-details">
+              <div class="reality-label">남은 짬밥 끼니 수</div>
+              <div class="reality-count" id="stat-meals">0 회</div>
+              <div class="reality-desc">삼시세끼 기준 역산</div>
+            </div>
+          </div>
+
+          <div class="reality-card-item">
+            <div class="reality-icon-box">⏰</div>
+            <div class="reality-details">
+              <div class="reality-label">남은 아침 점호 및 기상</div>
+              <div class="reality-count" id="stat-reveille">0 회</div>
+              <div class="reality-desc">기상나팔 및 복무 점호</div>
+            </div>
+          </div>
+
+          <div class="reality-card-item">
+            <div class="reality-icon-box">🌙</div>
+            <div class="reality-details">
+              <div class="reality-label">남은 취침 및 소등 횟수</div>
+              <div class="reality-count" id="stat-taps">0 회</div>
+              <div class="reality-desc">생활관 점호 후 소등</div>
+            </div>
+          </div>
+
+          <div class="reality-card-item">
+            <div class="reality-icon-box">☕</div>
+            <div class="reality-details">
+              <div class="reality-label">사회 첫 아이스 아메리카노</div>
+              <div class="reality-count" id="stat-coffee">0 시간</div>
+              <div class="reality-desc">위병소 통과 직후 첫 모금</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 25-Day Pixel Escape Grid -->
+      <section class="escape-section">
+        <div class="clean-card">
+          <div class="escape-top-bar">
+            <div class="section-title">
+              <span>위병소 탈출 25일 픽셀 깨기 (Last 25 Days)</span>
+            </div>
+            <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">
+              타일을 클릭하면 축하 이펙트가 발생합니다
+            </div>
+          </div>
+
+          <!-- Runner Bar -->
+          <div class="escape-runner-track">
+            <div class="escape-track-labels">
+              <span>🏕️ 생활관 (D-25)</span>
+              <span id="runner-current-text">현재 위치 계산 중</span>
+              <span>🚪 위병소 돌파 (D-Day)</span>
+            </div>
+            <div class="escape-bar-line">
+              <div id="runner-track-fill" class="escape-bar-fill" style="width: 0%"></div>
+              <div id="runner-soldier" class="runner-avatar-icon" style="left: 0%">🏃‍♂️</div>
+            </div>
+          </div>
+
+          <!-- 5x5 Grid -->
+          <div class="pixel-grid" id="pixel-grid-container">
+            <!-- 25 blocks generated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Music & BGM Section (Audio API Synth + Safe YouTube Fallback) -->
+      <section class="audio-section">
+        <div class="clean-card audio-card-inner">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div class="section-title">
+              <span>🎧 전역 응원 BGM 플레이어</span>
+            </div>
+
+            <!-- Mode Selector -->
+            <div class="audio-mode-selector">
+              <button id="mode-btn-synth" class="mode-tab-btn active">
+                ✨ 자체 신스 BGM (무광고·초안정)
+              </button>
+              <button id="mode-btn-youtube" class="mode-tab-btn">
+                📺 유튜브 명곡 모드
+              </button>
+            </div>
+          </div>
+
+          <!-- Player UI -->
+          <div class="audio-player-layout">
+            <div id="disc-visual" class="disc-visual-outer">
+              <div class="disc-visual-center"></div>
+            </div>
+
+            <div class="track-meta">
+              <span class="track-badge" id="player-mode-badge">Web Audio Synth</span>
+              <div class="track-title" id="player-track-title">Victory Road (Lofi Chiptune Loop)</div>
+              <div class="track-artist" id="player-track-artist">브라우저 내장 신시사이저 • 광고 0% 쾌적 재생</div>
+            </div>
+
+            <div class="audio-controls-box">
+              <button id="btn-audio-prev" class="btn-audio-skip" title="이전 곡">⏮</button>
+              <button id="btn-audio-play" class="btn-play-circle" title="재생/일시정지">▶</button>
+              <button id="btn-audio-next" class="btn-audio-skip" title="다음 곡">⏭</button>
+            </div>
+          </div>
+
+          <div class="audio-notice-bar">
+            <span>💡</span>
+            <span id="audio-notice-text">
+              자체 신스 모드는 브라우저 Web Audio API로 멜로디를 실시간 합성하여 광고나 영상 삭제 오류 없이 100% 안정적으로 재생됩니다.
+            </span>
+          </div>
+
+          <!-- Error Alert Banner (for YouTube 150/101 restricted videos) -->
+          <div id="audio-error-banner" class="audio-error-banner">
+            <span id="audio-error-message">⚠️ 해당 영상은 외부 사이트 재생이 제한되어 있습니다. 자체 신스 BGM 모드로 전환해 주세요.</span>
+            <button id="btn-switch-to-synth" class="btn btn-primary" style="padding: 4px 10px; font-size: 0.75rem;">
+              신스 모드로 전환
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dual Section: Quiz & 30+ Post-Discharge Tips -->
+      <section class="content-grid">
+        <!-- Engineering & Math Quiz Card -->
+        <div class="clean-card quiz-card">
+          <div class="quiz-header">
+            <span class="quiz-badge">민간인 뇌 활성화 미니 퀴즈</span>
+            <span class="quiz-category-pill" id="quiz-category">공학수학 / 전자공학</span>
+          </div>
+
+          <div class="quiz-question-box" id="quiz-question">
+            문제를 불러오는 중입니다...
+          </div>
+
+          <div class="quiz-options-list" id="quiz-options">
+            <!-- 4 Options generated by JS -->
+          </div>
+
+          <div id="quiz-feedback" class="quiz-feedback-box"></div>
+
+          <div class="quiz-footer-row">
+            <span class="brain-recovery-score" id="brain-score-text">
+              🧠 민간인 두뇌 회복도: <strong>Lv.1</strong>
+            </span>
+            <button id="btn-next-quiz" class="btn btn-secondary" style="font-size: 0.8rem; padding: 6px 12px;">
+              🔄 다른 문제 풀기
+            </button>
+          </div>
+        </div>
+
+        <!-- 30+ Post-Discharge Tips Card -->
+        <div class="clean-card tip-card" id="tip-card-box" title="클릭하면 새로운 전역 후 팁이 나옵니다!">
+          <div class="tip-header">
+            <span class="tip-badge">전역 후 버킷리스트 & 로딩 팁</span>
+            <span class="tip-counter" id="tip-counter-text">Tip #1</span>
+          </div>
+
+          <div class="tip-body-content">
+            <div class="tip-quote-mark">“</div>
+            <div class="tip-main-text" id="tip-display-text">
+              로딩 팁을 불러오는 중입니다...
+            </div>
+          </div>
+
+          <div class="tip-footer-row">
+            <span style="font-size: 0.75rem; color: var(--text-muted);">
+              32개의 다채로운 전역 후 일상 플랜
+            </span>
+            <span class="tip-click-hint">
+              <span>🎲 클릭하여 다음 팁 보기</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- App Footer -->
+      <footer class="app-footer">
+        <p><strong>김영석 병장</strong>의 무사무탈하고 건강한 만기전역(2026. 09. 30)을 온 마음으로 응원합니다!</p>
+        <p style="margin-top: 4px;">대한민국 육군 복무 D-Day 대시보드 • Clean & Modern Edition</p>
+      </footer>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Application Script -->
+    <script>
+      /* ==========================================================================
+         1. CONSTANTS & DATE CONFIGURATION (KST)
+         ========================================================================== */
+      // 2025-04-01 ~ 2026-09-30 KST
+      const ENLISTMENT_DATE = new Date('2025-04-01T00:00:00+09:00');
+      const DISCHARGE_DATE = new Date('2026-09-30T00:00:00+09:00');
+      const TOTAL_SERVICE_DAYS = 548; // 육군 18개월 만기 복무일 기준
+
+      /* ==========================================================================
+         2. 30+ POST-DISCHARGE TIPS DATABASE
+         ========================================================================== */
+      const DISCHARGE_TIPS = [
+        "전역 후 첫 주말엔 합주실을 4시간 통째로 빌려 드럼 스틱이 닳도록 쳐보는 건 어떤가요?",
+        "잠실 야구장 응원석 맨 앞줄을 예매해서 두산베어스 가을야구 직관을 시원한 맥주와 함께 즐겨보는 건 어떤가요?",
+        "평일 오전 10시에 알람 없이 푹 자고 일어나 여유롭게 첫 아이스 아메리카노를 마셔보는 건 어떤가요?",
+        "복학 전 깃허브(GitHub) 잔디밭을 다시 푸르게 가꾸며 나만의 토이 프로젝트를 시작해보는 건 어떤가요?",
+        "전역 직후 마음 맞는 친구들과 밤새 PC방에서 컵라면 먹으며 게임 랭크전을 달려보는 건 어떤가요?",
+        "따뜻한 가을 햇살 아래 한강 공원에서 돗자리 펴고 치맥과 함께 멍때려보는 건 어떤가요?",
+        "그동안 듣고 싶었던 인디 밴드의 단독 콘서트 티켓팅에 성공해 스탠딩석에서 뛰어노는 건 어떤가요?",
+        "복학 수강신청 올클(All Clear)을 위해 네이비즘 서버시간 0.01초 클릭 감각을 미리 연마해보는 건 어떤가요?",
+        "혼자 훌쩍 떠나는 동해 바다 기차 여행에서 가슴 벅찬 일출을 감상해보는 건 어떤가요?",
+        "최신 기계식 키보드와 4K 와이드 모니터로 나만의 감성 개발 데스크 셋업을 완성해보는 건 어떤가요?",
+        "좋아하는 밴드의 명곡 베이스 라인이나 기타 리프를 직접 카피해서 녹음해보는 건 어떤가요?",
+        "전역 기념으로 소중한 가족들에게 맛있는 저녁 식사를 대접하며 그동안의 감사를 전해보는 건 어떤가요?",
+        "새로운 향수와 산뜻한 사복을 장만하고 민간인 스타일링과 자신감을 되찾아보는 건 어떤가요?",
+        "시드니나 도쿄행 항공권을 검색하며 전역 기념 해외 배낭여행 계획을 세워보는 건 어떤가요?",
+        "평일 대낮에 한적한 미술관이나 전시회를 방문해 여유로운 문화생활을 즐겨보는 건 어떤가요?",
+        "군대에서 틈틈이 기른 튼튼한 기초체력으로 하프 마라톤이나 10km 러닝 대회에 참가해보는 건 어떤가요?",
+        "그리웠던 집밥과 어머니표 칼칼한 된장찌개를 마음껏 리필해서 먹어보는 건 어떤가요?",
+        "복학 후 팀프로젝트를 하드캐리할 수 있도록 최신 AI 개발 툴(Cursor, Copilot)을 마스터해보는 건 어떤가요?",
+        "휴대전화를 방해금지 모드로 해두고 하루 종일 침대에서 넷플릭스 영화를 정주행해보는 건 어떤가요?",
+        "새로운 어쿠스틱/일렉 기타를 장만하여 나만의 멜로디로 자작곡을 한 곡 만들어보는 건 어떤가요?",
+        "전역 동기들과 반기마다 정기 모임을 결성하여 군 생활 전우애를 평생 우정으로 이어가는 건 어떤가요?",
+        "분위기 좋은 LP 바에 가서 지직거리는 아날로그 사운드와 함께 시원한 하이볼 한 잔을 기울여보는 건 어떤가요?",
+        "대학교 도서관 햇살 잘 드는 명당 자리를 찾아 따뜻한 라떼 한 잔과 함께 전공서를 훑어보는 건 어떤가요?",
+        "자전거를 타고 시원한 가을바람을 맞으며 한강 자전거 도로를 끝에서 끝까지 달려보는 건 어떤가요?",
+        "그동안 못 만났던 대학 동기들과 단골 카페에서 서너 시간 동안 끊임없이 근황 토크를 나눠보는 건 어떤가요?",
+        "좋아하는 아티스트의 가을 페스티벌(그민페 등) 얼리버드 티켓을 예매해보는 건 어떤가요?",
+        "제주도 해안 도로를 렌터카로 드라이브하며 플레이리스트 볼륨을 크게 틀어보는 건 어떤가요?",
+        "하루 종일 좋아하는 만화책방에 틀어박혀 짜파게티를 시켜 먹으며 뒹굴거려보는 건 어떤가요?",
+        "운전면허 도로연수를 받고 친구들과 함께 시원하게 야간 고속도로 드라이브를 떠나보는 건 어떤가요?",
+        "전역 당일 군복을 벗고 첫 사복을 입을 때의 그 짜릿한 해방감을 마음껏 만끽해보는 건 어떤가요?",
+        "동네 유명 베이커리에서 갓 구운 따끈따끈한 소금빵과 드립 커피를 아침으로 즐겨보는 건 어떤가요?",
+        "미뤄뒀던 치과 스케일링과 건강검진을 받고 몸과 마음을 개운하고 건강하게 리셋해보는 건 어떤가요?"
+      ];
+
+      /* ==========================================================================
+         3. ENGINEERING MATH & ELECTRONICS QUIZ DATABASE (10+ Questions)
+         ========================================================================== */
+      const ENGINEERING_QUIZZES = [
+        {
+          category: "미적분학 (Calculus)",
+          question: "함수 f(x) = e^(3x)의 도함수 d/dx [e^(3x)]는 무엇일까요?",
+          options: ["3 · e^(3x)", "e^(3x)", "3x · e^(3x-1)", "(1/3) · e^(3x)"],
+          correct: 0,
+          explanation: "지수함수의 연쇄법칙(Chain Rule): d/dx [e^(u)] = e^(u) · u' 이므로, u = 3x일 때 3 · e^(3x)가 됩니다."
+        },
+        {
+          category: "복소수 및 오일러 공식",
+          question: "오일러 공식(Euler's Formula)에 따른 e^(jθ)의 올바른 전개식은?",
+          options: [
+            "cosθ + j · sinθ",
+            "cosθ - j · sinθ",
+            "sinθ + j · cosθ",
+            "e^θ + j · e^(-θ)"
+          ],
+          correct: 0,
+          explanation: "오일러 공식에 의해 e^(jθ) = cosθ + j · sinθ입니다. (θ = π 대입 시 유명한 e^(jπ) + 1 = 0 성립)"
+        },
+        {
+          category: "기초 회로이론 (Circuit Theory)",
+          question: "12V 전압원에 6Ω 저항 2개가 '병렬(Parallel)'로 연결되어 있을 때, 회로에 흐르는 전체 전류 I는?",
+          options: ["4 A", "1 A", "2 A", "6 A"],
+          correct: 0,
+          explanation: "6Ω 저항 2개의 병렬 등가 저항 R_eq = (6 × 6) / (6 + 6) = 3Ω 입니다. 옴의 법칙 V = IR에 의해 I = 12V / 3Ω = 4A 입니다."
+        },
+        {
+          category: "선형대수학 (Linear Algebra)",
+          question: "2x2 행렬 A = [[3, 2], [1, 4]]의 행렬식(Determinant, det(A)) 값은?",
+          options: ["10", "14", "12", "5"],
+          correct: 0,
+          explanation: "2x2 행렬 [[a, b], [c, d]]의 행렬식은 ad - bc 입니다. 따라서 (3 × 4) - (2 × 1) = 12 - 2 = 10 입니다."
+        },
+        {
+          category: "디지털 논리회로 (Logic Circuit)",
+          question: "불 대수(Boolean Algebra)의 흡수 법칙에 따라 A + A·B 를 가장 단순화한 식은?",
+          options: ["A", "B", "A + B", "A · B"],
+          correct: 0,
+          explanation: "A + A·B = A(1 + B) = A(1) = A 입니다. (흡수 법칙)"
+        },
+        {
+          category: "공학수학 (Laplace Transform)",
+          question: "시간 영역의 단위 계단 함수 u(t)의 기본 라플라스 변환 ℒ{u(t)}는?",
+          options: ["1 / s (단, s > 0)", "s", "1 / s²", "1 / (s + 1)"],
+          correct: 0,
+          explanation: "단위 계단 함수 u(t)를 0부터 무한대까지 e^(-st)dt 적분하면 1/s 가 됩니다."
+        },
+        {
+          category: "기초 회로이론 (RC Circuit)",
+          question: "저항 R = 10 kΩ, 커패시터 C = 100 μF로 구성된 1차 RC 회로의 시상수(Time Constant, τ)는?",
+          options: ["1 초", "0.1 초", "10 초", "100 초"],
+          correct: 0,
+          explanation: "RC 회로의 시상수 τ = R × C = (10 × 10³ Ω) × (100 × 10⁻⁶ F) = 1초 입니다."
+        },
+        {
+          category: "미적분학 (Integration)",
+          question: "부정적분 ∫ sin(2x) dx 의 올바른 결과는? (C는 적분상수)",
+          options: ["-(1/2) cos(2x) + C", "(1/2) cos(2x) + C", "-2 cos(2x) + C", "cos(2x) + C"],
+          correct: 0,
+          explanation: "sin(kx)의 적분은 -(1/k) cos(kx) + C 이므로 -(1/2) cos(2x) + C 입니다."
+        },
+        {
+          category: "디지털 공학 (De Morgan's Laws)",
+          question: "드모르간 법칙(De Morgan's Laws)에 의해 (A · B)' 와 동일한 논리식은?",
+          options: ["A' + B'", "A' · B'", "(A + B)'", "A ⊕ B"],
+          correct: 0,
+          explanation: "드모르간 법칙: 곱의 부정은 부정의 합과 같습니다. 즉, (A · B)' = A' + B' 입니다."
+        },
+        {
+          category: "기초 전자공학 (Semiconductor)",
+          question: "일반적인 실리콘(Si) PN 접합 다이오드의 상온(300K) 순방향 문턱전압(Threshold Voltage)은 대략 얼마일까요?",
+          options: ["약 0.7 V", "약 0.3 V", "약 1.5 V", "약 3.3 V"],
+          correct: 0,
+          explanation: "실리콘(Si) 다이오드의 문턱전압은 약 0.6~0.7V이며, 게르마늄(Ge) 다이오드는 약 0.2~0.3V입니다."
+        },
+        {
+          category: "공학물리 / 교류회로 (Resonance)",
+          question: "인덕터 L과 커패시터 C로 이루어진 공진 회로의 공진 각주파수 ω₀의 식은?",
+          options: ["1 / √(LC)", "√(LC)", "1 / (LC)", "2π √(LC)"],
+          correct: 0,
+          explanation: "유도 리액턴스 ωL과 용량 리액턴스 1/(ωC)가 같아지는 공진 조건에서 ω₀ = 1 / √(LC) 입니다."
+        }
+      ];
+
+      /* ==========================================================================
+         4. SAFE AUDIO ENGINE: WEB AUDIO SYNTH + STABLE YOUTUBE CONTROLLER
+         ========================================================================== */
+      class WebAudioSynthBGM {
+        constructor() {
+          this.ctx = null;
+          this.isPlaying = false;
+          this.tempo = 96; // Lofi tempo
+          this.step = 0;
+          this.timer = null;
+          this.gainNode = null;
+
+          // Band / Lofi Chord Progression (Fmaj7 -> G -> Em7 -> Am7)
+          this.chords = [
+            [174.61, 220.00, 261.63, 329.63], // Fmaj7 (F3, A3, C4, E4)
+            [196.00, 246.94, 293.66, 392.00], // G (G3, B3, D4, G4)
+            [164.81, 196.00, 246.94, 293.66], // Em7 (E3, G3, B3, D4)
+            [220.00, 261.63, 329.63, 440.00]  // Am7 (A3, C4, E4, A4)
+          ];
+
+          this.melodyNotes = [
+            329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 293.66,
+            261.63, 293.66, 329.63, 392.00, 329.63, 293.66, 261.63, 220.00
+          ];
+        }
+
+        initContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioCtx();
+            this.gainNode = this.ctx.createGain();
+            this.gainNode.gain.value = 0.22; // Comfortable default volume
+            this.gainNode.connect(this.ctx.destination);
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+        }
+
+        playNote(freq, startTime, duration, type = 'sine', peakGain = 0.2) {
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const noteGain = this.ctx.createGain();
+
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, startTime);
+
+          // Smooth envelope to avoid clicks
+          noteGain.gain.setValueAtTime(0.001, startTime);
+          noteGain.gain.exponentialRampToValueAtTime(peakGain, startTime + 0.04);
+          noteGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration - 0.02);
+
+          osc.connect(noteGain);
+          noteGain.connect(this.gainNode);
+
+          osc.start(startTime);
+          osc.stop(startTime + duration);
+        }
+
+        tick() {
+          if (!this.isPlaying || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const stepDur = 60 / this.tempo / 2; // Eighth note duration (~0.31s)
+
+          // Play chord pad every 8 steps
+          const chordIndex = Math.floor((this.step % 32) / 8);
+          if (this.step % 8 === 0) {
+            const chord = this.chords[chordIndex];
+            chord.forEach(freq => {
+              this.playNote(freq, now, stepDur * 7.5, 'triangle', 0.12);
+            });
+            // Bass note
+            this.playNote(chord[0] / 2, now, stepDur * 7.5, 'sine', 0.25);
+          }
+
+          // Play subtle melodic arpeggio
+          const noteFreq = this.melodyNotes[this.step % this.melodyNotes.length];
+          if (this.step % 2 === 0 || Math.random() > 0.4) {
+            this.playNote(noteFreq, now, stepDur * 1.8, 'sine', 0.18);
+          }
+
+          this.step = (this.step + 1) % 64;
+          this.timer = setTimeout(() => this.tick(), stepDur * 1000);
+        }
+
+        start() {
+          this.initContext();
+          if (this.isPlaying) return;
+          this.isPlaying = true;
+          this.tick();
+        }
+
+        stop() {
+          this.isPlaying = false;
+          if (this.timer) {
+            clearTimeout(this.timer);
+            this.timer = null;
+          }
+        }
+      }
+
+      /* Curated YouTube Tracks (Only verified embeddable IDs) */
+      const YOUTUBE_TRACKS = [
+        {
+          id: "gdZLi9oWNZg", // BTS - Dynamite (Official Audio)
+          title: "Dynamite",
+          artist: "방탄소년단 (BTS)"
+        },
+        {
+          id: "pC6tPEaAi3g", // NewJeans - Super Shy
+          title: "Super Shy",
+          artist: "NewJeans (뉴진스)"
+        },
+        {
+          id: "fCO7fSGYIqw", // DAY6 - 한 페이지가 될 수 있게
+          title: "한 페이지가 될 수 있게",
+          artist: "DAY6 (데이식스)"
+        },
+        {
+          id: "r19bF9P3G5g", // LUCY - 개화 (Flowering)
+          title: "개화 (Flowering)",
+          artist: "LUCY (루시)"
+        }
+      ];
+
+      /* App Audio State */
+      let audioMode = 'synth'; // 'synth' or 'youtube'
+      let isAudioPlaying = false;
+      let ytPlayer = null;
+      let ytCurrentTrackIndex = 0;
+      let ytApiLoaded = false;
+      let ytErrorConsecutive = 0; // Infinite loop prevention counter
+      const synthEngine = new WebAudioSynthBGM();
+
+      /* ==========================================================================
+         5. CORE D-DAY & REALISTIC METRICS CALCULATIONS
+         ========================================================================== */
+      function updateDDayAndMetrics() {
+        const now = new Date();
+
+        // Difference in ms
+        const remainingMs = DISCHARGE_DATE.getTime() - now.getTime();
+        const totalDurationMs = DISCHARGE_DATE.getTime() - ENLISTMENT_DATE.getTime();
+        const servedDurationMs = now.getTime() - ENLISTMENT_DATE.getTime();
+
+        // 1. D-Day calculation
+        const remainingDaysCeil = Math.max(0, Math.ceil(remainingMs / (1000 * 60 * 60 * 24)));
+        const ddayEl = document.getElementById('dday-number');
+        const ddaySubEl = document.getElementById('dday-subtext');
+
+        if (remainingDaysCeil <= 0) {
+          ddayEl.textContent = 'D-DAY';
+          ddaySubEl.textContent = '🎉 만기전역을 진심으로 축하드립니다!';
+        } else {
+          ddayEl.textContent = `D-${remainingDaysCeil}`;
+          ddaySubEl.textContent = '만기전역일까지';
+        }
+
+        // 2. Breakdown Clock (Days, Hours, Mins, Secs)
+        if (remainingMs > 0) {
+          const days = Math.floor(remainingMs / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((remainingMs / (1000 * 60 * 60)) % 24);
+          const mins = Math.floor((remainingMs / (1000 * 60)) % 60);
+          const secs = Math.floor((remainingMs / 1000) % 60);
+
+          document.getElementById('clock-days').textContent = String(days).padStart(2, '0');
+          document.getElementById('clock-hours').textContent = String(hours).padStart(2, '0');
+          document.getElementById('clock-mins').textContent = String(mins).padStart(2, '0');
+          document.getElementById('clock-secs').textContent = String(secs).padStart(2, '0');
+        } else {
+          document.getElementById('clock-days').textContent = '00';
+          document.getElementById('clock-hours').textContent = '00';
+          document.getElementById('clock-mins').textContent = '00';
+          document.getElementById('clock-secs').textContent = '00';
+        }
+
+        // 3. Service Progress Percentage
+        let percent = (servedDurationMs / totalDurationMs) * 100;
+        if (percent < 0) percent = 0;
+        if (percent > 100) percent = 100;
+
+        document.getElementById('progress-percent-display').textContent = `${percent.toFixed(4)}%`;
+        document.getElementById('progress-bar-fill').style.width = `${percent}%`;
+
+        // 4. Progress Footer Stats
+        const servedDays = Math.max(0, Math.floor(servedDurationMs / (1000 * 60 * 60 * 24)));
+        document.getElementById('stat-served-days').textContent = `복무: ${servedDays}일`;
+        document.getElementById('stat-remaining-days').textContent = `잔여: ${remainingDaysCeil}일`;
+        document.getElementById('stat-total-days').textContent = `총 ${TOTAL_SERVICE_DAYS}일`;
+
+        // 5. Realistic Military Counters
+        // Meals (3 meals a day)
+        const mealsLeft = remainingDaysCeil * 3;
+        document.getElementById('stat-meals').textContent = `${mealsLeft.toLocaleString()} 회`;
+
+        // Reveille & Taps
+        document.getElementById('stat-reveille').textContent = `${remainingDaysCeil.toLocaleString()} 회`;
+        document.getElementById('stat-taps').textContent = `${remainingDaysCeil.toLocaleString()} 회`;
+
+        // Coffee hours left
+        const hoursLeft = Math.max(0, Math.floor(remainingMs / (1000 * 60 * 60)));
+        document.getElementById('stat-coffee').textContent = `${hoursLeft.toLocaleString()} 시간`;
+
+        // 6. Update 25-Day Pixel Escape Grid State
+        updatePixelEscapeGrid(remainingDaysCeil);
+      }
+
+      /* ==========================================================================
+         6. 25-DAY ESCAPE PIXEL GRID (LAST 25 DAYS BREAKING)
+         ========================================================================== */
+      function initPixelEscapeGrid() {
+        const container = document.getElementById('pixel-grid-container');
+        container.innerHTML = '';
+
+        // Generate 25 tiles (Day 25 down to Day 1)
+        for (let i = 25; i >= 1; i--) {
+          const tile = document.createElement('div');
+          tile.className = 'pixel-cell';
+          tile.id = `pixel-tile-${i}`;
+          tile.dataset.day = i;
+
+          tile.innerHTML = `
+            <div class="pixel-day-text">D-${i}</div>
+            <div class="pixel-status-text" id="pixel-status-${i}">대기</div>
+          `;
+
+          tile.addEventListener('click', () => {
+            handlePixelClick(i);
+          });
+
+          container.appendChild(tile);
+        }
+      }
+
+      function updatePixelEscapeGrid(dday) {
+        // Runner progress (25 days down to 0)
+        let progressToDischarge = 0;
+        if (dday <= 0) {
+          progressToDischarge = 100;
+        } else if (dday <= 25) {
+          progressToDischarge = ((25 - dday) / 25) * 100;
+        } else {
+          progressToDischarge = 0;
+        }
+
+        const runnerFill = document.getElementById('runner-track-fill');
+        const runnerSoldier = document.getElementById('runner-soldier');
+        const runnerText = document.getElementById('runner-current-text');
+
+        runnerFill.style.width = `${progressToDischarge}%`;
+        runnerSoldier.style.left = `${progressToDischarge}%`;
+
+        if (dday > 25) {
+          runnerText.textContent = `현재 D-${dday} (위병소까지 ${dday - 25}일 후 25일 카운트다운 진입)`;
+        } else if (dday > 0) {
+          runnerText.textContent = `현재 D-${dday} (탈출 돌파 ${25 - dday}/25 완료!)`;
+        } else {
+          runnerText.textContent = `🎉 위병소 통과 완료! 민간인 신분 복귀!`;
+        }
+
+        // Update each cell state
+        for (let i = 25; i >= 1; i--) {
+          const tile = document.getElementById(`pixel-tile-${i}`);
+          const statusText = document.getElementById(`pixel-status-${i}`);
+          if (!tile || !statusText) continue;
+
+          tile.classList.remove('cleared', 'active-today', 'locked');
+
+          if (dday < i) {
+            // Already passed
+            tile.classList.add('cleared');
+            statusText.textContent = '💥 돌파완료';
+          } else if (dday === i) {
+            // Today's target
+            tile.classList.add('active-today');
+            statusText.textContent = '🎯 오늘목표';
+          } else {
+            // Locked/Future
+            tile.classList.add('locked');
+            statusText.textContent = '🔒 잠김';
+          }
+        }
+      }
+
+      function handlePixelClick(day) {
+        const currentDDay = Math.max(0, Math.ceil((DISCHARGE_DATE.getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)));
+        
+        // Trigger small confetti
+        if (window.confetti) {
+          window.confetti({
+            particleCount: 25,
+            spread: 45,
+            origin: { y: 0.7 }
+          });
+        }
+
+        if (currentDDay < day) {
+          showToast(`💥 D-${day} 타일: 이미 멋지게 돌파 완료한 날짜입니다!`);
+        } else if (currentDDay === day) {
+          showToast(`🎯 D-${day} 오늘 타일: 오늘도 건강하고 안전하게 복무 완료 전진!`);
+        } else {
+          showToast(`🔒 D-${day} 타일: 전역 카운트다운이 진행되면 차례대로 해제됩니다!`);
+        }
+      }
+
+      /* ==========================================================================
+         7. TIPS SYSTEM (30+ ROTATING TIPS)
+         ========================================================================== */
+      let currentTipIndex = 0;
+
+      function renderTip(index) {
+        currentTipIndex = index % DISCHARGE_TIPS.length;
+        const tipEl = document.getElementById('tip-display-text');
+        const counterEl = document.getElementById('tip-counter-text');
+
+        tipEl.textContent = DISCHARGE_TIPS[currentTipIndex];
+        counterEl.textContent = `Tip #${currentTipIndex + 1} / ${DISCHARGE_TIPS.length}`;
+      }
+
+      function nextRandomTip() {
+        let nextIndex;
+        do {
+          nextIndex = Math.floor(Math.random() * DISCHARGE_TIPS.length);
+        } while (nextIndex === currentTipIndex && DISCHARGE_TIPS.length > 1);
+
+        renderTip(nextIndex);
+      }
+
+      /* ==========================================================================
+         8. ENGINEERING & ELECTRONICS QUIZ SYSTEM
+         ========================================================================== */
+      let currentQuiz = null;
+      let brainRecoveryScore = 1;
+
+      function loadRandomQuiz() {
+        const randomIndex = Math.floor(Math.random() * ENGINEERING_QUIZZES.length);
+        currentQuiz = ENGINEERING_QUIZZES[randomIndex];
+
+        document.getElementById('quiz-category').textContent = currentQuiz.category;
+        document.getElementById('quiz-question').textContent = currentQuiz.question;
+
+        const optionsContainer = document.getElementById('quiz-options');
+        optionsContainer.innerHTML = '';
+
+        const feedbackEl = document.getElementById('quiz-feedback');
+        feedbackEl.className = 'quiz-feedback-box';
+        feedbackEl.style.display = 'none';
+
+        currentQuiz.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'quiz-option-btn';
+          btn.innerHTML = `
+            <span class="quiz-option-num">${idx + 1}</span>
+            <span>${optText}</span>
+          `;
+
+          btn.addEventListener('click', () => handleQuizAnswer(idx, btn));
+          optionsContainer.appendChild(btn);
+        });
+      }
+
+      function handleQuizAnswer(selectedIndex, clickedBtn) {
+        if (!currentQuiz) return;
+        const feedbackEl = document.getElementById('quiz-feedback');
+        const optionBtns = document.querySelectorAll('.quiz-option-btn');
+
+        // Disable all buttons to prevent spam
+        optionBtns.forEach(b => b.disabled = true);
+
+        if (selectedIndex === currentQuiz.correct) {
+          clickedBtn.classList.add('correct');
+          brainRecoveryScore += 1;
+          document.getElementById('brain-score-text').innerHTML = `🧠 민간인 두뇌 회복도: <strong>Lv.${brainRecoveryScore} (+1%)</strong>`;
+
+          feedbackEl.className = 'quiz-feedback-box show success';
+          feedbackEl.innerHTML = `
+            <strong>🎉 정답입니다!</strong> (민간인 두뇌 회복도 +1% 상승)<br />
+            <span style="font-size: 0.82rem; margin-top: 4px; display: inline-block;">${currentQuiz.explanation}</span>
+          `;
+
+          // Confetti celebration
+          if (window.confetti) {
+            window.confetti({
+              particleCount: 60,
+              spread: 60,
+              origin: { y: 0.6 }
+            });
+          }
+
+          showToast("🧠 정답! 민간인 두뇌 회복 +1%");
+        } else {
+          clickedBtn.classList.add('wrong');
+          // Highlight correct one
+          if (optionBtns[currentQuiz.correct]) {
+            optionBtns[currentQuiz.correct].classList.add('correct');
+          }
+
+          feedbackEl.className = 'quiz-feedback-box show error';
+          feedbackEl.innerHTML = `
+            <strong>아쉽습니다! 정답은 ${currentQuiz.correct + 1}번입니다.</strong><br />
+            <span style="font-size: 0.82rem; margin-top: 4px; display: inline-block;">${currentQuiz.explanation}</span>
+          `;
+        }
+      }
+
+      /* ==========================================================================
+         9. AUDIO CONTROLLER & YOUTUBE ANTI-LOOP PROTECTION
+         ========================================================================== */
+      function setAudioMode(mode) {
+        audioMode = mode;
+        const discEl = document.getElementById('disc-visual');
+        const errorBanner = document.getElementById('audio-error-banner');
+        errorBanner.classList.remove('show');
+
+        // Reset YouTube error counter on mode switch
+        ytErrorConsecutive = 0;
+
+        if (mode === 'synth') {
+          document.getElementById('mode-btn-synth').classList.add('active');
+          document.getElementById('mode-btn-youtube').classList.remove('active');
+
+          document.getElementById('player-mode-badge').textContent = 'Web Audio Synth';
+          document.getElementById('player-track-title').textContent = 'Victory Road (Lofi Chiptune Loop)';
+          document.getElementById('player-track-artist').textContent = '브라우저 내장 신시사이저 • 광고 0% 쾌적 재생';
+          document.getElementById('audio-notice-text').textContent = '자체 신스 모드는 브라우저 Web Audio API로 멜로디를 실시간 합성하여 광고나 영상 삭제 오류 없이 100% 안정적으로 재생됩니다.';
+
+          // Stop YouTube if running
+          if (ytPlayer && typeof ytPlayer.stopVideo === 'function') {
+            try { ytPlayer.stopVideo(); } catch (e) {}
+          }
+
+          if (isAudioPlaying) {
+            synthEngine.start();
+            discEl.classList.add('spinning');
+            document.getElementById('btn-audio-play').textContent = '⏸';
+          }
+        } else {
+          document.getElementById('mode-btn-synth').classList.remove('active');
+          document.getElementById('mode-btn-youtube').classList.add('active');
+
+          document.getElementById('player-mode-badge').textContent = 'YouTube Music';
+          const track = YOUTUBE_TRACKS[ytCurrentTrackIndex];
+          document.getElementById('player-track-title').textContent = track.title;
+          document.getElementById('player-track-artist').textContent = track.artist;
+          document.getElementById('audio-notice-text').textContent = 'YouTube 모드는 명곡 오디오를 스트리밍합니다. 외부 사이트 재생 제한 영상 발생 시 자동으로 정지하여 무한 루프를 방지합니다.';
+
+          // Stop synth
+          synthEngine.stop();
+
+          if (isAudioPlaying && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+            try { ytPlayer.playVideo(); } catch (e) {}
+            discEl.classList.add('spinning');
+            document.getElementById('btn-audio-play').textContent = '⏸';
+          }
+        }
+      }
+
+      function toggleAudioPlay() {
+        const discEl = document.getElementById('disc-visual');
+        const playBtn = document.getElementById('btn-audio-play');
+
+        if (!isAudioPlaying) {
+          // START PLAYING
+          isAudioPlaying = true;
+          playBtn.textContent = '⏸';
+          discEl.classList.add('spinning');
+
+          if (audioMode === 'synth') {
+            synthEngine.start();
+            showToast("🎵 자체 신스 BGM 재생 중");
+          } else {
+            if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
+              try {
+                ytPlayer.playVideo();
+                showToast(`📺 유튜브: ${YOUTUBE_TRACKS[ytCurrentTrackIndex].title}`);
+              } catch (err) {
+                console.error("YouTube play error:", err);
+              }
+            } else {
+              showToast("📺 유튜브 플레이어 준비 중입니다...");
+            }
+          }
+        } else {
+          // PAUSE
+          isAudioPlaying = false;
+          playBtn.textContent = '▶';
+          discEl.classList.remove('spinning');
+
+          if (audioMode === 'synth') {
+            synthEngine.stop();
+          } else {
+            if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+              try { ytPlayer.pauseVideo(); } catch (e) {}
+            }
+          }
+          showToast("⏸ 오디오 일시정지");
+        }
+      }
+
+      function skipTrack(direction = 1) {
+        if (audioMode === 'synth') {
+          // Adjust tempo/chords slightly
+          synthEngine.tempo = synthEngine.tempo === 96 ? 110 : 96;
+          showToast(`✨ 신스 BGM 템포 변경: ${synthEngine.tempo} BPM`);
+          return;
+        }
+
+        // YouTube Mode
+        ytCurrentTrackIndex = (ytCurrentTrackIndex + direction + YOUTUBE_TRACKS.length) % YOUTUBE_TRACKS.length;
+        const track = YOUTUBE_TRACKS[ytCurrentTrackIndex];
+        document.getElementById('player-track-title').textContent = track.title;
+        document.getElementById('player-track-artist').textContent = track.artist;
+
+        document.getElementById('audio-error-banner').classList.remove('show');
+        ytErrorConsecutive = 0;
+
+        if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+          ytPlayer.loadVideoById(track.id);
+          if (isAudioPlaying) {
+            try { ytPlayer.playVideo(); } catch (e) {}
+          }
+        }
+        showToast(`⏭ 트랙 변경: ${track.title}`);
+      }
+
+      /* YouTube IFrame API Initialization */
+      window.onYouTubeIframeAPIReady = function() {
+        ytApiLoaded = true;
+        ytPlayer = new YT.Player('ytplayer', {
+          height: '10',
+          width: '10',
+          videoId: YOUTUBE_TRACKS[ytCurrentTrackIndex].id,
+          playerVars: {
+            playsinline: 1,
+            controls: 0,
+            rel: 0,
+            origin: window.location.origin
+          },
+          events: {
+            'onReady': onPlayerReady,
+            'onStateChange': onPlayerStateChange,
+            'onError': onPlayerError
+          }
+        });
+      };
+
+      function onPlayerReady(event) {
+        console.log("YouTube player ready.");
+      }
+
+      function onPlayerStateChange(event) {
+        const discEl = document.getElementById('disc-visual');
+        const playBtn = document.getElementById('btn-audio-play');
+
+        if (event.data === YT.PlayerState.PLAYING) {
+          if (audioMode === 'youtube') {
+            isAudioPlaying = true;
+            playBtn.textContent = '⏸';
+            discEl.classList.add('spinning');
+            ytErrorConsecutive = 0; // Reset error counter on successful playback
+          }
+        } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+          if (audioMode === 'youtube' && event.data === YT.PlayerState.ENDED) {
+            // Next track safely
+            skipTrack(1);
+          }
+        }
+      }
+
+      /* CRITICAL: ANTI-LOOP PROTECTION FOR YOUTUBE ERRORS (Codes: 150, 101, 100, 2, 5) */
+      function onPlayerError(event) {
+        console.warn("YouTube Player Error code:", event.data);
+        ytErrorConsecutive += 1;
+
+        // Immediately STOP video to prevent browser lockup or audio overlap
+        try {
+          if (ytPlayer && typeof ytPlayer.stopVideo === 'function') {
+            ytPlayer.stopVideo();
+          }
+        } catch (e) {}
+
+        isAudioPlaying = false;
+        document.getElementById('btn-audio-play').textContent = '▶';
+        document.getElementById('disc-visual').classList.remove('spinning');
+
+        const errorBanner = document.getElementById('audio-error-banner');
+        const errorMsg = document.getElementById('audio-error-message');
+
+        let detail = "외부 사이트 재생이 제한된 영상이거나 네트워크 오류입니다.";
+        if (event.data === 150 || event.data === 101) {
+          detail = "저작권 정책으로 외부 임베드 재생이 차단된 영상(코드 150/101)입니다.";
+        }
+
+        errorMsg.textContent = `⚠️ [재생 정지] ${detail} 무한 스킵을 방지하기 위해 정지했습니다. 자체 신스 모드로 쾌적하게 감상하세요!`;
+        errorBanner.classList.add('show');
+
+        showToast("⚠️ 유튜브 외부 재생 제한 감지 — 재생 정지됨");
+      }
+
+      /* ==========================================================================
+         10. TOAST NOTIFICATIONS HELPER
+         ========================================================================== */
+      function showToast(message) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'toast-msg';
+        toast.textContent = message;
+
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(10px)';
+          toast.style.transition = 'all 0.3s ease';
+          setTimeout(() => toast.remove(), 300);
+        }, 2800);
+      }
+
+      /* ==========================================================================
+         10.5 THEME MANAGER (Light & Clean <-> Barracks Dark / Midnight)
+         ========================================================================== */
+      function initThemeManager() {
+        const toggleBtn = document.getElementById('btn-theme-toggle');
+        const savedTheme = localStorage.getItem('dday_theme_pref');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const initialTheme = savedTheme ? savedTheme : (prefersDark ? 'dark' : 'light');
+
+        setTheme(initialTheme, false);
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            const isDark = document.body.classList.contains('theme-dark') || document.documentElement.classList.contains('theme-dark');
+            const nextTheme = isDark ? 'light' : 'dark';
+            setTheme(nextTheme, true);
+          });
+        }
+      }
+
+      function setTheme(theme, showNotice = false) {
+        const iconEl = document.getElementById('theme-toggle-icon');
+        const textEl = document.getElementById('theme-toggle-text');
+        const toggleBtn = document.getElementById('btn-theme-toggle');
+
+        if (theme === 'dark') {
+          document.documentElement.classList.add('theme-dark');
+          document.body.classList.add('theme-dark');
+          localStorage.setItem('dday_theme_pref', 'dark');
+
+          if (iconEl) iconEl.textContent = '☀️';
+          if (textEl) textEl.textContent = '주간 모드';
+          if (toggleBtn) {
+            toggleBtn.title = '화사한 클린 주간 테마로 전환';
+            toggleBtn.setAttribute('aria-label', '클린 주간 테마로 전환');
+          }
+          if (showNotice) {
+            showToast("🌙 생활관 야간 모드 적용 (소등 후 눈부심 방지 Midnight)");
+          }
+        } else {
+          document.documentElement.classList.remove('theme-dark');
+          document.body.classList.remove('theme-dark');
+          localStorage.setItem('dday_theme_pref', 'light');
+
+          if (iconEl) iconEl.textContent = '🌙';
+          if (textEl) textEl.textContent = '야간 모드';
+          if (toggleBtn) {
+            toggleBtn.title = '생활관 야간 취침용 다크 테마로 전환';
+            toggleBtn.setAttribute('aria-label', '생활관 야간 테마로 전환');
+          }
+          if (showNotice) {
+            showToast("☀️ 화사한 클린 주간 모드 적용");
+          }
+        }
+      }
+
+      /* ==========================================================================
+         11. INITIALIZATION & EVENT LISTENERS
+         ========================================================================== */
+      document.addEventListener('DOMContentLoaded', () => {
+        // 0. Initialize Theme Manager
+        initThemeManager();
+
+        // 1. Initialize UI components
+        initPixelEscapeGrid();
+        updateDDayAndMetrics();
+        nextRandomTip();
+        loadRandomQuiz();
+
+        // 2. Real-time timer update (every second)
+        setInterval(updateDDayAndMetrics, 1000);
+
+        // 3. Header Action buttons
+        document.getElementById('btn-fireworks').addEventListener('click', () => {
+          if (window.confetti) {
+            window.confetti({
+              particleCount: 100,
+              spread: 70,
+              origin: { y: 0.6 }
+            });
+          }
+          showToast("🎉 김영석 병장의 무사전역을 응원합니다!");
+        });
+
+        document.getElementById('btn-share-link').addEventListener('click', () => {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(window.location.href)
+              .then(() => showToast("🔗 대시보드 링크가 클립보드에 복사되었습니다!"))
+              .catch(() => showToast("🔗 링크: " + window.location.href));
+          } else {
+            showToast("🔗 링크: " + window.location.href);
+          }
+        });
+
+        // 4. Audio Controls
+        document.getElementById('btn-audio-play').addEventListener('click', toggleAudioPlay);
+        document.getElementById('btn-audio-next').addEventListener('click', () => skipTrack(1));
+        document.getElementById('btn-audio-prev').addEventListener('click', () => skipTrack(-1));
+
+        document.getElementById('mode-btn-synth').addEventListener('click', () => setAudioMode('synth'));
+        document.getElementById('mode-btn-youtube').addEventListener('click', () => setAudioMode('youtube'));
+        document.getElementById('btn-switch-to-synth').addEventListener('click', () => {
+          setAudioMode('synth');
+          toggleAudioPlay();
+        });
+
+        // 5. Quiz & Tip Controls
+        document.getElementById('btn-next-quiz').addEventListener('click', loadRandomQuiz);
+        document.getElementById('tip-card-box').addEventListener('click', nextRandomTip);
+
+        // Load YouTube IFrame API script tag dynamically
+        const tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+      });
+    </script>
+  </body>
+</html>

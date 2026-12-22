@@ -19,6 +19,28 @@
 */
 window.WORKS = [
   {
+    id: 'discharge-dday',
+    title: '전역일 계산기 & D-Day 대시보드',
+    summary: '군 복무 중에 만든 전역 카운트다운 페이지. 복무율과 남은 끼니 수, 25일 픽셀 깨기, 브라우저가 직접 합성하는 응원 음악, 공학수학·전자공학 퀴즈를 한 화면에 담았다. 지금은 전역을 마친 D-Day 화면이 보인다.',
+    date: '2026-09',
+    tags: ['서비스 · 앱', 'HTML'],
+    thumb: 'assets/discharge-dday.jpg',
+    link: './apps/discharge-dday/',
+    links: [{ label: '소스 코드', href: 'https://github.com/kimysuck/Military-Dday' }],
+    ai: 'Google AI Studio로 제작',
+  },
+  {
+    id: 'premium-asset-dashboard',
+    title: 'Premium Asset Dashboard v2.0',
+    summary: '적립식 종목, CMA, 뉴스, 포트폴리오 진단을 네이비와 레드로 정리한 투자 대시보드 시안. 종목을 누르면 상세 창이 열린다. 금액·시세·뉴스·진단은 모두 가상 데이터다.',
+    date: '2026-04',
+    tags: ['서비스 · 앱', 'React'],
+    thumb: 'assets/premium-asset-dashboard.jpg',
+    link: './apps/premium-asset-dashboard/',
+    links: [{ label: '소스 코드', href: 'https://github.com/kimysuck/-Premium-Asset-Dashboard-v2.0' }],
+    ai: 'Google AI Studio로 제작. 화면의 AI 진단은 예시 문구',
+  },
+  {
     id: 'pitching-simulator',
     title: '3D 야구 투구 시뮬레이터',
     summary: '웹캠 앞에서 팔을 휘두르면 상체 동작을 읽어 3D 야구장에 공을 던지는 게임. 카메라가 없어도 버튼이나 스페이스바로 던질 수 있고, 구속과 스트라이크·볼을 바로 보여 준다. 자세 인식은 브라우저 안에서 처리한다.',
