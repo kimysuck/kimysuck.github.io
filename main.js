@@ -1,5 +1,8 @@
 (() => {
-  const works = (window.WORKS || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const all = (window.WORKS || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  // featured 숫자가 있으면 '대표작'(숫자 순서), 없으면 '학습·실험 기록'(최신순)
+  const featured = all.filter((w) => w.featured).sort((a, b) => a.featured - b.featured);
+  const works = all.filter((w) => !w.featured);
   const grid = document.getElementById('grid');
   const filters = document.getElementById('filters');
   const count = document.getElementById('count');
@@ -81,6 +84,9 @@
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   dlg.querySelector('.pclose').addEventListener('click', () => dlg.close());
 
+  featured.forEach((w) => document.getElementById('featured').append(card(w)));
+  document.getElementById('count-featured').textContent = featured.length;
+
   let current = '전체';
   function render() {
     grid.replaceChildren();
@@ -90,7 +96,7 @@
     if (!list.length) grid.append(el('li', 'empty', '아직 작업이 없어요.'));
   }
 
-  // 분류 버튼: 각 작품의 첫 번째 태그(분류)로 만든다. 처음엔 '전체'라 모든 작품이 보인다
+  // 분류 버튼: 각 작품의 첫 번째 태그(분류)로 만든다. 대표작은 분류와 상관없이 늘 보인다
   const tags = ['전체', ...new Set(works.map((w) => (w.tags || [])[0]).filter(Boolean))];
   if (tags.length > 2) {
     tags.forEach((t) => {
