@@ -26,7 +26,6 @@ window.WORKS = [
     tags: ['서비스 · 앱', 'HTML'],
     thumb: 'assets/discharge-dday.jpg',
     link: './apps/discharge-dday/',
-    links: [{ label: '소스 코드', href: 'https://github.com/kimysuck/Military-Dday' }],
     ai: 'Google AI Studio로 제작',
   },
   {
@@ -37,7 +36,6 @@ window.WORKS = [
     tags: ['서비스 · 앱', 'React'],
     thumb: 'assets/premium-asset-dashboard.jpg',
     link: './apps/premium-asset-dashboard/',
-    links: [{ label: '소스 코드', href: 'https://github.com/kimysuck/-Premium-Asset-Dashboard-v2.0' }],
     ai: 'Google AI Studio로 제작. 화면의 AI 진단은 예시 문구',
   },
   {
@@ -48,7 +46,6 @@ window.WORKS = [
     tags: ['게임', '3D · WebGL'],
     thumb: 'assets/pitching-simulator.jpg',
     link: './apps/pitching-simulator/',
-    links: [{ label: '소스 코드', href: 'https://github.com/kimysuck/3D-Baseball-Pitching-Simulator' }],
     ai: 'Google AI Studio로 제작. 자세 인식은 Google MediaPipe 모델 사용',
   },
   {
@@ -59,7 +56,6 @@ window.WORKS = [
     tags: ['서비스 · 앱', 'React'],
     thumb: 'assets/baseball-captain.jpg',
     link: './apps/baseball-captain/',
-    links: [{ label: '소스 코드', href: 'https://github.com/kimysuck/-' }],
     ai: 'Google AI Studio로 제작. 선수 능력치는 AI 호출 없이 입력한 기록으로 계산',
   },
   {
