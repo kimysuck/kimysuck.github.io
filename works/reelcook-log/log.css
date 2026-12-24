@@ -18,3 +18,4 @@
 .doc .pn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin: 56px 0 0; }
 .doc .pn .next { margin-left: auto; text-align: right; }
 @media (max-width: 520px) { .fix { grid-template-columns: 1fr; gap: 2px; } .fix dd + dt { margin-top: 10px; } .doc th, .doc td { padding: 9px 8px; } }
+@media (max-width: 520px) { .doc td:first-child { white-space: normal; } .doc th, .doc td { font-size: 14px; vertical-align: top; } }

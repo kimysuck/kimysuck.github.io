@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>릴쿡 3일차 — 영상만 있는 릴스를 읽어 내기 · 김영석</title>
-  <meta name="description" content="캡션이 없는 릴스를 위해 분석을 장면 기록과 레시피 작성 두 단계로 나눈 기록.">
+  <title>릴쿡 3일차 — 사람은 보이는데 AI는 못 읽는 릴스 · 김영석</title>
+  <meta name="description" content="캡션 없이 영상에만 레시피가 있는 릴스를 만났다. 프롬프트를 길게 쓰는 대신 일을 둘로 나눠서 해결한 날.">
   <meta name="theme-color" content="#05060d">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="릴쿡 3일차 — 영상만 있는 릴스를 읽어 내기">
-  <meta property="og:description" content="캡션이 없는 릴스를 위해 분석을 장면 기록과 레시피 작성 두 단계로 나눈 기록.">
+  <meta property="og:title" content="릴쿡 3일차 — 사람은 보이는데 AI는 못 읽는 릴스">
+  <meta property="og:description" content="캡션 없이 영상에만 레시피가 있는 릴스를 만났다. 프롬프트를 길게 쓰는 대신 일을 둘로 나눠서 해결한 날.">
   <meta property="og:url" content="https://kimysuck.github.io/works/reelcook-log/day3.html">
   <meta property="og:image" content="https://kimysuck.github.io/assets/reelcook-log.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -16,39 +16,41 @@
   <link rel="stylesheet" href="../../style.css?v=9">
   <link rel="stylesheet" href="../detail.css?v=2">
   <link rel="stylesheet" href="../vibe-coding/notes.css?v=1">
-  <link rel="stylesheet" href="log.css?v=1">
+  <link rel="stylesheet" href="log.css?v=2">
 </head>
 <body>
   <article class="doc">
     <p class="back"><a href="./">← 릴쿡 개발 기록</a></p>
     <header>
       <p class="eyebrow">3일차 · 2026. 11. 13. (금)</p>
-      <h1>영상만 있는 릴스를 읽어 내기</h1>
-      <p class="lead">캡션이 없는 릴스를 위해 분석을 장면 기록과 레시피 작성 두 단계로 나눈 기록.</p>
+      <h1>사람은 보이는데 AI는 못 읽는 릴스</h1>
+      <p class="lead">캡션 없이 영상에만 레시피가 있는 릴스를 만났다. 프롬프트를 길게 쓰는 대신 일을 둘로 나눠서 해결한 날.</p>
       <p class="ver">v1.5</p>
-      <nav class="toc" aria-label="목차"><ol><li><a href="#s1">❓ 왜 못 읽었을까</a></li><li><a href="#s2">🪜 일을 두 단계로 나누기</a></li><li><a href="#s3">💬 정리</a></li></ol></nav>
+      <nav class="toc" aria-label="목차"><ol><li><a href="#s1">🙈 캡션이 텅 빈 릴스</a></li><li><a href="#s2">🪜 답은 “더 길게”가 아니라 “나눠서”</a></li><li><a href="#s3">💬 4월에 배운 것이 여기서 나왔다</a></li></ol></nav>
     </header>
     <div class="note-body">
-<h2 id="s1">❓ 왜 못 읽었을까</h2>
-<aside class="say prompt"><p class="who-says"><span aria-hidden="true">💡</span> 요청한 내용 (요약)</p>
+<h2 id="s1">🙈 캡션이 텅 빈 릴스</h2>
+<p>캡션에 아무 설명이 없는 릴스가 있습니다. 재료도 순서도 전부 영상 속에만 있습니다. 사람이 보면 충분히 따라 만들 수 있는데, 릴쿡은 재료를 빠뜨리거나 “레시피가 아니다”라고 답했습니다.</p>
+<aside class="say prompt"><p class="who-says"><span aria-hidden="true">💡</span> 당시 요청 (개발 일지에 남은 요약)</p>
 <p>영상만 분석하면 가능한 릴스다. 해결책을 마련해 달라.</p></aside>
-<p>캡션과 댓글에 분량이 없는 릴스는 재료가 빠지거나, 요리 영상인데도 “레시피가 아니다”라는 답이 나왔습니다.</p>
-<p>원인은 AI 한 번에 두 가지 일을 시킨 것이었습니다. <mark>긴 영상을 이해하는 일</mark>과 <mark>정해진 형식으로 레시피를 쓰는 일</mark>을 동시에 하다 보니 자막과 음성의 세부 내용이 빠졌습니다.</p>
-<h2 id="s2">🪜 일을 두 단계로 나누기</h2>
-<ol><li><b>장면 기록</b> — 영상을 처음부터 끝까지 보며 시각, 자막, 음성, 재료, 눈에 보이는 양을 적는다.</li>
-<li><b>레시피 작성</b> — 캡션 + 댓글 + 장면 기록을 근거로 레시피를 쓴다. 화면만 보고 정한 양은 “추정”으로 표시한다.</li></ol>
-<p>모든 릴스에 두 번씩 AI를 쓰면 무료 한도가 금방 끝납니다. 그래서 <b>캡션과 작성자 댓글에 분량이 없을 때만</b> 두 단계로 분석합니다.</p>
-<div class="shots"><figure><a href="../../assets/reelcook-log/u_scan.webp" target="_blank" rel="noopener"><img src="../../assets/reelcook-log/u_scan.webp" width="780" height="1688" alt="글 설명이 없어서 영상을 장면별로 기록하는 중이라는 화면" loading="lazy" decoding="async"></a><figcaption>장면 기록 중</figcaption></figure><figure><a href="../../assets/reelcook-log/u_err.webp" target="_blank" rel="noopener"><img src="../../assets/reelcook-log/u_err.webp" width="780" height="1688" alt="분석 실패 안내와 원인 코드가 보이는 화면" loading="lazy" decoding="async"></a><figcaption>실패 원인 표시</figcaption></figure></div>
-<p>실패했을 때는 원인 코드를 함께 보여 줍니다. 코드가 있으니 다음에 무엇을 고쳐야 할지 바로 알 수 있었습니다.</p>
-<h2 id="s3">💬 정리</h2>
-<p>프롬프트를 더 길게 쓰는 것보다 <mark>일을 나눠서 시키는 것</mark>이 답이었던 날입니다. 1일차 바이브 코딩에서 정리했던 “단계별로 나누기”가 서비스 구조에도 그대로 적용됐습니다.</p>
+<p>여기서 저는 방법을 지정하지 않았습니다. 대신 <mark>“이건 가능한 일”이라는 판단과 원하는 결과</mark>만 전했습니다. 어떻게 할지는 AI가 더 잘 알 것 같았기 때문입니다.</p>
+<h2 id="s2">🪜 답은 “더 길게”가 아니라 “나눠서”</h2>
+<p>원인은 의외로 단순했습니다. AI에게 <b>영상을 이해하는 일</b>과 <b>정해진 형식으로 레시피를 쓰는 일</b>을 한꺼번에 시키고 있었습니다. 영화를 보면서 동시에 독후감 양식을 채우라고 한 셈입니다.</p>
+<ol><li><b>먼저 보기만 한다.</b> 영상을 처음부터 끝까지 보며 자막, 음성, 재료, 눈에 보이는 양을 적는다.</li>
+<li><b>그다음에 쓴다.</b> 그 기록과 캡션·댓글을 근거로 레시피를 쓴다. 화면만 보고 정한 양은 “추정”이라고 적는다.</li></ol>
+<div class="shots"><figure><a href="../../assets/reelcook-log/u_scan.webp" target="_blank" rel="noopener"><img src="../../assets/reelcook-log/u_scan.webp" width="780" height="1688" alt="글 설명이 없어서 영상을 장면별로 기록하는 중이라는 화면" loading="lazy" decoding="async"></a><figcaption>장면 기록 중</figcaption></figure><figure><a href="../../assets/reelcook-log/u_err.webp" target="_blank" rel="noopener"><img src="../../assets/reelcook-log/u_err.webp" width="780" height="1688" alt="분석 실패 안내와 원인 코드가 보이는 화면" loading="lazy" decoding="async"></a><figcaption>실패하면 원인 코드 표시</figcaption></figure></div>
+<p>다만 모든 릴스에 AI를 두 번씩 쓰면 무료 한도가 금방 바닥납니다. 그래서 캡션과 작성자 댓글에 분량이 없을 때만 두 단계로 분석합니다.</p>
+<h2 id="s3">💬 4월에 배운 것이 여기서 나왔다</h2>
+<p>바이브 코딩을 공부할 때 정리했던 내용 중에 “단계별로 나누기”가 있었습니다. 그때는 <b>프롬프트를 쓰는 요령</b>이라고만 생각했습니다. 그런데 서비스의 <b>구조</b>를 짤 때도 똑같이 통했습니다.</p>
+<p>→ 프롬프트가 안 먹힐 때 문장을 더 붙이기 전에, <b>한 번에 너무 많은 일을 시키고 있지 않은지</b> 먼저 보게 됐습니다.</p>
 <h3>📚 공부한 개념</h3>
 <dl class="terms"><dt>파이프라인</dt><dd>한 단계의 결과를 다음 단계의 재료로 넘기며 일을 처리하는 구조.</dd><dt>프레임 해상도</dt><dd>AI에게 영상 장면을 얼마나 선명하게 보여 줄지 정하는 값. 높이면 작은 자막도 읽지만 사용량이 늘어난다.</dd></dl>
 <h4>📝 다음 목표</h4>
 <ul><li>전체 기능 점검</li>
-<li>다른 사람이 써도 괜찮도록 사용량 제한 넣기</li></ul>
+<li>다른 사람이 써도 괜찮도록 준비하기</li></ul>
     </div>
-    <nav class="back pn" aria-label="다른 날짜"><a href="day2.html">← 2일차 — 쓰기 편한 앱으로</a><a class="next" href="day4.html">4일차 — 운영할 수 있는 서비스로 →</a></nav>
+    <nav class="back pn" aria-label="다른 날짜"><a href="day2.html">← 2일차 — 뒤로가기를 눌렀더니 앱이 꺼졌다</a><a class="next" href="day4.html">4일차 — 내가 시킨 기능을 내가 몰랐다 →</a></nav>
+    <p class="made">제가 보낸 프롬프트와 개발 일지, 평가 결과를 바탕으로 AI(Claude)와 함께 정리했습니다. 프롬프트는 원문 그대로이며, 줄인 곳은 (…)로 표시했습니다. 3일차까지의 요청은 원문이 없어 개발 일지의 요약을 옮겼습니다.</p>
   </article>
 </body>
 </html>

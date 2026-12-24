@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>릴쿡 개발 기록 · 김영석</title>
-  <meta name="description" content="요리 릴스를 레시피로 바꾸는 앱 릴쿡을 만든 일주일. 막힌 문제와 원인, 공부한 개념, 정확도를 잰 과정까지 날짜별로 정리했다.">
+  <meta name="description" content="요리 릴스를 레시피로 바꾸는 앱을 만든 일주일. 내가 실제로 보낸 프롬프트를 따라가며 무엇이 막혔고, 왜 그렇게 물었고, 질문이 어떻게 달라졌는지 적었다.">
   <meta name="theme-color" content="#05060d">
   <meta property="og:type" content="article">
   <meta property="og:title" content="릴쿡 개발 기록">
-  <meta property="og:description" content="요리 릴스를 레시피로 바꾸는 앱 릴쿡을 만든 일주일. 막힌 문제와 원인, 공부한 개념, 정확도를 잰 과정까지 날짜별로 정리했다.">
+  <meta property="og:description" content="요리 릴스를 레시피로 바꾸는 앱을 만든 일주일. 내가 실제로 보낸 프롬프트를 따라가며 무엇이 막혔고, 왜 그렇게 물었고, 질문이 어떻게 달라졌는지 적었다.">
   <meta property="og:url" content="https://kimysuck.github.io/works/reelcook-log/">
   <meta property="og:image" content="https://kimysuck.github.io/assets/reelcook-log.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../../style.css?v=9">
   <link rel="stylesheet" href="../detail.css?v=2">
   <link rel="stylesheet" href="../vibe-coding/notes.css?v=1">
-  <link rel="stylesheet" href="log.css?v=1">
+  <link rel="stylesheet" href="log.css?v=2">
 </head>
 <body>
   <article class="doc">
@@ -24,7 +24,7 @@
     <header>
       <p class="eyebrow">학습 기록</p>
       <h1>릴쿡 개발 기록</h1>
-      <p class="lead">인스타 요리 릴스를 공유하면 AI가 레시피로 정리해 주는 웹앱, 릴쿡을 만든 일주일</p>
+      <p class="lead">요리 릴스를 레시피로 바꾸는 앱을 만든 일주일. 내가 실제로 보낸 프롬프트를 따라가며 무엇이 막혔고, 왜 그렇게 물었고, 질문이 어떻게 달라졌는지 적었다.</p>
       <dl class="facts">
         <dt>기간</dt><dd>2026. 11. 11. – 11. 17.</dd>
         <dt>버전</dt><dd>v0.1 → v1.15.1 베타</dd>
@@ -33,46 +33,47 @@
       </dl>
     </header>
     <section>
-      <h2>목표: 혼자 쓰는 예제를 넘어, 운영할 수 있는 서비스 만들기</h2>
-      <p><a href="../vibe-coding/">바이브 코딩 학습 기록</a>에서는 AI로 웹을 만들고 Gemini를 연결하는 법을 익혔습니다. 이번에는 다른 사람이 써도 되는 서비스를 만들며 배운 것을 적었습니다.</p>
+      <h2>예제를 끝내고, 진짜 앱을 만들어 보기로 했다</h2>
+      <p>4월의 <a href="../vibe-coding/">바이브 코딩 학습 기록</a>에서는 “AI에게 어떻게 말해야 하는가”를 공부했습니다. 11월에는 그걸로 다른 사람이 써도 되는 앱을 만들어 보기로 했습니다.</p>
+      <p>일주일 뒤에 제가 보낸 프롬프트를 다시 읽어 보니, 앱만큼이나 <mark>제 질문이 달라져</mark> 있었습니다. 그래서 기능 목록 대신 프롬프트를 따라가며 적었습니다.</p>
+    </section>
+    <section>
+      <h2>질문은 이렇게 달라졌다</h2>
       <ol class="aims">
-        <li>막힌 문제의 <mark>원인</mark>을 찾아 설명하기</li>
-        <li>AI의 정확도를 느낌이 아니라 <mark>숫자</mark>로 확인하기</li>
-        <li>사용자가 <mark>믿고 쓸 수 있는</mark> 화면 만들기</li>
+        <li><a href="day4.html#s2"><b>“~인거야, 아니면 ~인거야?”</b></a><br>AI가 만든 기능을 이해하려고 묻기 시작했다.</li>
+        <li><a href="day4.html#s4"><b>“일어나면 안되는 일 중 두 가지가…”</b></a><br>증상 대신 기준을 말하기 시작했다.</li>
+        <li><a href="day5.html#s4"><b>“…구조인데, …느낌이야.”</b></a><br>기대한 동작과 의심하는 원인을 함께 말하기 시작했다.</li>
+        <li><a href="day6.html#s1"><b>“해결책을 고안해서 내게 검토받아”</b></a><br>시키는 사람에서 검토하는 사람이 됐다.</li>
+        <li><a href="day6.html#s5"><b>“실제 사용자가 (…) 어떻게 믿고 앱을 사용해?”</b></a><br>쓰는 사람의 눈으로 묻기 시작했다.</li>
       </ol>
     </section>
     <section>
-      <h2>날짜별 기록</h2>
+      <h2>4월의 나와 비교하면</h2>
+      <ul>
+        <li>AI에게 <b>프롬프트를 써 달라고 부탁하던</b> 내가, 현상과 이유를 직접 설명하게 됐다.</li>
+        <li>사라진 기능을 <b>다시 부탁하던</b> 내가, 다시 사라지지 않게 규칙과 테스트를 남기게 됐다.</li>
+        <li>코드를 읽어 <b>AI의 거짓말을 잡아냈던</b> 내가, 정확도를 숫자로 재게 됐다.</li>
+      </ul>
+      <p><a href="day7.html#s4">자세한 비교 보기 →</a></p>
+    </section>
+    <section>
+      <h2>날짜별 이야기</h2>
       <ul class="days">
-        <li><a href="day1.html"><img src="../../assets/reelcook-log/v11_home.webp" alt="" width="397" height="849" loading="lazy"><b>1일차 — 아이디어에서 서비스의 뼈대까지</b><span>릴스 자동 수집, 스트리밍, 모델 자동 전환, 로그인, 약관</span></a></li>
-        <li><a href="day2.html"><img src="../../assets/reelcook-log/p_play.webp" alt="" width="780" height="1688" loading="lazy"><b>2일차 — 쓰기 편한 앱으로</b><span>뒤로가기, 이어서 열기, 전체 화면 영상 가이드</span></a></li>
-        <li><a href="day3.html"><img src="../../assets/reelcook-log/u_scan.webp" alt="" width="780" height="1688" loading="lazy"><b>3일차 — 영상만 있는 릴스를 읽어 내기</b><span>장면 기록 → 레시피 작성, 2단계 분석</span></a></li>
-        <li><a href="day4.html"><img src="../../assets/reelcook-log/v17_eval.webp" alt="" width="780" height="1688" loading="lazy"><b>4일차 — 운영할 수 있는 서비스로</b><span>하루 10회 제한, 자동 테스트, 평가 모드</span></a></li>
-        <li><a href="day5.html"><img src="../../assets/reelcook-log/v18_bg.webp" alt="" width="780" height="1688" loading="lazy"><b>5일차 — 평가로 고치는 하루</b><span>정확도 29% → 67%, 서버 분석, 완료 알림</span></a></li>
-        <li><a href="day6.html"><img src="../../assets/reelcook-log/v115_ing.webp" alt="" width="780" height="1688" loading="lazy"><b>6일차 — 세 사람의 눈으로 다시 보기</b><span>AI 교차 채점, 배운 규칙, 재료별 근거 표시</span></a></li>
-        <li><a href="day7.html"><img src="../../assets/reelcook-log/v113_judge.webp" alt="" width="780" height="1688" loading="lazy"><b>7일차 — 마지막 평가와 남은 과제</b><span>6회차 75%, 무료 한도의 벽, 남은 과제</span></a></li>
+        <li><a href="day1.html"><img src="../../assets/reelcook-log/v11_home.webp" alt="" width="397" height="849" loading="lazy"><b>1일차 — 저장만 하던 릴스를 꺼내 보기로 했다</b><span>왜 만들었나, 그리고 첫날부터 만난 벽 세 개</span></a></li>
+        <li><a href="day2.html"><img src="../../assets/reelcook-log/p_play.webp" alt="" width="780" height="1688" loading="lazy"><b>2일차 — 뒤로가기를 눌렀더니 앱이 꺼졌다</b><span>직접 써 보니 보이는 것들, 첫 회귀 버그</span></a></li>
+        <li><a href="day3.html"><img src="../../assets/reelcook-log/u_scan.webp" alt="" width="780" height="1688" loading="lazy"><b>3일차 — 사람은 보이는데 AI는 못 읽는 릴스</b><span>AI에게 한 번에 두 가지 일을 시키면 생기는 일</span></a></li>
+        <li><a href="day4.html"><img src="../../assets/reelcook-log/v17_eval.webp" alt="" width="780" height="1688" loading="lazy"><b>4일차 — 내가 시킨 기능을 내가 몰랐다</b><span>AI가 만든 기능에 “왜?”라고 물어본 날</span></a></li>
+        <li><a href="day5.html"><img src="../../assets/reelcook-log/v18_bg.webp" alt="" width="780" height="1688" loading="lazy"><b>5일차 — 29%라는 성적표</b><span>29% → 67%, 그리고 오지 않는 알림과의 싸움</span></a></li>
+        <li><a href="day6.html"><img src="../../assets/reelcook-log/v115_ing.webp" alt="" width="780" height="1688" loading="lazy"><b>6일차 — 시키는 사람에서 검토하는 사람으로</b><span>AI를 채점하는 AI, 그리고 “어떻게 믿고 써?”</span></a></li>
+        <li><a href="day7.html"><img src="../../assets/reelcook-log/v113_judge.webp" alt="" width="780" height="1688" loading="lazy"><b>7일차 — 75%, 그리고 오답 노트는 비어 있었다</b><span>마지막 평가, 무료 한도의 벽, 일주일의 변화</span></a></li>
       </ul>
     </section>
     <section>
-      <h2>정확도는 이렇게 변했다</h2>
+      <h2>성적표 모아 보기</h2>
 <div class="tbl"><table><thead><tr><th>회차</th><th>버전</th><th>채점</th><th>맞은 레시피</th></tr></thead><tbody><tr><td>1회차</td><td>v1.7</td><td>사람</td><td><a href="day5.html#s1">29% (2/7)</a></td></tr><tr><td>2회차</td><td>v1.8.1</td><td>사람</td><td><a href="day5.html#s2">67% (8/12)</a></td></tr><tr><td>4회차</td><td>v1.13</td><td>AI 채점 실패</td><td><a href="day6.html#s2">채점 0건</a></td></tr><tr><td>5회차</td><td>v1.13.2</td><td>AI 교차 채점</td><td><a href="day6.html#s2">67% (8/12)</a></td></tr><tr><td>6회차</td><td>v1.15</td><td>AI 교차 채점</td><td><a href="day7.html#s1">75% (9/12)</a></td></tr></tbody></table></div>
-
       <p class="note">재료·분량·순서·조리 방법이 모두 맞은 레시피의 비율입니다. 3회차는 건너뛰었습니다. 표본이 12개 이하라 한 개만 달라져도 크게 움직이고, 채점 방법이 바뀌어 회차끼리 정확히 비교하기는 어렵습니다.</p>
     </section>
-    <section>
-      <h2>막힌 문제 모아 보기</h2>
-      <ul>
-        <li><a href="day1.html#s3">서버에서 릴스를 가져오지 못한다</a></li>
-        <li><a href="day1.html#s4">긴 영상을 분석하다 연결이 끊긴다</a></li>
-        <li><a href="day2.html#s1">뒤로가기를 누르면 앱이 꺼진다</a></li>
-        <li><a href="day2.html#s4">새 기능이 예전 기능을 망가뜨렸다</a></li>
-        <li><a href="day3.html#s1">영상만 있는 릴스를 읽지 못한다</a></li>
-        <li><a href="day5.html#s3">앱을 닫으면 분석이 멈춘다</a></li>
-        <li><a href="day5.html#s4">알림이 앱을 열어야 온다</a></li>
-        <li><a href="day7.html#s3">무료 한도가 정확도를 떨어뜨린다</a></li>
-      </ul>
-    </section>
-    <p class="made">개발 일지, 커밋 기록, 평가 결과를 바탕으로 AI(Claude)와 함께 정리했습니다.</p>
+    <p class="made">제가 보낸 프롬프트와 개발 일지, 평가 결과를 바탕으로 AI(Claude)와 함께 정리했습니다. 프롬프트는 원문 그대로이며, 줄인 곳은 (…)로 표시했습니다. 3일차까지의 요청은 원문이 없어 개발 일지의 요약을 옮겼습니다.</p>
   </article>
 </body>
 </html>
