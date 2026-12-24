@@ -31,6 +31,10 @@ h1 { margin: 0; font-size: clamp(40px, 8vw, 72px); line-height: 1.05; font-weigh
 .who { margin: 14px 0 0; color: var(--muted); font-size: clamp(15px, 2.2vw, 18px); }
 .lead { margin: 22px 0 0; font-size: clamp(17px, 2.6vw, 21px); color: #d6dcf2; }
 .br-sm { display: none; }
+.contact { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 0; font-size: 16px; }
+.contact a { color: var(--accent2); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.contact a[hidden] { display: none; }
+.reach .contact { margin-top: 0; }
 
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
   padding-bottom: 18px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
@@ -72,7 +76,7 @@ h2 { margin: 0; font-size: 20px; font-weight: 700; }
   .notes .card { display: grid; grid-template-columns: 1fr 1.6fr; align-items: start; }
 }
 /* 실험·공부 프로젝트: 소개는 세 줄까지만, '더보기'를 펼치면 전부 */
-.records, .notes { margin-top: clamp(56px, 9vw, 96px); }
+.records, .notes, .path, .reach { margin-top: clamp(56px, 9vw, 96px); }
 .note { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
 .records h3 { font-size: 17px; }
 .records .sum { font-size: 14px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
@@ -117,6 +121,15 @@ h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .how dd { margin: 0; color: #c3c9e2; }
 .how ul { margin: 0; padding-left: 1.1em; }
 .how li + li { margin-top: 2px; }
+/* 만들어 온 순서 */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 84px 1fr; gap: 16px; }
+.timeline .when { color: var(--accent); font-size: 14px; line-height: 1.8; font-variant-numeric: tabular-nums; }
+.timeline li > div { position: relative; padding: 0 0 24px 24px; border-left: 1px solid var(--line); }
+.timeline li:last-child > div { padding-bottom: 0; }
+.timeline li > div::before { content: ""; position: absolute; left: -5px; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.timeline b { display: block; }
+.timeline div span { color: #c3c9e2; font-size: 15px; }
 .empty { color: var(--muted); padding: 40px 0; }
 
 a:focus-visible, .chip:focus-visible, .reset:focus-visible, .how summary:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; border-radius: 8px; }

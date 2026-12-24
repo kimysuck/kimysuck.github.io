@@ -9,6 +9,14 @@
   const count = document.getElementById('count');
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  // 이메일: 자동 수집을 줄이려고 주소를 나눠 두었다가 화면에서 합친다
+  const mail = ['kimys0708', ['kookmin', 'ac', 'kr'].join('.')].join('@');
+  document.querySelectorAll('.mail').forEach((a) => {
+    a.href = `mailto:${mail}`;
+    if ('full' in a.dataset) a.textContent = mail;
+    a.hidden = false;
+  });
+
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const fmt = (d) => { const [y, m] = (d || '').split('-'); return m ? `${y}. ${+m}.` : y || ''; };
   // 바깥 주소만 허용 (javascript: 같은 주소가 섞여 들어가지 않게)
