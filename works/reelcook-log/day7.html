@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>릴쿡 7일차 — 마지막 평가와 남은 과제 · 김영석</title>
+  <meta name="description" content="6회차 평가에서 레시피 단위 75%, 기준별 92%. 무료 한도가 정확도에 미치는 영향까지 확인한 기록.">
+  <meta name="theme-color" content="#05060d">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="릴쿡 7일차 — 마지막 평가와 남은 과제">
+  <meta property="og:description" content="6회차 평가에서 레시피 단위 75%, 기준별 92%. 무료 한도가 정확도에 미치는 영향까지 확인한 기록.">
+  <meta property="og:url" content="https://kimysuck.github.io/works/reelcook-log/day7.html">
+  <meta property="og:image" content="https://kimysuck.github.io/assets/reelcook-log.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%2305060d' stroke='%23ffb36b' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../style.css?v=9">
+  <link rel="stylesheet" href="../detail.css?v=2">
+  <link rel="stylesheet" href="../vibe-coding/notes.css?v=1">
+  <link rel="stylesheet" href="log.css?v=1">
+</head>
+<body>
+  <article class="doc">
+    <p class="back"><a href="./">← 릴쿡 개발 기록</a></p>
+    <header>
+      <p class="eyebrow">7일차 · 2026. 11. 17. (화)</p>
+      <h1>마지막 평가와 남은 과제</h1>
+      <p class="lead">6회차 평가에서 레시피 단위 75%, 기준별 92%. 무료 한도가 정확도에 미치는 영향까지 확인한 기록.</p>
+      <p class="ver">v1.15.1</p>
+      <nav class="toc" aria-label="목차"><ol><li><a href="#s1">📊 6회차: 75%</a></li><li><a href="#s2">🔍 틀린 3개</a></li><li><a href="#s3">🧱 무료 한도의 벽</a></li><li><a href="#s4">💬 일주일을 돌아보며</a></li></ol></nav>
+    </header>
+    <div class="note-body">
+<h2 id="s1">📊 6회차: 75%</h2>
+<p>12개 모두 분석에 성공했고, 평균 분석 시간은 45초였습니다. AI 교차 채점 결과는 이렇습니다.</p>
+<div class="tbl"><table><thead><tr><th>기준</th><th>통과</th></tr></thead><tbody><tr><td>레시피 단위 (4개 기준 모두 통과)</td><td><b>9/12 (75%)</b></td></tr><tr><td>기준별 전체</td><td><b>44/48 (92%)</b></td></tr><tr><td>순서 · 조리 방법</td><td>각각 12/12</td></tr><tr><td>분량</td><td>11/12</td></tr><tr><td>재료</td><td>9/12</td></tr></tbody></table></div>
+<p>두 숫자는 재는 방법이 다릅니다. 92%는 기준 48개 중 통과한 비율이고, <b>한 군데도 틀리지 않은 레시피</b>는 75%입니다.</p>
+<h2 id="s2">🔍 틀린 3개</h2>
+<ul><li>소스 재료를 통째로 빠뜨렸다.</li>
+<li>“취향껏”이라고 한 양을 숫자로 지어냈다.</li>
+<li>영상에 없는 파슬리 가루를 넣었다.</li></ul>
+<p>세 개 모두 재료를 <mark>빠뜨리거나 지어낸</mark> 실수였습니다.</p>
+<h2 id="s3">🧱 무료 한도의 벽</h2>
+<p>분석과 채점 대부분이 가벼운 모델로 처리됐습니다. 좋은 모델의 하루 무료 한도가 끝났기 때문입니다. 채점도 가벼운 모델이 했으니 채점 자체가 틀렸을 수도 있습니다.</p>
+<p>배운 규칙 기능도 같은 이유로 건너뛰어, <b>이때까지 저장된 규칙은 0개</b>였습니다. 구조는 만들었지만 효과는 아직 확인하지 못했습니다.</p>
+<aside class="say prompt"><p class="who-says"><span aria-hidden="true">💡</span> 직접 보낸 요청</p>
+<p>일단 유료로 바꾸는건 수입도 없이 너무 섣부른 판단이야. 베타버전 때 무료로 커버할 수 없어?</p></aside>
+<p>계산해 보니 평가 한 번이 하루치 좋은 모델 사용량의 절반 이상을 썼습니다. 그래서 요금제를 바꾸기보다 <b>좋은 모델은 실제 사용자에게 먼저 쓰고, 평가와 학습은 한도가 다시 채워진 뒤로 미루는</b> 방향을 정리했습니다. 아직 앱에는 적용하지 않았습니다.</p>
+<h2 id="s4">💬 일주일을 돌아보며</h2>
+<ol><li><b>재야 고칠 수 있다.</b> 숫자가 없었다면 앱 버그를 AI 탓으로 돌렸을 것이다.</li>
+<li><b>AI의 답은 근거와 함께 받아야 한다.</b> 근거가 있으면 틀린 곳을 찾을 수 있다.</li>
+<li><b>운영 조건도 품질이다.</b> 같은 코드라도 어떤 모델이 답했는지에 따라 결과가 달라진다.</li>
+<li><b>요청은 현상 + 원하는 결과 + 우선순위로.</b> 세 가지를 한 번에 적었을 때 가장 정확하게 고쳐졌다.</li></ol>
+<h4>📝 남은 과제</h4>
+<ul><li>평가 표본을 30개 이상으로 늘리기</li>
+<li>배운 규칙이 실제로 정확도를 올리는지 확인하기</li>
+<li>무료 한도 배분, 갤러리 영상 음성 분석, 타이머 알림, 레시피 검색·태그</li></ul>
+    </div>
+    <nav class="back pn" aria-label="다른 날짜"><a href="day6.html">← 6일차 — 세 사람의 눈으로 다시 보기</a></nav>
+  </article>
+</body>
+</html>

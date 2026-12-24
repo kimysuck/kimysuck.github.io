@@ -1,0 +1,20 @@
+/* 릴쿡 개발 기록 — ../vibe-coding/notes.css 위에 덧씀 */
+.shots { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
+.note-body .shots figure { margin: 0; width: min(230px, calc(50% - 8px)); }
+.shots figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; text-align: center; }
+.fix, .terms { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; margin: 16px 0 0; }
+.fix { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.fix dt { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.terms { grid-template-columns: 1fr; gap: 0; }
+.terms dt { color: var(--ink); font-weight: 600; }
+.terms dd + dt { margin-top: 12px; }
+.fix dd, .terms dd { margin: 0; color: #c9cfe6; }
+.doc .ver { margin-top: 12px; color: var(--muted); font-size: 14px; }
+.doc .made { margin-top: 48px; color: var(--muted); font-size: 14px; }
+.doc small { color: var(--muted); font-size: 14px; }
+.doc section .tbl a { color: var(--accent2); }
+.doc td { white-space: normal; }
+.doc td:first-child { white-space: nowrap; }
+.doc .pn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin: 56px 0 0; }
+.doc .pn .next { margin-left: auto; text-align: right; }
+@media (max-width: 520px) { .fix { grid-template-columns: 1fr; gap: 2px; } .fix dd + dt { margin-top: 10px; } .doc th, .doc td { padding: 9px 8px; } }

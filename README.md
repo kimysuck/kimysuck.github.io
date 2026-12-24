@@ -14,3 +14,4 @@
 - 시연 영상은 `assets/video/아이디.mp4`(첫 화면은 같은 이름의 `.jpg`)에 넣고 `video`에 적으면 카드에 **▶ 시연 영상** 버튼이 생깁니다.
 - 사이트 안에서 바로 실행되는 앱은 빌드 결과를 `apps/아이디/`에 넣고 `link`에 `./apps/아이디/`로 적습니다(빌드할 때 기본 경로도 `/apps/아이디/`로). API 키가 든 빌드는 넣지 않습니다.
 - 바이브 코딩 학습 기록은 `works/vibe-coding/`(날짜별 페이지와 코드 페이지), 이미지는 `assets/vibe-coding/`에 있습니다.
+- 릴쿡 개발 기록은 `works/reelcook-log/`(날짜별 페이지), 이미지는 `assets/reelcook-log/`에 있습니다.
