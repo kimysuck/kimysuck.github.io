@@ -121,6 +121,12 @@ h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .how dd { margin: 0; color: #c3c9e2; }
 .how ul { margin: 0; padding-left: 1.1em; }
 .how li + li { margin-top: 2px; }
+/* 외주 경험 */
+.after { margin-top: clamp(40px, 6vw, 64px); }
+.job { display: block; padding: 20px 24px; border-left: 4px solid var(--accent); }
+.job h3 { margin: 0; font-size: 19px; }
+.job p { margin: 8px 0 0; }
+
 /* 만들어 온 순서 */
 .timeline { list-style: none; margin: 0; padding: 0; }
 .timeline li { display: grid; grid-template-columns: 84px 1fr; gap: 16px; }
