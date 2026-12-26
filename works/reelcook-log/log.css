@@ -19,3 +19,5 @@
 .doc .pn .next { margin-left: auto; text-align: right; }
 @media (max-width: 520px) { .fix { grid-template-columns: 1fr; gap: 2px; } .fix dd + dt { margin-top: 10px; } .doc th, .doc td { padding: 9px 8px; } }
 @media (max-width: 520px) { .doc td:first-child { white-space: normal; } .doc th, .doc td { font-size: 14px; vertical-align: top; } }
+/* 날짜별 썸네일: 그림이 잘리지 않게 비율대로 보여 준다 */
+.days img { height: auto; aspect-ratio: 1200 / 630; }
