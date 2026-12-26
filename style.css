@@ -30,8 +30,13 @@ img { display: block; max-width: 100%; }
 h1 { margin: 0; font-size: clamp(40px, 8vw, 72px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
 .who { margin: 14px 0 0; color: var(--muted); font-size: clamp(15px, 2.2vw, 18px); }
 .lead { margin: 22px 0 0; font-size: clamp(17px, 2.6vw, 21px); color: #d6dcf2; }
+.intro { margin: 12px 0 0; max-width: 46em; color: #c3c9e2; }
+.traits { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 20px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); }
+.traits li { padding-top: 14px; border-top: 2px solid var(--accent); }
+.traits b { display: block; font-size: 17px; }
+.traits span { display: block; margin-top: 6px; color: #c3c9e2; font-size: 15px; }
 .br-sm { display: none; }
-.contact { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 0; font-size: 16px; }
+.contact { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 24px 0 0; font-size: 16px; }
 .contact a { color: var(--accent2); text-underline-offset: 3px; overflow-wrap: anywhere; }
 .contact a[hidden] { display: none; }
 .reach .contact { margin-top: 0; }
