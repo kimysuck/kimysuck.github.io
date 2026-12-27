@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141126"/><stop offset="1" stop-color="#05060d"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<circle cx="80" cy="70" r="200" fill="#6fb6ff" opacity="0.10"/><circle cx="1130" cy="600" r="220" fill="#ffb36b" opacity="0.12"/>
+<rect x="430" y="75" width="220" height="480" rx="34" fill="#10142e" stroke="#4a5688" stroke-width="3"/>
+<rect x="448" y="97" width="184" height="436" rx="20" fill="#1b2145"/>
+<circle cx="540" cy="300" r="50" fill="#ffb36b"/><path d="M525 274 l42 26 -42 26 z" fill="#05060d"/>
+<rect x="470" y="452" width="140" height="14" rx="7" fill="#eef1fb"/><rect x="490" y="478" width="100" height="14" rx="7" fill="#9aa3c2"/>
+<text x="80" y="290" font-family="sans-serif" font-size="50" font-weight="800" fill="#eef1fb">AI 단톡방으로</text>
+<text x="80" y="354" font-family="sans-serif" font-size="50" font-weight="800" fill="#eef1fb">릴스 만들기</text>
+<text x="82" y="406" font-family="sans-serif" font-size="28" fill="#c3c9e2">기획부터 첫 편 게시까지</text>
+<rect x="690" y="150" width="400" height="72" rx="18" fill="#161b38" stroke="#3a4675" stroke-width="2"/><circle cx="732" cy="186" r="17" fill="#ffb36b" stroke="#ffb36b" stroke-width="3"/><path d="M724 186 l6 7 11 -13" stroke="#05060d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="768" y="197" font-family="sans-serif" font-size="32" font-weight="700" fill="#eef1fb">저작권 확인</text><rect x="690" y="242" width="400" height="72" rx="18" fill="#161b38" stroke="#3a4675" stroke-width="2"/><circle cx="732" cy="278" r="17" fill="#ffb36b" stroke="#ffb36b" stroke-width="3"/><path d="M724 278 l6 7 11 -13" stroke="#05060d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="768" y="289" font-family="sans-serif" font-size="32" font-weight="700" fill="#eef1fb">소재 기준</text><rect x="690" y="334" width="400" height="72" rx="18" fill="#161b38" stroke="#3a4675" stroke-width="2"/><circle cx="732" cy="370" r="17" fill="#ffb36b" stroke="#ffb36b" stroke-width="3"/><path d="M724 370 l6 7 11 -13" stroke="#05060d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="768" y="381" font-family="sans-serif" font-size="32" font-weight="700" fill="#eef1fb">첫 편 게시</text><rect x="690" y="426" width="400" height="72" rx="18" fill="#161b38" stroke="#ffb36b" stroke-width="2"/><circle cx="732" cy="462" r="17" fill="none" stroke="#ffb36b" stroke-width="3"/><text x="768" y="473" font-family="sans-serif" font-size="32" font-weight="700" fill="#eef1fb">72시간 지표</text>
+</svg>
