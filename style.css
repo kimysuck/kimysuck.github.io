@@ -148,8 +148,22 @@ h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .vlen { position: absolute; right: 6px; bottom: 6px; padding: 1px 6px; border-radius: 5px; background: rgba(5, 6, 13, .82); font-size: 12px; font-variant-numeric: tabular-nums; }
 .vlist b { display: block; margin-top: 10px; font-size: 15px; line-height: 1.45; }
 .vmeta { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+/* 재생목록 */
+.plnav[hidden], .pnav[hidden] { display: none; }
+.plnav { margin-bottom: 28px; }
+.plist + .plist { margin-top: clamp(44px, 7vw, 68px); }
+.plhead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.plmeta { color: var(--muted); font-size: 14px; }
+.plhead .play { margin-left: auto; }
+.pldesc { margin: 4px 0 18px; color: var(--muted); font-size: 14px; }
+.vlist { counter-reset: ep; }
+.vlist li { counter-increment: ep; }
+.vlist b::before { content: counter(ep) ". "; color: var(--accent); }
+.pnav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px 0; }
+.ppos { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; text-align: center; }
 .pdesc { margin: 0; padding: 12px 16px 16px; color: #c3c9e2; font-size: 14px; }
-@media (max-width: 520px) { .vlist { grid-template-columns: 1fr 1fr; gap: 20px 12px; } .vlist b { font-size: 14px; } }
+@media (max-width: 520px) { .plhead { justify-content: space-between; } .plmeta { order: 1; width: 100%; font-size: 13px; } .pldesc { margin-top: 0; font-size: 13px; }
+  .vlist { grid-template-columns: 1fr 1fr; gap: 20px 12px; } .vlist b { font-size: 14px; } }
 
 /* 만들어 온 순서 */
 .timeline { list-style: none; margin: 0; padding: 0; }
