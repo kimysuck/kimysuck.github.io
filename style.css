@@ -24,8 +24,13 @@ body {
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 
-.top, main, .foot { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+.tabs, .top, main, .foot { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
 .top { padding: clamp(56px, 12vw, 120px) 0 clamp(36px, 7vw, 64px); }
+/* 맨 위 탭 */
+.tabs { display: flex; gap: 24px; padding-top: calc(14px + env(safe-area-inset-top)); border-bottom: 1px solid var(--line); }
+.tabs a { padding: 10px 2px 12px; margin-bottom: -1px; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none; border-bottom: 2px solid transparent; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current] { color: var(--ink); border-color: var(--accent); }
 .eyebrow { margin: 0 0 10px; color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
 h1 { margin: 0; font-size: clamp(40px, 8vw, 72px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
 .who { margin: 14px 0 0; color: var(--muted); font-size: clamp(15px, 2.2vw, 18px); }
@@ -131,6 +136,16 @@ h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .job { display: block; padding: 20px 24px; border-left: 4px solid var(--accent); }
 .job h3 { margin: 0; font-size: 19px; }
 .job p { margin: 8px 0 0; }
+
+/* 영상 */
+.vtop { padding: clamp(40px, 7vw, 72px) 0 clamp(28px, 4vw, 40px); }
+.vtop h1 { font-size: clamp(32px, 6vw, 48px); }
+.vlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; }
+.vlist .card:hover { transform: none; }
+.vlist video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #e9eff5; }
+.vlist .body { padding: 22px 24px 26px; }
+.vlist h2 { font-size: clamp(20px, 2.4vw, 24px); }
+.vlist .sum { max-width: 46em; font-size: 16px; }
 
 /* 만들어 온 순서 */
 .timeline { list-style: none; margin: 0; padding: 0; }
