@@ -19,4 +19,5 @@
 - 바이브 코딩 학습 기록은 `works/vibe-coding/`(날짜별 페이지와 코드 페이지), 이미지는 `assets/vibe-coding/`에 있습니다.
 - AI 단톡방 글 두 편은 `works/ai-group-chat-room/`과 `works/ai-group-chat-reels/`에 있고, `blog/`는 이 글들로 넘겨 줍니다. 릴스 글은 분리 운영하는 계정이라 계정 아이디·캐릭터·대사·줄거리를 적지 않습니다.
 - 릴쿡 개발 기록은 `works/reelcook-log/`(날짜별 페이지), 이미지는 `assets/reelcook-log/`에 있습니다.
+- 해외 릴스 계정 운영 기록은 `works/loop-reels-log/`(날짜별 페이지), 이미지는 `assets/loop-reels-log/`에 있습니다. 새 숫자가 나오면 `index.html`의 성적표와 `works.js`의 결과를 함께 고칩니다. 분리 운영하는 계정이라 계정 아이디·캐릭터·영상 화면·문구는 적지 않습니다.
 - 소개(한 줄 소개·강점 세 가지)와 **만들어 온 순서**는 `index.html`에서, 이메일 주소는 `main.js`의 `mail`에서 고칩니다. 만들어 온 순서는 군 복무 중에는 배운 것 위주로, 번호는 전역(2026. 9. 30.) 후 프로젝트에만 붙입니다.
